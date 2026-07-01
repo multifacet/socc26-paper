@@ -14,9 +14,13 @@ Multikernel ~\cite{ref:multikernel} proposes a new architecture for scaling mult
 % and interface design, 
 we examine how modern isolation mechanisms expose shared kernel objects across diverse workloads.
 
-\myparab{Interference and Isolation Measurement.} KIT~\cite{ref:kit} detects inter-container functional interference by comparing the system call traces of a container across two different executions (running with and without another container). Some works have studied and measured performance interference for workloads by either characterizing workloads~\cite{ref:bolt, ref:parties} under different stress levels or by proposing an analytical model~\cite{ref:interferece_model}. OSmosis~\cite{ref:osmosis} provides a formal framework for reasoning about 
-which resources isolation mechanisms share or isolate across a taxonomy of isolation 
-abstractions. In contrast, our work analyzes kernel object sharing directly, exposing structural interference rooted in shared kernel state.
+\myparab{Interference and Isolation Measurement.} KIT~\cite{ref:kit} detects inter-container functional interference by comparing the system call traces of a container across two different executions (running with and without another container). 
+Some works have studied and measured performance interference for workloads by either characterizing workloads~\cite{ref:bolt, ref:parties} under different stress levels or by proposing an analytical model~\cite{ref:interferece_model}. 
+% OSmosis~\cite{ref:osmosis} provides a formal framework for reasoning about 
+% which resources isolation mechanisms share or isolate across a taxonomy of isolation 
+% abstractions.
+OSmosis~\cite{ref:osmosis} provides a formal framework for reasoning about resource sharing across isolation abstractions. 
+In contrast, our work analyzes kernel object sharing directly, exposing structural interference rooted in shared kernel state.
 % rather than only functional differences, performance
 % metrics, or abstract resource-sharing relationships.
 

@@ -372,15 +372,23 @@ Figure~\ref{fig:funcbench_model_training_perf} shows model training, where laten
 % We observe noticeable latency degradation as we launch {\em stressors}, with varying dips across platforms. 
 {\em lxc} and {\em gv} experience the largest slowdown. {\em fc} is more resilient, but still has some performance dips. These results highlight that the degree of performance sensitivity is coupled to the breadth and focus of lock sharing exposed by each platform. We make similar observations for other FunctionBench workloads. 
 
-\textbf{Summary:} Object-level sharing translates into measurable performance interference under co-location, but the severity of degradation depends on the platform design.
-% Platform design determines not only which kernel objects are shared, but also how performance degrades under co-location stress. 
-These results suggest that object sharing matters for placement: co-located workloads can contend on a small number of hot kernel objects, such as memory-management or filesystem-journaling structures, even when conventional resource usage appears isolated. While cloud schedulers account for CPU, memory, and I/O demand, they rarely account for interference through shared kernel objects. Incorporating object-level usage into placement decisions could improve performance predictability and reduce cross-workload interference.
+% \textbf{Summary:} Object-level sharing translates into measurable performance interference under co-location, but the severity of degradation depends on the platform design.
+% % Platform design determines not only which kernel objects are shared, but also how performance degrades under co-location stress. 
+% These results suggest that object sharing matters for placement: co-located workloads can contend on a small number of hot kernel objects, such as memory-management or filesystem-journaling structures, 
+% even when conventional resource usage appears isolated.While cloud schedulers account for CPU, memory, and I/O demand, they rarely account for interference through shared kernel objects. 
+% Incorporating object-level usage into placement decisions could improve performance predictability and reduce cross-workload interference.
 
 
 
 
- 
+% \textbf{Summary:} Object-level sharing translates into measurable performance interference under co-location, with severity depending on platform design. 
+% These results suggest that placement decisions should also account for hot shared kernel objects, such as memory-management or filesystem-journaling structures, in addition to CPU, memory, and I/O demand.
 
+% \textbf{Summary:} Object-level sharing translates into measurable performance interference under co-location, with severity depending on platform design. 
+% These results suggest that placement decisions should also account for hot shared kernel objects, such as memory-management or filesystem-journaling structures, in addition to CPU, memory, and I/O demand, to improve predictability.
 
+% \textbf{Summary:} Object-level sharing translates into measurable performance interference under co-location, with severity depending on platform design. 
+% Accounting for hot shared kernel objects, such as memory-management or filesystem-journaling structures, in placement decisions can improve performance predictability and reduce cross-workload interference.
 
-
+\textbf{Summary:} Object-level sharing translates into measurable performance interference under co-location, with severity depending on platform design. 
+Accounting for hot shared kernel objects, such as memory-management or filesystem-journaling structures, in placement decisions could improve performance predictability and reduce cross-workload interference.
