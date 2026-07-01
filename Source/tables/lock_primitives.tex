@@ -1,0 +1,17 @@
+% 
+
+\begin{table*}[]
+\small
+\begin{tabular}{|r|r|}
+\hline
+\textbf{Lock Type} & \textbf{Lock Primitives}                
+\\ \hline
+Spinlock           & \begin{tabular}[c]{@{}r@{}}\_raw\_spin\_lock, \_raw\_spin\_lock\_irqsave, \_raw\_spin\_lock\_irq, \_raw\_spin\_lock\_bh, \_raw\_spin\_trylock, \\ \_raw\_spin\_trylock\_bh,\_raw\_spin\_lock\_nested, \_raw\_spin\_lock\_irqsave\_nested,\end{tabular}                                                                \\ \hline
+Read-write lock    & \begin{tabular}[c]{@{}r@{}}\_raw\_read\_lock, \_raw\_write\_lock, \_raw\_read\_lock\_bh, \_raw\_write\_lock\_bh, \_raw\_read\_lock\_irq, \\ \_raw\_write\_lock\_irq, \_raw\_read\_lock\_irqsave, \_raw\_write\_lock\_irqsave, \_raw\_read\_trylock, \\ \_raw\_write\_trylock, \_raw\_write\_lock\_nested\end{tabular} \\ \hline
+Mutex              & \begin{tabular}[c]{@{}r@{}}mutex\_lock\_nested/mutex\_lock, rt\_mutex\_lock\_nested/rt\_mutex\_lock, mutex\_trylock, \\ rt\_mutex\_trylock, mutex\_lock\_interruptible\_nested\end{tabular}                                                                                                                           \\ \hline
+Semaphore          & \begin{tabular}[c]{@{}r@{}}down\_read,  down\_write, down\_read\_trylock, down\_write\_trylock, down\_read\_nested, \\ down\_write\_nested, down\_read\_killable, down\_write\_killable, down\_read\_killable\_nested,\\ down\_write\_killable\_nested, down\_read\_interruptible\end{tabular}                        \\ \hline
+\end{tabular}
+\caption{Lock primitives probed by {\em \toolname} dynamic tracer.}
+\label{tab:lock_primitives}
+ {\vspace{-0.5cm}}
+\end{table*}

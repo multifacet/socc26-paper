@@ -1,0 +1,405 @@
+% % Please add the following required packages to your document preamble:
+% % \usepackage{multirow}
+% % \usepackage{graphicx}
+% \begin{table*}[]
+% \centering
+% \resizebox{\textwidth}{!}{%
+% \begin{tabular}{rrrrrrrr}
+% \multicolumn{8}{c}{\textbf{cold start}} \\
+%  &
+%   \textbf{lock\_name} &
+%   \textbf{type} &
+%   \textbf{lock\_rate} &
+%   \textbf{struct\_name} &
+%   \textbf{struct\_path} &
+%   \textbf{global} &
+%   \textbf{workload} \\
+% \multirow{12}{*}{\textbf{runc}} &
+%   journal-\textgreater{}j\_list\_lock &
+%   spin &
+%   978 &
+%   journal\_s &
+%   include/linux/jbd2.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   mapping-\textgreater{}private\_lock &
+%   spin &
+%   742 &
+%   address\_space &
+%   include/linux/fs.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   sbi-\textgreater{}s\_orphan\_lock &
+%   mutex &
+%   222 &
+%   ext4\_sb\_info &
+%   fs/ext4/ext4.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   s-\textgreater{}s\_inode\_list\_lock &
+%   spin &
+%   111 &
+%   super\_block &
+%   include/linux/fs.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   bgl-\textgreater{}locks{[}i{]}.lock &
+%   try\_spin &
+%   9.48 &
+%   ext4\_sb\_info &
+%   fs/ext4/ext4.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   zone-\textgreater{}lock &
+%   spin &
+%   2.69 &
+%   zone &
+%   /include/linux/mmzone.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   sbi-\textgreater{}s\_mb\_avg\_fragment\_size\_locks{[}i{]} &
+%   write\_rw &
+%   0.04 &
+%   ext4\_sb\_info &
+%   fs/ext4/ext4.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   bgl-\textgreater{}locks{[}i{]}.lock &
+%   spin &
+%   0.02 &
+%   ext4\_sb\_info &
+%   fs/ext4/ext4.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   ret-\textgreater{}b\_state\_lock &
+%   spin &
+%   0.02 &
+%   journal\_head &
+%   include/linux/journal-head.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   aa\_buffers\_lock &
+%   spin &
+%   0.02 &
+%    &
+%    &
+%   1 &
+%   file\_metadata\_listdirs \\
+%  &
+%   inode\_hash\_lock &
+%   spin &
+%   0.01 &
+%    &
+%    &
+%   1 &
+%   file\_metadata\_listdirs \\
+%  &
+%   tasklist\_lock &
+%   write\_rw\_irq &
+%   0.01 &
+%    &
+%    &
+%   1 &
+%   file\_metadata\_listdirs \\
+%  &
+%    &
+%    &
+%    &
+%    &
+%    &
+%    &
+%    \\
+% \multirow{7}{*}{\textbf{fc}} &
+%   journal-\textgreater{}j\_state\_lock &
+%   read\_rw &
+%   1390 &
+%   journal\_s &
+%   include/linux/jbd2.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   lruvec-\textgreater{}lru\_lock &
+%   irqsave\_spin &
+%   18 &
+%   lruvec &
+%   include/linux/mmzone.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   zone-\textgreater{}lock &
+%   spin &
+%   1.92 &
+%   zone &
+%   /include/linux/mmzone.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   journal-\textgreater{}j\_state\_lock &
+%   write\_rw &
+%   0.05 &
+%   journal\_s &
+%   include/linux/jbd2.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   ret-\textgreater{}b\_state\_lock &
+%   spin &
+%   0.02 &
+%   journal\_head &
+%   include/linux/journal-head.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   wb-\textgreater{}list\_lock &
+%   spin &
+%   0.02 &
+%    &
+%    &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%    &
+%    &
+%    &
+%    &
+%    &
+%    &
+%    \\
+% \multicolumn{8}{c}{\textbf{warm start}} \\
+% \multirow{11}{*}{\textbf{runc}} &
+%   mapping-\textgreater{}private\_lock &
+%   spin &
+%   527 &
+%   address\_space &
+%   include/linux/fs.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   journal-\textgreater{}j\_list\_lock &
+%   spin &
+%   444 &
+%   journal\_s &
+%   include/linux/jbd2.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   sbi-\textgreater{}s\_orphan\_lock &
+%   mutex &
+%   333 &
+%   ext4\_sb\_info &
+%   fs/ext4/ext4.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   inode\_hash\_lock &
+%   spin &
+%   174 &
+%    &
+%    &
+%   1 &
+%   file\_metadata\_listdirs \\
+%  &
+%   journal-\textgreater{}j\_state\_lock &
+%   read\_rw &
+%   78 &
+%   journal\_s &
+%   include/linux/jbd2.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   zone-\textgreater{}lock &
+%   spin &
+%   4.6 &
+%   zone &
+%   /include/linux/mmzone.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   hash-\textgreater{}list\_locks{[}i{]} &
+%   irqsave\_spin &
+%   3.99 &
+%   batadv\_hashtable &
+%   net/batman-adv/hash.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   bgl-\textgreater{}locks{[}i{]}.lock &
+%   try\_spin &
+%   1.49 &
+%   ext4\_sb\_info &
+%   fs/ext4/ext4.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   n-\textgreater{}list\_lock &
+%   irqsave\_spin &
+%   1.16 &
+%    &
+%    &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   sbi-\textgreater{}s\_mb\_avg\_fragment\_size\_locks{[}i{]} &
+%   write\_rw &
+%   0.2 &
+%   ext4\_sb\_info &
+%   fs/ext4/ext4.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   journal-\textgreater{}j\_state\_lock &
+%   write\_rw &
+%   0.09 &
+%   journal\_s &
+%   include/linux/jbd2.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%    &
+%    &
+%    &
+%    &
+%    &
+%    &
+%    \\
+%  &
+%    &
+%    &
+%    &
+%    &
+%    &
+%    &
+%    \\
+% \multirow{9}{*}{\textbf{fc}} &
+%   journal-\textgreater{}j\_state\_lock &
+%   read\_rw &
+%   1214 &
+%   journal\_s &
+%   include/linux/jbd2.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   lruvec-\textgreater{}lru\_lock &
+%   irqsave\_spin &
+%   1.25 &
+%   lruvec &
+%   include/linux/mmzone.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   zone-\textgreater{}lock &
+%   spin &
+%   0.3 &
+%   zone &
+%   /include/linux/mmzone.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   journal-\textgreater{}j\_state\_lock &
+%   write\_rw &
+%   0.12 &
+%   journal\_s &
+%   include/linux/jbd2.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   journal-\textgreater{}j\_wait\_commit &
+%   irqsave\_spin &
+%   0.03 &
+%   journal\_s &
+%   include/linux/jbd2.h &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   ei-\textgreater{}socket.wq.wait &
+%   irqsave\_spin &
+%   0.02 &
+%    &
+%    &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   ep-\textgreater{}wq &
+%   irqsave\_spin &
+%   0.02 &
+%    &
+%    &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   nl\_table\_wait.lock &
+%   irqsave\_spin &
+%   0.02 &
+%    &
+%    &
+%   0 &
+%   file\_metadata\_listdirs \\
+%  &
+%   rlock-AF\_NETLINK &
+%   irqsave\_spin &
+%   0.02 &
+%   sk\_buff\_head &
+%   /include/linux/skbuff.h &
+%   0 &
+%   file\_metadata\_listdirs
+% \end{tabular}%
+% }
+% \caption{}
+% \label{tab:listdir_case_study}
+% \end{table*}
+
+
+% Requires: \usepackage{booktabs}
+\begin{table}[t]
+\centering
+% \small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llllr}
+\hline
+\textbf{}                      & \textbf{Lock name}                     & \textbf{Struct name} & \textbf{Struct path}        & \textbf{Acq/sec} \\ \hline
+%\multicolumn{5}{r}{\textbf{cold start}}                                                                                                               \\ \hline
+\if 0 % cut for space
+\multirow{6}{*}{\textbf{lxc}} & journal-\textgreater{}j\_list\_lock   & journal\_s            & include/linux/jbd2.h         & 978                 \\ \cline{2-5} 
+                               & mapping-\textgreater{}private\_lock   & address\_space        & include/linux/fs.h           & 742                 \\ \cline{2-5} 
+                               & sbi-\textgreater{}s\_orphan\_lock     & ext4\_sb\_info        & fs/ext4/ext4.h               & 222                 \\ \cline{2-5} 
+                               & s-\textgreater{}s\_inode\_list\_lock  & super\_block          & include/linux/fs.h           & 111                 \\ \cline{2-5} 
+                               & bgl-\textgreater{}locks{[}i{]}.lock   & ext4\_sb\_info        & fs/ext4/ext4.h               & 9.48                \\ \cline{2-5} 
+                               & others                                  &                       &                              & 2.81                \\ \hline
+\multirow{6}{*}{\textbf{fc}}   & journal-\textgreater{}j\_state\_lock  & journal\_s            & include/linux/jbd2.h         & 1390                \\ \cline{2-5} 
+                               & lruvec-\textgreater{}lru\_lock        & lruvec                & include/linux/mmzone.h       & 18                  \\ \cline{2-5} 
+                               & zone-\textgreater{}lock               & zone                  & /include/linux/mmzone.h      & 1.92                \\ \cline{2-5} 
+                               & journal-\textgreater{}j\_state\_lock  & journal\_s            & include/linux/jbd2.h         & 0.05                \\ \cline{2-5} 
+                               & ret-\textgreater{}b\_state\_lock      & journal\_head         & include/linux/journal-head.h & 0.02                \\ \cline{2-5} 
+                               & others                                  &                       &                              & 0.02                \\ \hline
+\multicolumn{5}{l}{}                                                                                                                                  \\ \hline
+\multicolumn{5}{r}{\textbf{steady state}}                                                                                                             \\ \hline
+\fi %  cut for space
+\multirow{6}{*}{\textbf{lxc}} & mapping-\textgreater{}private\_lock & address\_space & include/linux/fs.h & 527 \\ \cline{2-5} 
+                               & journal-\textgreater{}j\_list\_lock   & journal\_s            & include/linux/jbd2.h         & 444                 \\ \cline{2-5} 
+                               & sbi-\textgreater{}s\_orphan\_lock     & ext4\_sb\_info        & fs/ext4/ext4.h               & 333                 \\ \cline{2-5} 
+                               & inode\_hash\_lock                       &                       &                              & 174                 \\ \cline{2-5} 
+                               & journal-\textgreater{}j\_state\_lock  & journal\_s            & include/linux/jbd2.h         & 78                  \\ \cline{2-5} 
+                               & others                                  &                       &                              & 11.53               \\ \hline
+\multirow{6}{*}{\textbf{fc}}   & journal-\textgreater{}j\_state\_lock  & journal\_s            & include/linux/jbd2.h         & 1214                \\ \cline{2-5} 
+                               & lruvec-\textgreater{}lru\_lock        & lruvec                & include/linux/mmzone.h       & 1.25                \\ \cline{2-5} 
+                               & zone-\textgreater{}lock               & zone                  & /include/linux/mmzone.h      & 0.3                 \\ \cline{2-5} 
+                               & journal-\textgreater{}j\_state\_lock  & journal\_s            & include/linux/jbd2.h         & 0.12                \\ \cline{2-5} 
+                               & journal-\textgreater{}j\_wait\_commit & journal\_s            & include/linux/jbd2.h         & 0.03                \\ \cline{2-5} 
+                               & others                                  &                       &                              & 0.11                \\ \hline
+\end{tabular}%
+}
+\caption{Top-5 locks and other locks for 
+{\em lxc} and {\em fc} for { \em listdir}.% across modes: (1) {\em cold start} (includes initialization phase) and (2) {\em steady state} (stable phase, excluding initializations).
+}
+{\vspace{-0.35in}}
+\label{tab:listdir_case_study}
+\end{table}

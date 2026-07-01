@@ -1,0 +1,72 @@
+\section{Case Study}
+\label{sec:case_study}
+\input{tables/case_study_list_dir_locks}
+\begin{figure}
+  \includegraphics[width=0.4\textwidth]{graphs/microbenchmarks/7_trashers/listdirs.pdf}
+   {\vspace{-0.2in}}
+  \caption{Impact of interfering workloads on {\em listdirs} performance over time.}
+  \label{fig:case_study_list_dir_perf}
+ {\vspace{-0.27in}}
+\end{figure}
+Isolation platforms fundamentally shape how workloads interact with host kernel state. In this section, we show that the same workload exhibits different kernel data footprints depending on the choice of platform architecture, revealing distinct interference vectors \ie shared kernel objects through which concurrent workloads interact and interfere. 
+% \mnote{Define interference vectors} 
+We use {\em listdirs} from filebench~\cite{ref:filebench}, which repeatedly enumerates directory entries. It exercises the filesystem metadata path and stresses both fine-grained per-object locks and coarse global locks, making it well-suited for studying the \textit{shared data footprint} across different levels of granularity. 
+%As platforms differ in how they virtualize resources and interact with the kernel, the same workload can expose distinct sharing patterns across them. This allows us to highlight how platform design determines which kernel objects are shared by a workload.
+We use this workload to highlight several key aspects of object-level sharing: the impact of isolation platform designs, the role of incidental locks on interference, and the impact of co-location with other workloads.
+
+We study native Linux containers built on cgroups ({\em lxc}), as implemented by Docker’s {\em runc} container
+engine~\cite{ref:opencontainer, ref:docker}
+and Firecracker ({\em fc})~\cite{ref:fc} because they represent two distinct points in the isolation design space. {\em lxc} provides OS-level isolation by sharing a single host kernel across workloads, while {\em fc} uses a microVM architecture with a dedicated guest kernel, yet still relies on the host for key functionalities. This contrast lets us examine how platform structure shapes shared kernel state.
+% This contrast allows us to isolate how differences in platform structure and kernel interaction shape a workload’s shared data footprint.
+
+% s\mnote{Explain experiment a little first}
+We run two concurrent instances of {\em listdirs} on the same platform and record the lock accesses for each instance. We then identify shared locks by intersecting the sets of unique lock addresses accessed by both workloads. Using lock addresses, we can distinguish between global locks and per-object locks. For example,  \codesm{inode\_hash\_lock} is a global lock, \codesm{inode->i\_lock} is a distinct lock instance within every open file. Our methodology counts locks as shared only when both workloads access the same underlying object instance, ensuring we capture sharing of specific kernel data.
+
+While it is widely understood that microVMs offer stronger isolation, our goal is to move beyond qualitative wisdom and quantify the specific kernel structures that form the interference vector in each platform. In Table~\ref{tab:listdir_case_study}, we show the top shared locks (locks held in common across workloads)
+% \mnote{define shared locks} 
+ accessed by these platforms and their lock access rates (in locks acquired/sec).
+ % cut for space %across modes: (a) {\em cold start} with the initialization, and (b) {\em steady state} that represents the stable execution phase. 
+
+% \mnote{Explain data: identify the same lock by address, but in some cases may have many instances of an object each with their own lock that we identify as different, such as inode embedd lock}
+
+% \mnote{Characterize each workload first by properties, then contrast instead of jumping right into the contrast}
+The results reveal a structural difference in how these platforms expose the kernel. Under {\em lxc}, the workload interacts with a broad set of objects, spanning security (\eg \codesm{aa\_buffers\_lock}), process management, and filesystem objects.  {\em fc} accesses a narrower set of memory-management objects (\eg \codesm{struct lruvec} holding candidates for page replacement via  \codesm{lru\_lock}), consistent with {\em fc}’s guest kernel performing most memory management. {\em fc} concentrates activity on a few shared objects at high frequency, whereas {\em lxc} spreads sharing across many objects, quantifying the narrower interface of microVMs compared to containers.
+
+% Furthermore, {\em fc} accesses a very small number of shared objects  (5 in both modes) at high frequency, whereas {\em lxc} accesses a much larger set of objects frequently (20 across modes).
+% This quantifies the narrow interface of {\em fc} compared to {\em lxc}, confirming common wisdom about containers and VMs.
+
+% {\em lxc} accesses a larger number of unique locks (20 across modes) than {\em fc} (5 in both modes), suggesting broader interaction with kernel objects and more potential for interference.
+% While there are a few hot locks common to both platforms, each also introduces platform-specific sharing patterns. \mnote{Try to focus on objects more than locks, give some examples of what LXC shares that FC does not}
+% {\em lxc} relies more on general-purpose host-kernel subsystems, including security (\eg \codesm{aa\_buffers\_lock}) and process-management components, reflecting its reliance on the host. While {\em fc} concentrates its interaction on a narrower set of memory-management objects (\eg \codesm{struct lruvec} via  \codesm{lru\_lock}), consistent with {\em fc}’s stronger use of memory isolation mechanisms.
+% Furthermore, {\em fc} accesses a very small number of shared objects at high frequency, whereas {\em lxc} accesses a much larger set of objects frequently.
+% This quantifies the narrow interface of {\em fc} compared to {\em lxc}, confirming common wisdom about containers and VMs.
+
+% While there are a few hot locks common to both platforms, such as \codesm{journal->j\_list\_lock} belonging to \codesm{struct journal\_s} for the file system journal, {\em lxc} and {\em fc} use different locks, implying different objects are shared. 
+
+% {\em lxc} acquires \codesm{aa\_buffers\_lock}, which comes from AppArmor’s security subsystem and reflects {\em lxc}’s reliance on the host kernel’s security modules. While {\em fc} shows activity on \codesm{struct lruvec} through its \codesm{lru\_lock}, a memory-management structure for managing page-reclamation lists, consistent with {\em fc}’s stronger use of memory isolation mechanisms.
+% Furthermore, {\em fc} only accesses two shared locks more than once a second, while {\em lxc} accesses 9 locks. 
+
+\myparab{A few kernel objects dominate sharing.} 
+% \mnote{We observe across multiple workloads that a few objects are highly shared, particularly relating to memory management (\codesm{zone\->lock}), scheduling, and the file sytem journal.} 
+We observe a few highly accessed shared objects on both platforms that abstract managing shared hardware resources. For memory,  we see access to the memory zones, \codesm{struct zone}, which organizes and tracks state for physical memory zones. For CPUs, we see the schedulers \codesm{tasklist\_lock} protecting the global task list, and for the file system we see accesses to \codesm{journal\_s}, which manages the journal state, synchronized via \codesm{j\_list\_lock} and \codesm{j\_state\_lock}. These recurring shared objects highlight that kernel-level sharing centers on a few critical structures that dominate the shared data footprint. %\mnote{Talk more about objects than locks here}
+
+\myparab{Incidental sharing matters for interference.} 
+% \mnote{Remind people briefly what incidental sharing is}
+We define incidental sharing as cases where workloads logically access disjoint data but, due to OS design, synchronize on shared kernel structures. Locks related to incidental sharing like the global \codesm{inode\_hash\_lock} which protects the inode cache hash table show a significant access rate (174 times/sec for {\em lxc}). 
+%\mnote{Say what this protect: hash table of all open inodes} Although this reflects false sharing rather than true data sharing, the high rate still increases opportunities for interference.  
+Because such sharing arises from kernel data structures like hash tables rather than application logic, it is difficult for tenants to anticipate or avoid. This implies that even workloads without obvious overlap in their data paths may still contend for incidental locks, leading to interference.
+
+\if 0 %cut for space
+\myparab{Cold start vs steady state.} When a workloads starts, it may access many kernel objects to acquire resources ({\em cold start}). Once a workload has resources and is running, its {\em steady state} behavior may access much fewer kernel resources. Sharing magnitude (locks acquired per second listed as lock rate) varies across {\em cold start} and {\em steady state}. While usually the rate decreases in {\em steady state}, some persistent locks are still accessed highly. The extra virtualization layers in {\em fc} add further overhead: a few lock rates are higher during \coldstart compared to {\em lxc}, reflecting increased kernel-level sharing, 
+% \mnote{Add discussion of how this can impact environments with frequent process startups, such as short-lived serverless functions.}
+%and interference, 
+%particularly during start up and initialization.
+This effect is particularly relevant for environments with frequent process startups, such as serverless functions, where workloads repeatedly operate in {\em cold start} and thus, experience exposure to elevated kernel sharing. \mnote{This section lacks detail: what are the additional object accessed? Why?}
+\fi 
+
+\myparab{Object sharing influences workload performance.} Figure~\ref{fig:case_study_list_dir_perf} shows the impact of object-level sharing on performance. We co-locate {\em listdirs} with interfering workloads (called {\em stressors}), running the same {\em listdirs} workload to create pressure on overlapping objects. We start one {\em stressor} at 10 minutes, adding additional ones every 10 minutes for 70 minutes. While {\em fc} exhibits a high level of object sharing in our traces, we observe visible performance degradation only for {\em lxc}. The lock tracing data show far more sharing of file system data (the top 5 locks acquired in {\em lxc} are all related to file system), and all are acquired more than 100 times/sec. 
+In contrast, with {\em fc} only two journal locks are accessed, making it much more robust to competing workloads. 
+
+This case study illustrates how a single workload can reveal the role of object-level sharing in software-level interference, reflecting platform design, which kernel paths are exercised, and incidental locks.  These findings highlight that object-level sharing is common during workload execution on modern isolation platforms.
+% Using {\em \toolname}, which combines dynamic tracing with object-level attribution, we can analyze object sharing beyond a single workload. A broader study across workloads is needed to capture the full scope of sharing and its implications across platforms.
+

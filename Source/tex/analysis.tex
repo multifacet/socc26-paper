@@ -1,0 +1,386 @@
+\section{Object Level Interference Analysis}
+\input{tables/top_locks_overall}
+% \begin{figure}
+%   \includegraphics[width=0.35\textwidth]{graphs/trace_usage/runtime_locktype_stacked_overall_pct.pdf}
+%    {\vspace{-0.2in}}
+
+%   \caption{Lock type usage across platforms for all workloads.}
+%   \label{fig:lock_type_distribution_runtime}
+%  {\vspace{-0.25in}}
+% \end{figure}
+
+\begin{figure*}[t]
+\centering
+     \begin{subfigure}[b]{0.33\textwidth}
+         \centering
+         \includegraphics[width=\columnwidth]{graphs/lock_magnitude_socc/common_locks_median_microbenchmarks_unstacked.pdf}
+         {\vspace{-0.22in}}
+         \caption{Microbenchmarks.}
+         \label{fig:median_micro}
+     \end{subfigure}
+      \hfill
+     \begin{subfigure}[b]{0.33\textwidth}
+         \centering
+         \includegraphics[width=\columnwidth]{graphs/lock_magnitude_socc/common_locks_median_funcbench_workloads_unstacked.pdf}
+         {\vspace{-0.22in}}
+         \caption{FunctionBench.}
+         \label{fig:median_funcbench}
+     \end{subfigure}
+        \hfill
+     \begin{subfigure}[b]{0.33\textwidth}
+         \centering
+         \includegraphics[width=\columnwidth]{graphs/lock_magnitude_socc/common_locks_median_cloud_workloads_unstacked.pdf}
+         {\vspace{-0.22in}}
+         \caption{Cloud Workloads.}
+         \label{fig:median_cloud}
+     \end{subfigure}
+     \hfill
+        \begin{subfigure}[b]{0.33\textwidth}
+         \centering
+         \includegraphics[width=\columnwidth]{graphs/lock_magnitude_socc/total_rate_microbenchmarks_unstacked.pdf}
+        {\vspace{-0.22in}}
+         \caption{Microbenchmarks.}
+         \label{fig:rate_micro}
+     \end{subfigure}
+    \hfill
+     \begin{subfigure}[b]{0.33\textwidth}
+         \centering
+         \includegraphics[width=\columnwidth]{graphs/lock_magnitude_socc/total_rate_funcbench_workloads_unstacked.pdf}
+         {\vspace{-0.22in}}
+         \caption{FunctionBench.}
+         \label{fig:rate_funcbench}
+     \end{subfigure}
+      \hfill
+     \begin{subfigure}[b]{0.33\textwidth}
+         \centering
+         \includegraphics[width=\columnwidth]{graphs/lock_magnitude_socc/total_rate_cloud_workloads_unstacked.pdf}
+         {\vspace{-0.22in}}
+         \caption{Cloud Workloads.}
+         \label{fig:rate_cloud}
+     \end{subfigure}
+     
+     \includegraphics[width=0.5\textwidth]{graphs/lock_magnitude_socc/legend_category_specific_sidebyside.pdf}
+     {\vspace{-0.25in}}
+     % \caption{Aggregate lock count median shown in~\ref{fig:median_micro}-~\ref{fig:median_cloud} and figures~\ref{fig:rate_micro}-~\ref{fig:rate_cloud} represent the total average lock access rate across platforms for different workload categories.}
+     \caption{Figures~\ref{fig:median_micro}–\ref{fig:median_cloud} show the median aggregate lock counts and figures~\ref{fig:rate_micro}-\ref{fig:rate_cloud} show average access rates across platforms for each workload category.}
+      {\vspace{-0.18in}}
+    \label{fig:lock_median_rate}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+     \begin{subfigure}[b]{0.33\textwidth}
+         \centering
+         \includegraphics[width=\columnwidth]{graphs/subsystem_analysis/subsystem_funcbench_runc.pdf}
+        {\vspace{-0.22in}}
+         \caption{lxc.}
+         \label{fig:runc_funcebench_subsystem}
+     \end{subfigure}
+      \hfill
+     \begin{subfigure}[b]{0.33\textwidth}
+         \centering
+         \includegraphics[width=\columnwidth]{graphs/subsystem_analysis/subsystem_funcbench_runsc-kvm.pdf}
+         {\vspace{-0.22in}}
+         \caption{gv.}
+         \label{fig:runsc_funcbench_subsystem}
+     \end{subfigure}
+      \hfill
+      \begin{subfigure}[b]{0.33\textwidth}
+         \centering
+         \includegraphics[width=\columnwidth]{graphs/subsystem_analysis/subsystem_funcbench_fc.pdf}
+         {\vspace{-0.22in}}
+         \caption{fc.}
+         \label{fig:fc_funcbench_subsystem}
+     \end{subfigure}
+    {\vspace{-0.18in}}
+
+     \includegraphics[width=0.85\textwidth]{graphs/subsystem_analysis/legend_funcbench_kernel_subsystem.pdf}
+      {\vspace{-0.25in}}
+     \caption{Funcbench total lock access rate by subsystems. Most workloads show high usage in \textit{mm} and \textit{fs} across platforms.}
+      {\vspace{-0.18in}}
+    \label{fig:all_runtime_funcbench_subsystem}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+     \begin{subfigure}[b]{0.33\textwidth}
+         \centering
+         \includegraphics[width=\columnwidth]{graphs/subsystem_analysis/subsystem_cloudworkloads_runc.pdf}
+         {\vspace{-0.22in}}
+         \caption{lxc.}
+         \label{fig:runc_cloud_subsystem}
+     \end{subfigure}
+      \hfill
+     \begin{subfigure}[b]{0.33\textwidth}
+         \centering
+         \includegraphics[width=\columnwidth]{graphs/subsystem_analysis/subsystem_cloudworkloads_runsc-kvm.pdf}
+         {\vspace{-0.22in}}
+         \caption{gv.}
+         \label{fig:runsc_cloud_subsystem}
+     \end{subfigure}
+      \hfill
+      \begin{subfigure}[b]{0.33\textwidth}
+         \centering
+         \includegraphics[width=\columnwidth]{graphs/subsystem_analysis/subsystem_cloudworkloads_fc.pdf}
+         {\vspace{-0.22in}}
+         \caption{fc.}
+         \label{fig:fc_cloud_subsystem}
+     \end{subfigure}
+     
+     \includegraphics[width=0.85\textwidth]
+     {graphs/subsystem_analysis/legend_cloud_kernel_subsystem.pdf}
+      {\vspace{-0.25in}}
+     \caption{Cloud workloads total lock access rate by subsystems. Most workloads show high usage in \textit{mm} and \textit{fs} across platforms.}
+      {\vspace{-0.18in}}
+    \label{fig:all_runtime_cloud_subsystem}
+\end{figure*}
+
+Our evaluation goals are: 
+\begin{packeditemize}
+    %\item What are the different locks and data structures accessed by a workload?
+    \item How does object-level sharing and hence \textit{data isolation}, vary across isolation platforms? 
+    \item What kernel objects constitute the \textit{shared data footprint} of a workload, and how does this footprint vary across different classes of workloads?
+    % \item Which shared objects are accessed most frequently? \mnote{Seems the same as the previous goal}
+    \item Which kernel subsystems dominate object-level sharing across platforms?
+  
+\end{packeditemize}
+
+%\anote{why answering these questions makes sense}
+Answering these questions links object-level behavior to system-level isolation, revealing how platforms shift interference and identifying sensitive workloads and critical kernel subsystems.
+% Answering these questions links object-level behavior with system-level isolation outcomes. Hence, allowing us to reason about how platforms shift interference, which workloads are inherently sensitive, and which kernel subsystems are most critical.
+
+
+\subsection{Platform Impact on Object Sharing}
+% We begin (\S\ref{sec:sharing_magnitude}) by quantifying the extent of kernel-level sharing across workloads and isolation platforms to establish how widespread object interaction is. We then ( \S\ref{sec:object_analysis}) attribute these events to specific kernel objects, revealing the data structures that drive cross-workload interference.
+We first quantify the extent of kernel-level sharing across workloads and platforms (\S\ref{sec:sharing_magnitude}), then attribute these events to specific kernel objects driving cross-workload interference (\S\ref{sec:object_analysis}).
+
+% our analysis by examining how the number, frequency, and type of shared kernel objects accessed varies across isolation platforms.
+
+\subsubsection{\textbf{Sharing magnitude}}
+\label{sec:sharing_magnitude}
+We use two metrics to characterize the sharing magnitude of different workloads on different platforms: (a) the median lock count, calculated by summing the median access count  for each lock type (spinlock, mutexes, \textit{etc.}) across runs, and (b) the average lock access rate across all shared locks. 
+These metrics (Figure~\ref{fig:lock_median_rate}) are reported per platform and mode (cold start and steady state), with FunctionBench and cloud workloads aggregated over all stress-ng {\em stressors}. While this subsection 
+quantifies sharing, we provide a detailed analysis of the specific kernel objects in \S\ref{sec:object_analysis}.
+% establishes the quantitative scale of 
+% \footnote{Both metrics serve as measures of central tendency for the observed data. We use the median lock count to provide a representative footprint that is robust to sporadic outlier runs. We use the average for access rates to ensure that the cumulative pressure of high-frequency sharing events is reflected in the final intensity measure.}
+
+% \mnote{Just to confirm: does 129 locks mean there are 129 distinct locks? We use the phrase "summing" in the previous paragraph, which could mean that locks are counted twice. Or are we unioning the sets of locks?}\anote{distinct shared lock identified by address, taken median for each lock type over three runs and then summed together (median spin + median mutex etc}
+Overall, {\em lxc} exhibits the broadest sharing footprint, acquiring 129 locks for microbenchmarks, 114 for FunctionBench, and 199 for cloud workloads, roughly 2.5$\times$ to 6$\times$ more unique locks than {\em fc}. In contrast, {\em fc} has the narrowest object exposure, with 21, 47, and 80 locks in the same categories, respectively. 
+{\em gv} closely follows {\em lxc} for FunctionBench (106) and cloud workloads (197).
+Excluding filebench for a fair comparison of microbenchmarks (as filebench did not run on {\em gv}), {\em lxc} acquires 35 shared locks, {\em gv} (16), and {\em fc} (7), confirming that {\em lxc} maintains the broadest footprint while {\em fc} remains the narrowest. These differences 
+% directly 
+reflect platform design and translate into distinct interference vectors: a broader sharing footprint increases the number of kernel objects through which co-located workloads can interact. This widespread sharing increases the likelihood of cross-workload influence and interference, making isolation guarantees weaker and harder to reason about. 
+
+Looking at the total average lock access rate for sharing intensity, a different pattern emerges. For microbenchmarks, {\em fc} shows the highest average lock access rate at 17.5K acquires/sec, more than double that of {\em lxc} at 8K. However, filebench did not run on {\em gv}. To enable a fair cross-platform comparison, we recompute the average rate excluding filebench workloads where {\em fc} has a rate of 509 acquires/sec, {\em gv} at 445, and {\em lxc} at 29. 
+We suspect that LXC uses code paths with fewer shared objects, while the virtualization layer of {\em gv} and {\em fc} causes repeated accesses to shared locks.
+Overall, we see a narrow but deep sharing pattern for {\em fc}. For FunctionBench, {\em fc} again leads with the highest access rate at 391K, slightly exceeding {\em lxc} at 350K, with {\em gv} far behind at 55K. For cloud workloads, {\em lxc} has the highest rate at 346K, followed by {\em fc} at 294K, while {\em gv} trails substantially at 152K. 
+
+This high sharing intensity of {\em fc} stems from its reliance on the host for core functionality. Although workloads execute inside a guest kernel, {\em fc} relies on (i) a KVM-based hypervisor layer and (ii) virtio-backed devices for block and network I/O, both of which ultimately depend on host kernel subsystems for memory management, scheduling, and filesystem operations. As a result, memory provisioning (via host page allocation and reclamation), virtual CPU scheduling (via host runqueues), and host-backed filesystem journaling (as virtio-blk forwards guest I/O to the host kernel) remain shared objects.
+While this design reduces the number of exposed host objects relative to {\em lxc}, it does not eliminate sharing; instead, {\em fc} narrows object breadth while concentrating access on a smaller set of shared host objects.
+% While this design reduces the number of exposed host objects compared to {\em lxc}, it does not eliminate sharing. Instead, {\em fc} shifts the isolation boundary by narrowing object breadth while concentrating access intensity on a smaller set of shared host interfaces.
+
+
+These results show that platforms differ both in how many kernel objects they share and also in how intensely they access them. While {\em fc} uses separate guest OSes, it still shows high sharing due to the added virtualization layers,
+introducing shared kernel objects that become sharing hotspots.
+In contrast, {\em gv} intercepts and handles system calls in userspace, aggregating resource acquisition in its user-mode kernel and invoking the host only for essential operations. As a result, {\em gv} achieves both narrower and lower-intensity sharing by shifting kernel functionality into its user-mode kernel,  verifying its design goal of reduced kernel reliance. 
+
+
+
+Moreover, we observe a higher lock count and access rate across most workload–platform combinations in {\em cold start} mode (with some exceptions), reflecting initialization overhead. In comparison, {\em steady state} mode shows lower lock count and rate for some workloads, although some workloads maintain high rates, indicating persistent sharing of kernel objects (\eg file-metadata operations). Both {\em lxc} and {\em fc} exhibit high rates, mostly in {\em cold start} mode, with {\em fc} at times higher than {\em lxc}. This behavior highlights how platform design influences initialization behavior: additional virtualization layers introduce extra kernel interactions for setting up virtual devices, memory mappings, and filesystem metadata, increasing synchronization pressure. 
+
+
+\textbf{Summary:} Isolation platforms differ in both the \textit{breadth} of shared kernel objects and the \textit{intensity} with which those objects are accessed. {\em lxc} shows the widest sharing footprint, making their interference surface broad.
+{\em fc} reduces the number of exposed objects but concentrates activity on a smaller set of objects, producing a narrow and deep footprint. {\em gv} has the lowest access rates overall 
+and comparatively lower lock counts for some workloads.
+{\em cold start} amplifies these effects, highlighting that isolation concerns extend beyond performance latency to kernel-level sharing. Overall, these results show that isolation is not a binary property of a platform: platform design reshapes object-level sharing in different ways, exposing trade-offs that are hidden by coarse abstractions such as VM \vs container.
+
+
+
+\subsubsection{\textbf{Highly shared objects and type of sharing}}
+\label{sec:object_analysis}
+
+In practice, most objects are accessed only infrequently, but a few recur across workloads and runtimes, forming persistent sharing points. Table~\ref{tab:top_shared_locks_summary_overall} shows the number of \textit{trace points}, the number of distinct workload–stressor–platform–mode combinations (out of 2,785 total executions; microbenchmarks exclude stressors) in which a given lock (uniquely identified by its {name, type} pair (\eg {\codesm{tasklist\_lock}, read\_rw})) is observed at least once.
+% Each lock is uniquely identified by its {name, type} pair (e.g., {\codesm{tasklist\_lock}, read\_rw}). For example, lock \codesm{folio\_wait\_table[i]} protecting appears in only six workload–platform–mode combinations, exclusively under {\em gv} with very low rate (0.04), indicating it is not commonly used.
+% This metric captures how broadly a kernel object is shared across workloads and executions: higher trace points indicate the object was shared across more workloads and executions, and hence more significant. 
+Higher trace points indicate broader sharing and greater significance. 
+The most significant recurring sharing falls into three categories.
+
+\myparab{1. Resource-driven serialization.}  
+    These data structures manage physical resources that require strict serialization.
+    In {\em memory management}, \codesm{struct zone} (via \codesm{zone->lock}, a dynamic per-object lock, which protects per-zone free area lists in the memory allocator) is extremely frequent (with 301 trace points). 
+    
+    In memory management, \codesm{struct lruvec} protected by \codesm{lruvec->lru\_lock} (a dynamic per-object lock)  appears in 148 trace points. The \codesm{lruvec} structure organizes pages into LRU lists that are central to global page replacement, page reclamation, and memory cgroup accounting. While \codesm{lruvec} structures can be partitioned by memory cgroups, 
+    % they remain global sharing points because 
+    page reclamation and page cache management require global coordination across workloads to maintain a consistent view of memory pressure. As a result, even workloads with small memory footprints contend for the same \codesm{lruvec} objects during reclamation or file I/O, making them a persistent source of cross-workload interference.
+    
+\myparab{2. Filesystem and I/O serialization.} 
+    These objects manage the filesystem and the integrity of persistent state. \codesm{struct dentry}, protected by \codesm{dentry->d\_lock}  (a fine-grained lock with 83 trace points), caches directory entries for accelerated pathname resolution.
+    % during lookups and updates. The dcache provides a global directory lookup structure that accelerates pathname resolution across the system. 
+    Because it maintains a shared view of filesystem namespace state, operations on different files may still converge on shared dentry structures and hash tables, making it a frequent synchronization point across workloads. 
+    
+    Similarly, journaling structures such as \codesm{struct journal\_s} via \codesm{journal->j\_state\_lock} (279 trace points) and \codesm{journal->j\_list\_lock} (156 trace points) are prominent
+    with high lock rates across workloads and platforms.
+    % The journal ensures crash consistency and ordering of filesystem updates by coordinating metadata modifications before they are committed to disk. 
+    The journal ensures crash consistency and ordering of the filesystem by coordinating metadata modification before disk commit.
+    Since the filesystem maintains a single, consistent state for the underlying physical block device, these locks serialize metadata changes across workloads, making them dominant synchronization points.
+
+    Notably, we observe substantial filesystem synchronization under {\em{fc}} as well. Although {\em{fc}} executes workloads inside a microVM with a separate guest kernel, storage I/O is exposed through virtio-blk devices backed by files on the host filesystem. While the guest has its own virtual filesystem, its persistent metadata updates are eventually serialized by the host's journaling structures. This design reduces direct kernel sharing but does not eliminate shared metadata paths, explaining why filesystem-related locks remain highly active even under VM-based isolation. 
+    
+\myparab{3. Global serialization.} 
+    These objects maintain the global visibility of system state, creating sharing between logically disjoint workloads.
+    \codesm{inode\_hash\_lock} synchronizes the {\em global inode hash} table, to efficiently manage and access inodes, using a coarser global lock in the VFS layer. This represents incidental sharing: workloads accessing entirely different filesystems or isolated mount namespaces can still collide 
+    % on this lock 
+    because the kernel maintains a single global hash table to index all inodes. Similarly, \codesm{tasklist\_lock} (157 trace points), a static global \codesm{rwlock} in {\em process management}, serializes access to the {\em global system task list}, a coarse sharing point.  
+
+\myparab{Other observations.}
+We summarize the top-accessed objects (by acquires/sec) in Table~\ref{tab:top_shared_locks_summary_overall}.
+Cold start largely accesses the same set of highly shared objects as steady state, but with different acquisition rates. 
+We also see that fine-grained and coarse-grained locks both contribute to sharing, though in different ways. Fine-grained locks such as \codesm{bgl->locks[i].lock} (per-block group) associated with \codesm{ext4\_sb\_info} protect specific filesystem metadata regions; although individually less intense, they create partitioned sharing surfaces tied to particular resource subsets.
+% Fine-grained locks, such as the \codesm{bgl->locks[i].lock} (per-block group) associated with \codesm{ext4\_sb\_info}, are localized in scope; each instance protects only a specific, narrow segment of the filesystem's block metadata. While these individual locks may not exhibit the highest acquisition rates, they represent a partitioned sharing surface where interference is tied to specific resource subsets.
+%
+% \codesm{struct zone} objects, protected by \codesm{zone->lock} are localized in their scope \ie, each instance protects a narrower system resource. \mnote{Do we have another example of fine-grained sharing? While zone->lock isn't global, there are only a few zones so effectively it acts like a global and is a bad example} However, the sheer volume of acquisitions means there are more opportunities for workloads to collide and interfere. 
+ In contrast, global objects such as the global system task list (\codesm{tasklist\_lock}) or the global page directory (\codesm{pgd\_lock}) serialize a broad portion of kernel activity. These patterns show that interference stems both from frequent contention on fine-grained objects and from the breadth of coarse global objects—and across platforms, both persist.
+
+% \mnote{Do we/can we have any analysis of incidental sharing?}
+
+\textbf{Summary:} A recurring set of shared objects, including both fine-grained per-object locks and coarse global locks, dominates sharing across workload-platform combinations. These objects persist across isolation boundaries because they protect shared host functionalities such as memory allocation, filesystem consistency, and global kernel state.
+Workloads in {\em cold start} amplify kernel-level sharing across platforms, while in {\em steady state} many reduce but do not eliminate such sharing. This concentration suggests that mitigation should target recurring hot objects rather than broad system-wide redesigns. While some pressure can be reduced at the workload level (\eg disabling journaling for short-lived serverless tasks), stronger isolation requires privatizing or partitioning frequently contended kernel structures~\cite{ref:vkernel}. In particular, further partitioning allocator and journaling data structures could meaningfully reduce cross-workload interference.
+
+\subsection{Workloads' Sensitivity to Object Sharing Across Platforms}
+We now analyze how different classes of workloads impact the isolation of a platform design. We define {\em sensitivity} as the extent to which a workload’s sharing profile varies across platforms in terms of breadth (how many shared objects), intensity (how frequently they are accessed), and composition (which kernel subsystems and data structures are involved). 
+% \anote{revisit definition after analysis, it should align with the analysis}
+
+% We use sensitivity to capture both the breadth of kernel objects a workload touches and the intensity with which it stresses them, as reflected in shared lock counts and acquisition rates.
+\subsubsection{\textbf{Microbenchmarks}}
+% \mnote{Define sensitivity here}
+Across microbenchmarks as shown in Figures~\ref{fig:median_micro} and ~\ref{fig:rate_micro}, we observe that most workloads acquire relatively few locks in the {\em steady state}, with sharing dominated by initialization effects. 
+% Memory microbenchmarks are lean on locking: they show almost no acquisitions in {\em steady state} but spikes during {\em cold start} (\eg 166 under {\em fc}). \codesm{zone} and \codesm{lruvec} objects are the most accessed objects for the memory benchmark across all runtimes, reflecting access to globally managed memory state that is exercised primarily during allocation and setup. This reveals that while platforms may successfully isolate memory allocation via a resident working set during {\em steady states} to some degree, they remain structurally dependent host for global management paths during resource acquisition. Therefore, during periods of high memory demand or {\em cold state} initialization, co-located workloads remain prone to interference via these objects; the choice of platform may reduce the degree of sharing but cannot eliminate it. 
+Memory microbenchmarks are lean on locking: they show almost no acquisitions in {\em steady state} but spikes during {\em cold start}. After initialization, they operate largely within an established working set, and therefore show minimal sustained synchronization. During cold start, however, they converge on global memory-management such as \codesm{zone} (via \codesm{zone->lock}, which protects per-zone free area lists in the page allocator) and \codesm{lruvec} (via \codesm{lruvec->lru\_lock}, which organizes pages into lists for reclamation and memory pressure accounting). On {\em {lxc}}, allocation paths interact directly with the host, exposing the page allocator and reclamation state throughout execution. 
+% Under {\em lxc}, allocation directly interacts with host allocator and reclamation structures. 
+While on {\em fc}, steady-state allocation is mostly confined to the guest, but cold start amplifies sharing due to VM setup and host-backed memory provisioning. {\em gv} lies in between, mediating allocation in userspace while still relying on host memory-management paths for faults and shared regions.
+
+
+File-metadata operations (createfiles, deletefiles, listdirs) are the most lock-intensive across platforms. This behavior is dominated by filesystems structures such as  \codesm{journal\_s} (via \codesm{journal\->j\_state\_lock} and \codesm{journal{-}{>}j\_list\_lock}), \codesm{ext4\_sb\_info} (storing filesystem-specific state), \codesm{super\_block}, \etc We also observe high acquisition rates even on {\em fc} for \codesm{journal\_s} during {\em steady state}. Although {\em fc} runs workloads inside a microVM,
+% with a dedicated guest kernel, 
+storage I/O is ultimately handled by the host through virtio-based devices backed by host filesystem. As a result, filesystem metadata updates from the guest are translated into host-side operations that still interact with journaling state. 
+% While this indirection reduces exposed synchronization points, it cannot eliminate shared metadata paths.
+This shows that filesystem hierarchy is difficult to isolate, even in microVMs; metadata operations remain a universal contention point regardless of the isolation boundary.
+
+
+Process creation ({\em fork}) lies between memory and filesystem workloads in sharing sensitivity: it acquires more locks than memory workloads but at lower rates than file-metadata workloads, indicating coarse yet infrequent sharing. The objects involved differ by platform. Under {\em lxc}, {\em fork} interacts directly with host memory and scheduler structures, including page-cache objects such as \codesm{address\_space} (represents the page-cache mapping of a file and tracks cached pages associated with an inode) and \codesm{list\_lru\_node}, as well as global task state via \codesm{tasklist\_lock}, reflecting tight coupling to host memory-management and VFS subsystems. Under {\em gv}, {\em fork} primarily surfaces allocator-related objects such as \codesm{zone} and \codesm{swap\_cgroup\_ctrl} (tracks memory usage for swap control groups), since memory provisioning and scheduling still rely on host resources despite sandbox mediation. In contrast, under {\em fc}, most process management occurs within the guest kernel, avoiding host task-table updates, but {\em fork} still manifests through memory provisioning (\codesm{lruvec}) and scheduler structures such as runqueues (which serialize access to the CPU’s per-core runqueue via \codesm{rq->\_\_lock}), especially during cold start. Thus, process creation introduces short-lived but unavoidable shared-state interactions across all platforms, making bursts of task creation structurally sensitive phases for isolation.
+
+% Process creation ({\em fork}) lies between memory and filesystem workloads in terms of sharing sensitivity. It acquires more locks than memory workloads but at substantially lower rates than file-metadata workloads, indicating coarse but infrequent sharing. However, the specific objects involved differ across platforms, reflecting how each runtime maps process abstractions to host structures. Under {\em lxc}, {\em fork} interacts directly with host memory and scheduling structures, including page-cache and memory-related objects such as \codesm{address\_space} (represents the page-cache mapping of a file and tracks cached pages associated with an inode) and \codesm{list\_lru\_node}, in addition to scheduler state (\codesm{via tasklist\_lock}). This reflects tight coupling between process creation and the host’s memory-management and VFS subsystems. Under {\em gv}, {\em fork} activity primarily surfaces allocator and memory-control objects such as \codesm{zone} and \codesm{swap\_cgroup\_ctrl} (tracks memory usage for swap control groups). Although gv mediates execution inside a sandbox, it still relies on host-side resources for memory provisioning and scheduling, keeping it dependent on shared host structures during bursts of task creation. In contrast, under {\em fc}, most process management occurs within the guest kernel. The host does not update its own process tables when the guest forks internally, reducing exposure to host-level task-management structures. However, {\em fork} still manifests through memory provisioning and scheduling objects such as \codesm{lruvec} and runqueues (which serializes access to the CPU's per-core runqueue via \codesm{rq->\_\_lock}), especially during cold start. Thus, {\em fc} shifts process-related sharing away from broad host process-management paths toward narrower memory and scheduler interfaces. From an isolation perspective, process creation introduces short-lived but unavoidable shared-state interactions across all platforms, making bursts of task creation—such as scaling events or job startup—structurally sensitive phases.
+
+% Process creation ({\em fork}) lies between these extremes. It acquires more locks than memory (median 4–8 in {\em lxc} and {\em gv}), but at much lower rates than file workloads, indicating coarse but infrequent sharing. From an isolation perspective, this suggests that process management introduces short-lived but unavoidable shared-state interactions, making workloads sensitive to interference during bursts of task creation (\eg scaling events or job startup) on {\em lxc} and {\em gv}, even if steady-state interference remains limited. In {\em fc}, the guest kernel manages its own processes internally, so the host does not need to synchronize or update its own process tables when the guest forks. In contrast{\em lxc} and {\em gv} are more closely tied to the host. Even though gv has a sandbox, it still relies on host-side resources to manage its tasks, which keeps it dependent on host-wide locks.
+
+% Finally, synchronization (futex) and compute (sysbench) benchmarks touch only a handful of locks (median 1–7), with generally low rates, apart from {\em cold start} spikes under {\em fc} (futex: 90, sysbench: 85). This indicates that while these workloads are largely insulated from sustained object sharing, transient phases can still amplify sharing, temporarily weakening isolation guarantees during initialization or synchronization-heavy startup phases. Moreover, while {\em fc} provides better isolation during the steady state, the process of creating a fully isolated VM requires a high-intensity burst of resource allocation on the host. This makes {\em fc} very effective at separating workloads once they are running, but it creates a specific point of contention during the cold start phase.
+
+Finally, synchronization (futex) and compute (sysbench) benchmarks show the narrowest sharing footprint, though platform designs shift the point of contention. {\em fc} concentrates sharing on scheduler structures like \codesm{rq->\_\_lock} to manage virtual CPUs, while {\em lxc} exposes a broader range of host VFS and memory objects. In contrast, {\em gv} limits interaction primarily to host-side memory allocators via the \codesm{zone->lock}, as its sandbox layer shields the host from most other activity.
+
+% Platform design further shapes these patterns. {\em lxc} has the widest data footprint for microbenchmarks (48), exposing core kernel locks like \codesm{pgd\_lock} and \codesm{inode\_hash\_lock} found only in this runtime. {\em fc} and {\em gv} cover fewer (16 and 14), but with distinctive ones such as \codesm{lruvec->lru\_lock} on {\em fc} and \codesm{shmem\_swaplist\_mutex} on {\em gv}. Despite these differences, all three converge on a small set of common objects, most prominently \codesm{zone->lock}, that appear across workloads and modes. This convergence highlights a fundamental limit of platform-based isolation: while platforms can reshape and reduce the object exposure surface, a core set of kernel objects remains shared, bounding the degree of achievable isolation even for simple workloads.
+
+% \mnote{Overall I think we can cutdown on the numbers in the text as they are in the figures as well. What we want is (a) more comparisons - what is different across subsystems, workloads, platofrms, and (b) what about the platform implementation or workload behavior causes the difference (e.g., how files are virtualized, how memory allocation happens, how much FS activity or MM activity there is in a workload)}
+
+\subsubsection{\textbf{Serverless Workloads}}
+
+%  In {\em cold start}, {\em lxc} and {\em gv} expose the broadest set of shared objects (12–20 for cnn, image, and model),
+% while {\em fc} often has high acquisition rates ($\sim$40K in model training and video 
+% processing) with a narrower number of shared locks (6-7). \mnote{From what objects? mm or FS or what?}
+% CNN and face detection occupy a middle ground, involving a moderate number of shared locks (7–12) with rates ranging from $\sim$419 to 27K. RNN exhibits the narrowest sharing breadth (5–8 locks) but still spikes under {\em fc} ($\sim$20K). 
+% By contrast, in {\em steady state} the highest sustained rates come from image 
+% processing and video processing (up to 65K in {\em lxc},  58K in {\em fc}), with {\em gv} staying much lower (less than 150) despite moderate shared locks (4–7). CNN and face detection remain moderate, while model training and rnn have the lowest overall rate.
+
+% During {\em cold start}, all platforms show elevated acquisition rates, but the dominant objects are concentrated in memory management and journaling.
+% Across all workloads, the dominant shared objects consistently fall within memory management and filesystem subsystems, primarily \codesm{zone}, journaling structures such as \codesm{journal\_s}, and page-cache related objects such as \codesm{address\_space}. Model training, video, and CNN show higher acquisition on allocator and journaling paths, while RNN exhibits a narrower but still allocator-driven spike.
+
+% Platform design shapes how this {\em cold start} sharing manifests. Under {\em lxc}, {\em cold start} exposes the broadest mix of host VFS and memory objects, reflecting direct interaction with host page-cache and filesystem metadata. Under {\em fc}, object diversity is narrower but peak acquisition rates are higher, concentrating on \codesm{zone}, \codesm{journal\_s}, and scheduler structures such as runqueue. {\em gv} shows a broader but generally lower-intensity profile; although it mediates system calls in userspace, memory faults and persistent file accesses still converge on host \codesm{zone} and journaling paths.
+ FunctionBench workloads (Figures~\ref{fig:median_funcbench} and~\ref{fig:rate_funcbench}) reveal distinct sharing patterns 
+% across workloads in both modes 
+driven primarily by memory-management and filesystem structures.
+During {\em cold start}, all platforms exhibit elevated acquisition rates, with sharing consistently concentrated in memory-management and filesystem subsystems. Across workloads, the dominant objects are \codesm{zone}, journaling structures such as \codesm{journal\_s}, and page-cache related objects such as \codesm{address\_space}; model training, video processing, and CNN stress allocator and journaling paths more heavily, while RNN shows a narrower but still allocator-driven spike. Platform design shapes how this sharing manifests: {\em lxc} exposes a broad mix of host VFS and memory objects due to direct interaction with page-cache and filesystem metadata; {\em fc} narrows object diversity but concentrates peak acquisition on \codesm{zone}, \codesm{journal\_s}, and scheduler structures such as runqueues during VM setup and virtio-backed I/O; and {\em gv} presents a broader but generally lower-intensity profile, as memory faults and file accesses still converge on host \codesm{zone} and journaling paths despite user-space mediation.
+
+In {\em steady state}, workloads separate into two groups. Image and video processing maintain comparatively higher sustained sharing across platforms due to repeated file I/O and memory access, keeping \codesm{journal\_s} and \codesm{zone} active. In contrast, model training and RNN stabilize after initialization and become more compute-bound, with sharing largely confined to allocator structures such as \codesm{zone} and occasional \codesm{lruvec} activity. CNN and face detection occupy a middle ground, showing moderate sustained allocator and page-cache interaction. Platform differences persist in the steady state. {\em lxc} continues to expose a broader set of VFS and memory objects, reflecting direct host-kernel interaction. {\em fc} maintains a narrow-and-deep profile, concentrating sharing on allocator, journaling, and scheduler objects. {\em gv} spreads interaction across a moderate set of objects but generally at lower acquisition intensity. 
+
+% Thus, for serverless workloads, isolation is shaped not only by workload behavior but by how platform architecture distributes or concentrates object-level sharing during both initialization and sustained execution.
+
+
+% Looking at distinct locks, {\em lxc} spans the widest range of kernel subsystems with 31 unique locks, spanning process management (\codesm{tasklist\_lock}), VFS (\codesm{dentry->d\_lock}), and journaling (\codesm{journal->j\_revoke\_lock} that protects protects revoke map). {\em fc} adds 12 unique locks, including \codesm{rq->\_\_lock} (protects runqueue) and writeback locks.
+% {\em gv} shows the largest number of unique locks in \coldstart (19), exposing virtualization specific structures via \codesm{(kvm)->mmu\_lock} and \codesm{inode\_hash\_lock}. Common to all platforms are a small number of heavily stressed objects, such as \codesm{zone->lock} and \codesm{journal->j\_state\_lock}, which remain heavily stressed even in {\em steady state}. 
+% These results highlight that serverless workloads remain sensitive to kernel synchronization both through recurring core locks and through new locks introduced by platform design.
+
+% Unlike microbenchmarks, serverless workloads spend a significant fraction of their lifetime in cold-start and bursty execution phases~\cite{ref:vhive}, making transient sharing patterns first-order effects rather than anomalies. As a result, platform designs that concentrate sharing into short, high-intensity bursts (as seen in {\em fc}) can expose serverless workloads to amplified sharing during invocation spikes, even if steady-state data isolation appears strong. {\em lxc} exhibits both broad sharing breadth and high acquisition rates due to its direct reliance on host kernel structures, while {\em gv} shows consistently lower acquisition rates despite moderate sharing breadth, resulting in more stable behavior across invocation phases. 
+% % This behavior is consistent with {\em gv}'s design goal of reducing direct interaction with the host kernel. 
+
+% Thus, in serverless settings, the degree of isolation is shaped less by average sharing and more by how platform design amplifies or dampens short-lived sharing during invocation-driven execution. While {\em fc} is architecturally optimized for serverless density, the high-intensity bursts during its cold-start phase represent a concentrated interference vector that is significantly reduced in the more mediated architecture of {\em gv}. This also highlights a fundamental tension between resource efficiency and isolation guarantees: maintaining workloads in a warm state allows {\em fc} to operate in a low-sharing steady state but incurs idle resource overhead, whereas aggressive cold-starting improves efficiency at the cost of increased object-level sharing during initialization. Therefore, the degree of achievable isolation depends not only on workload behavior but also on platform design choices that govern how object-level sharing is managed.
+
+Unlike microbenchmarks, serverless workloads spend much of their lifetime in cold-start and bursty execution phases~\cite{ref:vhive}, making transient sharing patterns central to isolation. Isolation is therefore shaped less by steady-state averages and more by how platform design amplifies or dampens short-lived object-level sharing. 
+{\em lxc} exposes broad and consistently intense sharing, {\em gv} maintains lower-intensity behavior, while {\em fc} concentrates sharing into high-intensity cold-start bursts, creating focused interference despite stronger steady-state isolation. This highlights a trade-off between efficiency and isolation: aggressive cold starts improve utilization but increase object-level sharing during initialization.
+
+% {\em lxc} exposes broad and consistently intense sharing due to direct host-kernel interaction, while {\em fc} concentrates sharing into high-intensity cold-start bursts, creating focused interference despite stronger steady-state isolation. {\em gv}, in contrast, maintains lower acquisition intensity, resulting in more stable behavior across invocation phases. This highlights a tension between efficiency and isolation: aggressive cold-starting improves resource utilization but increases object-level sharing during initialization.
+
+
+\subsubsection{\textbf{Cloud Workloads}}
+Cloud workloads shown in Figures~\ref{fig:median_cloud} and~\ref{fig:rate_cloud} diverge most across platforms, reflecting how each platform handles sustained, resource-heavy execution.
+In {\em steady state}, {\em lxc} consistently shows both high lock counts and high acquisition rates 
+across data analytics, data serving, graph analytics, and in-memory analytics, showing a broad and intense exposure to the host kernel, leaving these workloads highly vulnerable to object sharing from co-located workloads. 
+{\em fc}, in contrast, maintains a narrower footprint with fewer locks 
+but continues to exert high pressure on specific hot objects, notably in data analytics and in data serving.
+While it achieves negligible sharing with in-memory analytics and media streaming, its narrow but deep sharing profile in data-heavy tasks suggests that isolation is concentrated rather than eliminated. {\em gv} occupies an intermediate position: it has moderate lock coverage but has lower rates, except in media streaming surpassing {\em fc}. 
+
+
+As we previously observed for serverless workloads, this divergence is also visible in the diversity of kernel objects, {\em lxc} using 43 unique locks, {\em gv} 25, and {\em fc} 15 across modes. {\em lxc} spans sharing across diverse subsystems: \codesm{uts\_sem} (protects uts namespace), \codesm{proc\_subdir\_lock} (protects procfs task subdirectory lists), and \codesm{swap\_lock} (protects global swap subsystem state), reflecting exposure to broad kernel resources. {\em gv} shows virtualization-specific locks like \codesm{free\_vmap\_area\_lock} (protects vmap area allocation lists) and \codesm{folio\_wait\_table[i]} (protects folio waitqueues), while {\em fc} adds fewer unique locks but includes important shared locks like \codesm{journal->j\_wait\_commit}. 
+% \mnote{We said this before - can we leave it out here?} Despite these architectural differences, all platforms converge on a core set of heavily stressed objects, specifically \codesm{zone} and \codesm{journal\_s}. This implies that even for long-running cloud applications, memory management and filesystem journaling remain universal bottlenecks that no current platform design can fully decouple from the host.
+
+% For cloud workloads, the isolation profile is defined by 
+%  sustained interaction with shared kernel services rather than from short-lived execution phases, making the steady-state sharing patterns a primary concern for long-running co-location. As a result, platform design shapes isolation by determining whether this pressure is broadly distributed across many kernel objects, as in {\em lxc}, or concentrated onto a small set of hot objects, as in {\em fc}. {\em gv} mediates this interaction by spreading access across a moderate set of kernel locks while keeping acquisition intensity lower, leading to more stable though not free of object-level sharing behavior. These patterns indicate that isolation is not a binary state achieved by a VM boundary, but a continuous trade-off between the breadth and intensity of kernel objects exposed ({\em lxc}) and the intensity of pressure exerted on a few critical host bottlenecks ({\em fc}). Hence, for cloud workloads, isolation is less about avoiding transient spikes and more about controlling long-term exposure to shared kernel state through platform design.
+
+For cloud workloads, isolation is driven by sustained interaction with shared kernel services rather than short-lived phases, making steady-state sharing the primary concern for long-running co-location. Platform design determines whether this pressure is broadly distributed across many kernel objects, as in {\em lxc}, or concentrated on a small set of hot objects, as in {\em fc}, with {\em gv} occupying a middle ground by spreading access while keeping intensity lower. 
+% These results show that 
+Hence, for cloud workloads, isolation is less about avoiding transient spikes and more about controlling long-term exposure to shared kernel state through platform design.
+
+\textbf{Summary:} Across all workload categories, we find that the same workload can vary significantly in object usage across platforms, shown in both lock counts and acquisition rates. This implies that a workload’s sensitivity to objects depends strongly on the platform it runs on. 
+Platform design alters not only the intensity of object usage but also the type of sharing: {\em lxc} exposes the widest variety of objects, {\em gv} introduces new synchronization points in memory and filesystems, and {\em fc} narrows diversity but concentrates pressure on hotspots like journaling and memory. Thus, sharing is platform-specific, and selecting the right platform for a workload directly shapes its object-level interference profile.
+
+
+\subsection{Dominant Kernel Subsystems}
+Kernel object usage is spread widely across the Linux codebase. 
+% To understand the distribution of these accesses,
+We plot the total of maximum average access rate (summed over the maximum rate for unique locks across modes for a given workload) for FunctionBench and cloud workloads in Figures~\ref{fig:all_runtime_funcbench_subsystem} and~\ref{fig:all_runtime_cloud_subsystem}, respectively. Our results show that across platforms, most acquisitions are concentrated across {\em mm} and {\em fs} followed by {\em kernel}. 
+% This suggests that 
+Improving workload isolation, therefore, requires rethinking how memory and filesystem state are shared, rather than simply reducing exposure to less frequently exercised kernel subsystems.
+
+% \textbf{Summary:} Object access spans throughout the kernel, with acquisitions from memory management and the filesystem subsystem dominate in our collected traces; however, the balance between these two varies across workloads. These results suggest that object sharing is not evenly distributed across the kernel but concentrated on a few subsystems.
+
+\subsection{Performance Isolation}
+\label{sec:performance}
+% Object-level sharing can impact performance due to contention for shared resources. In this section, we measure whether such sharing leads to observable performance interference.
+\begin{figure}[t]
+\centering
+    \includegraphics[width=0.75\columnwidth]{graphs/funcBench/stress_ng_trashers/model_training.pdf}
+     
+     \includegraphics[width=0.5\textwidth]{graphs/funcBench/stress_ng_trashers/funcBench_legend.pdf}
+      {\vspace{-0.32in}}
+     \caption{Performance impact on model training when run with varying stress-ng {\em stressors}.}
+     % Each stressor is launched in a 10-minute interval and follows the sequence: {\em getdent} (10-20), {\em fstat} (20-30), {\em io} (30-40), {\em mem} (40-50), and {\em fork} (50-60)
+    \label{fig:funcbench_model_training_perf}
+    {\vspace{-0.2in}}
+\end{figure}
+% Object-level sharing can impact performance due to contention for shared resources.
+To understand the impact of object sharing on performance interference, we run each FunctionBench workload for 70 minutes, launching a different stress-ng {\em stressor} every 10 minutes, starting at 10 minutes in sequence:  {\em getdent} (10-20), {\em fstat} (20-30), {\em io} (30-40), {\em mem} (40-50), and {\em fork} (50-60). 
+% We show the results for model training in Figure~\ref{fig:funcbench_model_training_perf}. 
+Figure~\ref{fig:funcbench_model_training_perf} shows model training, where latency degrades as stressors are introduced.
+% We observe noticeable latency degradation as we launch {\em stressors}, with varying dips across platforms. 
+{\em lxc} and {\em gv} experience the largest slowdown. {\em fc} is more resilient, but still has some performance dips. These results highlight that the degree of performance sensitivity is coupled to the breadth and focus of lock sharing exposed by each platform. We make similar observations for other FunctionBench workloads. 
+
+\textbf{Summary:} Object-level sharing translates into measurable performance interference under co-location, but the severity of degradation depends on the platform design.
+% Platform design determines not only which kernel objects are shared, but also how performance degrades under co-location stress. 
+These results suggest that object sharing matters for placement: co-located workloads can contend on a small number of hot kernel objects, such as memory-management or filesystem-journaling structures, even when conventional resource usage appears isolated. While cloud schedulers account for CPU, memory, and I/O demand, they rarely account for interference through shared kernel objects. Incorporating object-level usage into placement decisions could improve performance predictability and reduce cross-workload interference.
+
+
+
+
+ 
+
+
+
+

@@ -1,0 +1,1331 @@
+@misc{ref:ltp,
+  title = "Linux Test Project (LTP)",
+  key = "ltp",
+  author = "Linux Foundation",
+  note = "{\url{http://ltp.sourceforge.net/documentation/how-to/ltp.php}}",
+  year = "2023",
+}
+
+@misc{ref:lockstat,
+  title = "Lock Statistics",
+  key = "lockstat",
+  note = "{\url{https://docs.kernel.org/locking/lockstat.html}}",
+  year = "2023",
+}
+
+@misc{ref:unikernel,
+  key = "unikernel",
+  title = "Unikernels: Rethinking Cloud Infrastructure",
+  year = 2023,
+  month = oct,
+  note= "{\url{http://unikernel.org/}}",
+}
+
+@misc{ref:microservices,
+  key = "microservices",
+  title = "Microservices architecture style",
+  year = 2023,
+  note= "{\url{https://docs.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices}}",
+}
+
+@misc{ref:sysbench,
+  title = "sysbench",
+  note="\url{https://github.com/akopytov/sysbench}",
+  year="2024",
+}
+
+@misc{ref:fio,
+  title = "fio",
+  note="\url{https://github.com/axboe/fio}",
+  year="2024",
+}
+
+@misc{ref:runsc_mm,
+  title = "gVisor mm",
+  note="\url{https://github.com/google/gvisor/tree/master/pkg/sentry/mm}",
+  year="2024",
+}
+
+@misc{ref:ebpf_ns,
+  title = "bcc Reference Guide",
+  note="\url{https://github.com/iovisor/bcc/blob/master/docs/reference_guide.md\#12-bpf_get_ns_current_pid_tgid}",
+  year="2024",
+}
+
+@misc{ref:cscope,
+  title = "cscope",
+  note="\url{https://cscope.sourceforge.net/}",
+  year="2012",
+}
+
+@misc{ref:lsp,
+  key = "lsp",
+  title = "Language Server Protocol",
+  note="\url{https://microsoft.github.io/language-server-protocol/}",
+  year="2024",
+}
+
+
+@misc{ref:dcperf,
+  title = "DCPerf",
+  note="\url{https://github.com/facebookresearch/DCPerf}",
+  year="2025",
+}
+
+@misc{ref:cloudsuite,
+  key = "cloudsuite",
+  title = "Datacenter Benchmarking with CloudSuite 4.0",
+  note="\url{https://www.cloudsuite.ch/}",
+  year="2025",
+}
+
+@misc{ref:gvisor_platform,
+  key = "gvisor-platform",
+  title = "Platform Guide",
+  note="\url{https://gvisor.dev/docs/architecture_guide/platforms/}",
+  year="2025",
+}
+
+@misc{ref:video_transcode,
+  title = "FFMPEG",
+note="\url{https://github.com/facebookresearch/DCPerf/blob/v0.2.0/packages/video_transcode_bench/README.md/}",
+  year="2025",
+}
+
+@misc{ref:feedsim,
+  title = "Feedsim",
+note="\url{https://github.com/facebookresearch/DCPerf/blob/v1.0/packages/feedsim/README.md}",
+  year="2025",
+}
+
+@misc{ref:perf_lock,
+  title = "perf: Linux profiling with performance counters",
+  note="\url{https://perfwiki.github.io/main/lock-contention/}",
+  year="2026",
+}
+
+@misc{ref:hyperv_containers,
+  key = "hyperv-containers",
+  title = "Hyper-V Containers",
+  note="\url{https://learn.microsoft.com/en-us/virtualization/windowscontainers/manage-containers/hyperv-container}",
+  year="2026",
+}
+
+@inproceedings{10.1145/1950365.1950399,
+author = {Porter, Donald E. and Boyd-Wickizer, Silas and Howell, Jon and Olinsky, Reuben and Hunt, Galen C.},
+title = {Rethinking the library OS from the top down},
+year = {2011},
+isbn = {9781450302661},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/1950365.1950399},
+doi = {10.1145/1950365.1950399},
+abstract = {This paper revisits an old approach to operating system construc-tion, the library OS, in a new context. The idea of the library OS is that the personality of the OS on which an application depends runs in the address space of the application. A small, fixed set of abstractions connects the library OS to the host OS kernel, offering the promise of better system security and more rapid independent evolution of OS components.We describe a working prototype of a Windows 7 library OS that runs the latest releases of major applications such as Microsoft Excel, PowerPoint, and Internet Explorer. We demonstrate that desktop sharing across independent, securely isolated, library OS instances can be achieved through the pragmatic reuse of net-working protocols. Each instance has significantly lower overhead than a full VM bundled with an application: a typical application adds just 16MB of working set and 64MB of disk footprint. We contribute a new ABI below the library OS that enables application mobility. We also show that our library OS can address many of the current uses of hardware virtual machines at a fraction of the overheads. This paper describes the first working prototype of a full commercial OS redesigned as a library OS capable of running significant applications. Our experience shows that the long-promised benefits of the library OS approach better protection of system integrity and rapid system evolution are readily obtainable.},
+booktitle = {Proceedings of the Sixteenth International Conference on Architectural Support for Programming Languages and Operating Systems},
+pages = {291–304},
+numpages = {14},
+keywords = {library os, libos, drawbridge},
+location = {Newport Beach, California, USA},
+series = {ASPLOS XVI}
+}
+
+@article{10.1145/1961296.1950399,
+author = {Porter, Donald E. and Boyd-Wickizer, Silas and Howell, Jon and Olinsky, Reuben and Hunt, Galen C.},
+title = {Rethinking the library OS from the top down},
+year = {2011},
+issue_date = {March 2011},
+address = {New York, NY, USA},
+volume = {46},
+number = {3},
+issn = {0362-1340},
+url = {https://doi.org/10.1145/1961296.1950399},
+doi = {10.1145/1961296.1950399},
+abstract = {This paper revisits an old approach to operating system construc-tion, the library OS, in a new context. The idea of the library OS is that the personality of the OS on which an application depends runs in the address space of the application. A small, fixed set of abstractions connects the library OS to the host OS kernel, offering the promise of better system security and more rapid independent evolution of OS components.We describe a working prototype of a Windows 7 library OS that runs the latest releases of major applications such as Microsoft Excel, PowerPoint, and Internet Explorer. We demonstrate that desktop sharing across independent, securely isolated, library OS instances can be achieved through the pragmatic reuse of net-working protocols. Each instance has significantly lower overhead than a full VM bundled with an application: a typical application adds just 16MB of working set and 64MB of disk footprint. We contribute a new ABI below the library OS that enables application mobility. We also show that our library OS can address many of the current uses of hardware virtual machines at a fraction of the overheads. This paper describes the first working prototype of a full commercial OS redesigned as a library OS capable of running significant applications. Our experience shows that the long-promised benefits of the library OS approach better protection of system integrity and rapid system evolution are readily obtainable.},
+journal = {SIGPLAN Not.},
+month = mar,
+pages = {291–304},
+numpages = {14},
+keywords = {library os, libos, drawbridge}
+}
+
+@article{ref:drawbridge,
+author = {Porter, Donald E. and Boyd-Wickizer, Silas and Howell, Jon and Olinsky, Reuben and Hunt, Galen C.},
+title = {Rethinking the library OS from the top down},
+year = {2011},
+issue_date = {March 2011},
+volume = {39},
+number = {1},
+issn = {0163-5964},
+url = {https://doi.org/10.1145/1961295.1950399},
+doi = {10.1145/1961295.1950399},
+abstract = {This paper revisits an old approach to operating system construc-tion, the library OS, in a new context. The idea of the library OS is that the personality of the OS on which an application depends runs in the address space of the application. A small, fixed set of abstractions connects the library OS to the host OS kernel, offering the promise of better system security and more rapid independent evolution of OS components.We describe a working prototype of a Windows 7 library OS that runs the latest releases of major applications such as Microsoft Excel, PowerPoint, and Internet Explorer. We demonstrate that desktop sharing across independent, securely isolated, library OS instances can be achieved through the pragmatic reuse of net-working protocols. Each instance has significantly lower overhead than a full VM bundled with an application: a typical application adds just 16MB of working set and 64MB of disk footprint. We contribute a new ABI below the library OS that enables application mobility. We also show that our library OS can address many of the current uses of hardware virtual machines at a fraction of the overheads. This paper describes the first working prototype of a full commercial OS redesigned as a library OS capable of running significant applications. Our experience shows that the long-promised benefits of the library OS approach better protection of system integrity and rapid system evolution are readily obtainable.},
+journal = {SIGARCH Comput. Archit. News},
+month = mar,
+pages = {291–304},
+numpages = {14},
+keywords = {library os, libos, drawbridge}
+}
+
+
+
+@article{ref:rcu_usage,
+author = {McKenney, Paul E. and Fernandes, Joel and Boyd-Wickizer, Silas and Walpole, Jonathan},
+title = {RCU Usage In the Linux Kernel: Eighteen Years Later},
+year = {2020},
+issue_date = {July 2020},
+volume = {54},
+number = {1},
+issn = {0163-5980},
+url = {https://doi.org/10.1145/3421473.3421481},
+doi = {10.1145/3421473.3421481},
+abstract = {Read-copy update (RCU) is a scalable high-performance synchronization mechanism implemented in the Linux kernel. RCU's novel properties include support for concurrent forward progress for readers and writers as well as highly optimized inter-CPU synchronization. RCU was introduced into the Linux kernel eighteen years ago and most subsystems now use RCU. This paper discusses the requirements that drove the development of RCU, the design and API of the Linux RCU implementation, and how kernel developers apply RCU.},
+journal = {SIGOPS Oper. Syst. Rev.},
+month = aug,
+pages = {47–63},
+numpages = {17}
+}
+
+
+@ARTICLE{ref:vkernel,
+  author={Huang, Hang and Wang, Honglei and Rao, Jia and Wu, Song and Fan, Hao and Yu, Chen and Jin, Hai and Suo, Kun and Pan, Lisong},
+  journal={IEEE Transactions on Computers}, 
+  title={vKernel: Enhancing Container Isolation via Private Code and Data}, 
+  year={2024},
+  volume={73},
+  number={7},
+  pages={1711-1723},
+  keywords={Kernel;Containers;Security;Codes;Virtual machine monitors;Interference;Virtualization;Container;kernel;isolation;performance},
+  doi={10.1109/TC.2024.3383988}}
+
+@INPROCEEDINGS{ref:tailbench,
+  author={Kasture, Harshad and Sanchez, Daniel},
+  booktitle={2016 IEEE International Symposium on Workload Characterization (IISWC)}, 
+  title={Tailbench: a benchmark suite and evaluation methodology for latency-critical applications}, 
+  year={2016},
+  volume={},
+  number={},
+  pages={1-10},
+  keywords={Benchmark testing;C++ languages;Hardware;Software;Microarchitecture;Robustness;Speech recognition},
+  doi={10.1109/IISWC.2016.7581261}}
+
+@inproceedings{ref:x_containers,
+author = {Shen, Zhiming and Sun, Zhen and Sela, Gur-Eyal and Bagdasaryan, Eugene and Delimitrou, Christina and Van Renesse, Robbert and Weatherspoon, Hakim},
+title = {X-Containers: Breaking Down Barriers to Improve Performance and Isolation of Cloud-Native Containers},
+year = {2019},
+url = {https://doi.org/10.1145/3297858.3304016},
+doi = {10.1145/3297858.3304016},
+abstract = {"Cloud-native" container platforms, such as Kubernetes, have become an integral part of production cloud environments. One of the principles in designing cloud-native applications is called Single Concern Principle, which suggests that each container should handle a single responsibility well. In this paper, we propose X-Containers as a new security paradigm for isolating single-concerned cloud-native containers. Each container is run with a Library OS (LibOS) that supports multi-processing for concurrency and compatibility. A minimal exokernel ensures strong isolation with small kernel attack surface. We show an implementation of the X-Containers architecture that leverages Xen paravirtualization (PV) to turn Linux kernel into a LibOS. Doing so results in a highly efficient LibOS platform that does not require hardware-assisted virtualization, improves inter-container isolation, and supports binary compatibility and multi-processing. By eliminating some security barriers such as seccomp and Meltdown patch, X-Containers have up to 27X higher raw system call throughput compared to Docker containers, while also achieving competitive or superior performance on various benchmarks compared to recent container platforms such as Google's gVisor and Intel's Clear Containers.},
+booktitle = {Proceedings of the Twenty-Fourth International Conference on Architectural Support for Programming Languages and Operating Systems},
+pages = {121–135},
+numpages = {15},
+keywords = {cloud-native, containers, exokernel, library os, x-containers},
+series = {ASPLOS '19}
+}
+
+@inproceedings{ref:graphene,
+author = {Tsai, Chia-Che and Arora, Kumar Saurabh and Bandi, Nehal and Jain, Bhushan and Jannen, William and John, Jitin and Kalodner, Harry A. and Kulkarni, Vrushali and Oliveira, Daniela and Porter, Donald E.},
+title = {Cooperation and security isolation of library OSes for multi-process applications},
+year = {2014},
+isbn = {9781450327046},
+url = {https://doi.org/10.1145/2592798.2592812},
+doi = {10.1145/2592798.2592812},
+abstract = {Library OSes are a promising approach for applications to efficiently obtain the benefits of virtual machines, including security isolation, host platform compatibility, and migration. Library OSes refactor a traditional OS kernel into an application library, avoiding overheads incurred by duplicate functionality. When compared to running a single application on an OS kernel in a VM, recent library OSes reduce the memory footprint by an order-of-magnitude.Previous library OS (libOS) research has focused on single-process applications, yet many Unix applications, such as network servers and shell scripts, span multiple processes. Key design challenges for a multi-process libOS include management of shared state and minimal expansion of the security isolation boundary.This paper presents Graphene, a library OS that seamlessly and efficiently executes both single and multi-process applications, generally with low memory and performance overheads. Graphene broadens the libOS paradigm to support secure, multi-process APIs, such as copy-on-write fork, signals, and System V IPC. Multiple libOS instances coordinate over pipe-like byte streams to implement a consistent, distributed POSIX abstraction. These coordination streams provide a simple vantage point to enforce security isolation.},
+booktitle = {Proceedings of the Ninth European Conference on Computer Systems},
+articleno = {9},
+numpages = {14},
+series = {EuroSys '14}
+}
+
+@inproceedings{ref:fxmark,
+author = {Min, Changwoo and Kashyap, Sanidhya and Maass, Steffen and Kang, Woonhak and Kim, Taesoo},
+title = {Understanding manycore scalability of file systems},
+year = {2016},
+abstract = {We analyze the manycore scalability of five widely-deployed file systems, namely, ext4, XFS, btrfs, F2FS, and tmpfs, by using our open source benchmark suite, FXMARK. FXMARK implements 19 microbenchmarks to stress specific components of each file system and includes three application benchmarks to measure the macroscopic scalability behavior. We observe that file systems are hidden scalability bottlenecks in many I/O-intensive applications even when there is no apparent contention at the application level. We found 25 scalability bottlenecks in file systems, many of which are unexpected or counterintuitive. We draw a set of observations on file system scalability behavior and unveil several core aspects of file system design that systems researchers must address.},
+booktitle = {Proceedings of the 2016 USENIX Conference on Usenix Annual Technical Conference},
+pages = {71–85},
+numpages = {15},
+series = {USENIX ATC '16}
+}
+
+@inproceedings{ref:vhive,
+author = {Ustiugov, Dmitrii and Petrov, Plamen and Kogias, Marios and Bugnion, Edouard and Grot, Boris},
+title = {Benchmarking, analysis, and optimization of serverless function snapshots},
+year = {2021},
+url = {https://doi.org/10.1145/3445814.3446714},
+doi = {10.1145/3445814.3446714},
+abstract = {Serverless computing has seen rapid adoption due to its high scalability and flexible, pay-as-you-go billing model. In serverless, developers structure their services as a collection of functions, sporadically invoked by various events like clicks. High inter-arrival time variability of function invocations motivates the providers to start new function instances upon each invocation, leading to significant cold-start delays that degrade user experience. To reduce cold-start latency, the industry has turned to snapshotting, whereby an image of a fully-booted function is stored on disk, enabling a faster invocation compared to booting a function from scratch.  This work introduces vHive, an open-source framework for serverless experimentation with the goal of enabling researchers to study and innovate across the entire serverless stack. Using vHive, we characterize a state-of-the-art snapshot-based serverless infrastructure, based on industry-leading Containerd orchestration framework and Firecracker hypervisor technologies. We find that the execution time of a function started from a snapshot is 95\% higher, on average, than when the same function is memory-resident. We show that the high latency is attributable to frequent page faults as the function's state is brought from disk into guest memory one page at a time. Our analysis further reveals that functions access the same stable working set of pages across different invocations of the same function. By leveraging this insight, we build REAP, a light-weight software mechanism for serverless hosts that records functions' stable working set of guest memory pages and proactively prefetches it from disk into memory. Compared to baseline snapshotting, REAP slashes the cold-start delays by 3.7x, on average.},
+booktitle = {Proceedings of the 26th ACM International Conference on Architectural Support for Programming Languages and Operating Systems},
+pages = {559–572},
+numpages = {14},
+keywords = {virtualization, snapshots, serverless, datacenters, cloud computing},
+series = {ASPLOS '21}
+}
+
+@INPROCEEDINGS{ref:funcbench,
+  author={Kim, Jeongchul and Lee, Kyungyong},
+  booktitle={2019 IEEE 12th International Conference on Cloud Computing (CLOUD)}, 
+  title={FunctionBench: A Suite of Workloads for Serverless Cloud Function Service}, 
+  year={2019},
+  volume={},
+  number={},
+  pages={502-504},
+  keywords={Cloud computing;FAA;Computational modeling;Random access memory;Google;Training;Predictive models;workload;benchmark;FaaS;serverless;cloud},
+  doi={10.1109/CLOUD.2019.00091}}
+
+
+
+@inproceedings{ref:noninterference,
+author = {Murray, Toby and Matichuk, Daniel and Brassil, Matthew and Gammie, Peter and Klein, Gerwin},
+title = {Noninterference for Operating System Kernels},
+url = {https://doi.org/10.1007/978-3-642-35308-6_12},
+doi = {10.1007/978-3-642-35308-6_12},
+abstract = {While intransitive noninterference is a natural property for any secure OS kernel to enforce, proving that the implementation of any particular general-purpose kernel enforces this property is yet to be achieved. In this paper we take a significant step towards this vision by presenting a machine-checked formulation of intransitive noninterference for OS kernels, and its associated sound and complete unwinding conditions, as well as a scalable proof calculus over nondeterministic state monads for discharging these unwinding conditions across a kernel's implementation. Our ongoing experience applying this noninterference framework and proof calculus to the seL4 microkernel validates their utility and real-world applicability.},
+booktitle = {Proceedings of the Second International Conference on Certified Programs and Proofs},
+pages = {126–142},
+numpages = {17},
+keywords = {state monads, refinement, information flow, scheduling},
+series = {CPP'12}
+}
+
+
+@inproceedings {ref:fc,
+author = {Alexandru Agache and Marc Brooker and Alexandra Iordache and Anthony Liguori and Rolf Neugebauer and Phil Piwonka and Diana-Maria Popa},
+title = {Firecracker: Lightweight Virtualization for Serverless Applications },
+booktitle = {17th {USENIX} Symposium on Networked Systems Design and Implementation ({NSDI} 20)},
+year = {2020},
+isbn = {978-1-939133-13-7},
+pages = {419--434},
+url = {https://www.usenix.org/conference/nsdi20/presentation/agache},
+month = feb,
+}
+
+@misc{ref:gvisor,
+  key = "gvisor",
+  title = "gVisor",
+  year = "2024",
+  note= "{\url{https://gvisor.dev/}}",
+}
+
+
+@misc{ref:kata,
+  key = "kata",
+  title = "The speed of containers, the security of VMs",
+  year = "2024",
+  note= "{\url{https://katacontainers.io/}}",
+}
+
+@misc{ref:nabla,
+  key = "nabla",
+  title = "Nabla containers: a new approach to container isolation",
+  year = "2024",
+  note= "{\url{https://nabla-containers.github.io/}}",
+}
+
+@misc{ref:wasm,
+  key = "wasm",
+  title = "WebAssembly",
+  year = "2024",
+  note= "{\url{https://webassembly.org/}}",
+}
+
+@misc{ref:v8,
+  key = "v8",
+  title = "What is V8?",
+  year = "2024",
+  note= "{\url{https://v8.dev/}}",
+}
+
+@misc{ref:perf,
+  key = "perf",
+  title = "perf: Linux profiling with performance counters",
+  year = "2024",
+  note= "{https://perfwiki.github.io/main/}",
+}
+
+@inproceedings {ref:serverless_in_the_wild,
+author = {Mohammad Shahrad and Rodrigo Fonseca and Inigo Goiri and Gohar Chaudhry and Paul Batum and Jason Cooke and Eduardo Laureano and Colby Tresness and Mark Russinovich and Ricardo Bianchini},
+title = {Serverless in the Wild: Characterizing and Optimizing the Serverless Workload at a Large Cloud Provider},
+booktitle = {2020 USENIX Annual Technical Conference (USENIX ATC 20)},
+year = {2020},
+isbn = {978-1-939133-14-4},
+pages = {205--218},
+url = {https://www.usenix.org/conference/atc20/presentation/shahrad},
+month = jul
+}
+
+@inproceedings{ref:paragon,
+author = {Delimitrou, Christina and Kozyrakis, Christos},
+title = {Paragon: QoS-aware scheduling for heterogeneous datacenters},
+year = {2013},
+isbn = {9781450318709},
+url = {https://doi.org/10.1145/2451116.2451125},
+doi = {10.1145/2451116.2451125},
+abstract = {Large-scale datacenters (DCs) host tens of thousands of diverse applications each day. However, interference between colocated workloads and the difficulty to match applications to one of the many hardware platforms available can degrade performance, violating the quality of service (QoS) guarantees that many cloud workloads require. While previous work has identified the impact of heterogeneity and interference, existing solutions are computationally intensive, cannot be applied online and do not scale beyond few applications.We present Paragon, an online and scalable DC scheduler that is heterogeneity and interference-aware. Paragon is derived from robust analytical methods and instead of profiling each application in detail, it leverages information the system already has about applications it has previously seen. It uses collaborative filtering techniques to quickly and accurately classify an unknown, incoming workload with respect to heterogeneity and interference in multiple shared resources, by identifying similarities to previously scheduled applications. The classification allows Paragon to greedily schedule applications in a manner that minimizes interference and maximizes server utilization. Paragon scales to tens of thousands of servers with marginal scheduling overheads in terms of time or state.We evaluate Paragon with a wide range of workload scenarios, on both small and large-scale systems, including 1,000 servers on EC2. For a 2,500-workload scenario, Paragon enforces performance guarantees for 91\% of applications, while significantly improving utilization. In comparison, heterogeneity-oblivious, interference-oblivious and least-loaded schedulers only provide similar guarantees for 14\%, 11\% and 3\% of workloads. The differences are more striking in oversubscribed scenarios where resource efficiency is more critical.},
+booktitle = {Proceedings of the Eighteenth International Conference on Architectural Support for Programming Languages and Operating Systems},
+pages = {77–88},
+numpages = {12},
+keywords = {scheduling, qos, interference, heterogeneity, datacenter, cloud computing},
+series = {ASPLOS '13}
+}
+
+@inproceedings {ref:deepdive,
+author = {Dejan Novakovi{\'c} and Nedeljko Vasi{\'c} and Stanko Novakovi{\'c} and Dejan Kosti{\'c} and Ricardo Bianchini},
+title = {{DeepDive}: Transparently Identifying and Managing Performance Interference in Virtualized Environments},
+booktitle = {2013 USENIX Annual Technical Conference (USENIX ATC 13)},
+year = {2013},
+pages = {219--230},
+url = {https://www.usenix.org/conference/atc13/technical-sessions/presentation/novakovi{\'c}},
+month = jun
+}
+
+@article{ref:locksmith,
+  author = {Pratikakis, Polyvios and Foster, Jeffrey S. and Hicks, Michael},
+  title = {Locksmith: {P}ractical static race detection for {C}},
+  journal = {ACM Transactions on Programming Languages and Systems},
+  volume = {33},
+  month = {January},
+  year = {2011},
+  issn = {0164-0925},
+  pages = {3:1--3:55},
+  keywords = {Data race, Locksmith, context sensitivity, contextual effects, correlation inference, race detection, sharing analysis, static analysis},
+} 
+@inproceedings{ref:yuvraj,
+author = {Patel, Yuvraj and Yang, Leon and Arulraj, Leo and Arpaci-Dusseau, Andrea C. and Arpaci-Dusseau, Remzi H. and Swift, Michael M.},
+title = {Avoiding Scheduler Subversion Using Scheduler-Cooperative Locks},
+year = {2020},
+url = {https://doi.org/10.1145/3342195.3387521},
+doi = {10.1145/3342195.3387521},
+abstract = {We introduce the scheduler subversion problem, where lock usage patterns determine which thread runs, thereby subverting CPU scheduling goals. To mitigate this problem, we introduce Scheduler-Cooperative Locks (SCLs), a new family of locking primitives that controls lock usage and thus aligns with system-wide scheduling goals; our initial work focuses on proportional share schedulers. Unlike existing locks, SCLs provide an equal (or proportional) time window called lock opportunity within which each thread can acquire the lock. We design and implement three different scheduler-cooperative locks that work well with proportional-share schedulers: a user-level mutex lock (u-SCL), a reader-writer lock (RW-SCL), and a simplified kernel implementation (k-SCL). We demonstrate the effectiveness of SCLs in two user-space applications (UpScaleDB and KyotoCabinet) and the Linux kernel. In all three cases, regardless of lock usage patterns, SCLs ensure that each thread receives proportional lock allocations that match those of the CPU scheduler. Using microbenchmarks, we show that SCLs are efficient and achieve high performance with minimal overhead under extreme workloads.},
+booktitle = {Proceedings of the Fifteenth European Conference on Computer Systems},
+articleno = {9},
+numpages = {17},
+series = {EuroSys '20}
+}
+
+
+
+@inproceedings {ref:cloudlab,
+author = {Dmitry Duplyakin and Robert Ricci and Aleksander Maricq and Gary Wong and Jonathon Duerig and Eric Eide and Leigh Stoller and Mike Hibler and David Johnson and Kirk Webb and Aditya Akella and Kuangching Wang and Glenn Ricart and Larry Landweber and Chip Elliott and Michael Zink and Emmanuel Cecchet and Snigdhaswin Kar and Prabodh Mishra},
+title = {The Design and Operation of CloudLab},
+booktitle = {2019 {USENIX} Annual Technical Conference ({USENIX} {ATC} 19)},
+year = {2019},
+pages = {1--14},
+url = {https://www.usenix.org/conference/atc19/presentation/duplyakin},
+month = jul,
+}
+
+
+@misc{ref:solaris,
+  title = "Oracle Solaris 10 Virtualization",
+  year = 2023,
+  note= "{\url{https://www.oracle.com/solaris/technologies/solaris10-virtualization.html}}",
+}
+
+
+@misc{ref:klockstat,
+  title = {kLockStat: An eBPF Tool To Monitor Linux Kernel Lock Contentions},
+  author = "Prathyush PV",
+  year = "2019",
+  month = aug,
+  note= "{\url{https://prathyushpv.github.io/2019/04/30/kLockStat.html}}",
+}
+
+@misc{ref:ebpf,
+  title = "Learn eBPF Tracing: Tutorial and Examples",
+  author="Brendan Gregg",
+  year = 2021,
+  note= "{\url{http://www.brendangregg.com/blog/2019-01-01/learn-ebpf-tracing.html}}",
+}
+
+@misc{ref:docker,
+  title = "Empowering App Development for Developers: Docker",
+  author = "Docker",
+  year = 2026,
+  note= "{\url{https://www.docker.com/}}",
+}
+
+@misc{ref:opencontainer,
+  author = {{Open Container Initiative}},
+  title = {Open Container Initiative Runtime Specification},
+  year = {2026},
+  publisher = {GitHub},
+  journal = {GitHub repository},
+  howpublished = {\url{https://github.com/opencontainers/runtime-spec}}
+}
+
+@misc{ref:lockless_1,
+  title = "An introduction to lockless algorithms",
+  author = "Paolo Bonzini",
+  year = 2023,
+  note= "{\url{https://lwn.net/Articles/844224/}}",
+}
+
+
+@misc{ref:lockless_2,
+  title = "Lockless algorithms for mere mortals
+",
+  author = "Jonathan Corbet",
+  year = 2024,
+  note= "{\url{https://lwn.net/Articles/827180/}}",
+}
+
+@misc{ref:non_blocking_1,
+  title = "Non-blocking algorithm",
+  author = "Wikipedia",
+  year = 2024,
+  note= "{\url{https://en.wikipedia.org/wiki/Non-blocking_algorithm}}",
+}
+
+
+@misc{noninterference,
+  author = "J. A. Goguen and J. Meseguer",
+  title = "Security Policies and Security Models",
+  booktitle = "Proceedings of the IEEE Symposium on Security and Privacy",
+  pages = "11--20",
+  month = apr,
+  year = "1982",
+  }
+
+
+
+@inproceedings{patel:scl:eurosys:2020,
+author = {Patel, Yuvraj and Yang, Leon and Arulraj, Leo and Arpaci-Dusseau, Andrea C. and Arpaci-Dusseau, Remzi H. and Swift, Michael M.},
+title = {Avoiding Scheduler Subversion Using Scheduler-Cooperative Locks},
+year = {2020},
+url = {https://doi.org/10.1145/3342195.3387521},
+booktitle = {Proceedings of the Fifteenth European Conference on Computer Systems},
+numpages = {17},
+series = {EuroSys '20}
+}
+
+@misc{ref:futex,
+  title = "In pursuit of faster futexes",
+  author = "Neil Brown",
+  year = 2016,
+  note= "{\url{https://lwn.net/Articles/685769/}}",
+}
+
+@misc{ref:man7-cgroups,
+  key = "man7-cgroups",
+  title = "cgroups(7) --- Linux manual page",
+  author = "Kerrisk, Michael",
+  note = "{\url{https://man7.org/linux/man-pages/man7/cgroups.7.html}}"
+}
+
+@misc{ref:man7-tc,
+  key = "man7-tc",
+  title = "tc(8) --- Linux manual page",
+  author = {{iproute2 project}},
+  note = "{\url{https://man7.org/linux/man-pages/man8/tc.8.html}}"
+}
+
+@article{ref:filebench,
+  title = "Filebench: A Flexible Framework for File System Benchmarking",
+  author = "Vasily Tarasov and Erez Zadok and Spencer Shepler",
+    journal ="Usenix ;login",
+    volume = "41",
+    number = "1",
+  year = 2016,
+  note= "{\url{https://www.usenix.org/system/files/login/articles/login_spring16_02_tarasov.pdf}}",
+}
+
+
+@inproceedings {ref:meltdown,
+author = {Moritz Lipp and Michael Schwarz and Daniel Gruss and Thomas Prescher and Werner Haas and Anders Fogh and Jann Horn and Stefan Mangard and Paul Kocher and Daniel Genkin and Yuval Yarom and Mike Hamburg},
+title = {Meltdown: Reading Kernel Memory from User Space},
+booktitle = {27th {USENIX} Security Symposium ({USENIX} Security 18)},
+year = {2018},
+isbn = {978-1-939133-04-5},
+address = {Baltimore, MD},
+pages = {973--990},
+url = {https://www.usenix.org/conference/usenixsecurity18/presentation/lipp},
+month = aug,
+}
+
+@INPROCEEDINGS{ref:spectre,
+  author={P. {Kocher} and J. {Horn} and A. {Fogh} and D. {Genkin} and D. {Gruss} and W. {Haas} and M. {Hamburg} and M. {Lipp} and S. {Mangard} and T. {Prescher} and M. {Schwarz} and Y. {Yarom}},
+  booktitle={2019 IEEE Symposium on Security and Privacy (SP)},
+  title={Spectre Attacks: Exploiting Speculative Execution},
+  year={2019},
+  volume={},
+  number={},
+  pages={1-19},
+  doi={10.1109/SP.2019.00002}}
+
+
+
+@inproceedings{ref:isolation-beyond,
+author = {Hunt, Tyler and Jia, Zhipeng and Miller, Vance and Rossbach, Christopher J. and Witchel, Emmett},
+title = {Isolation and Beyond: Challenges for System Security},
+year = {2019},
+url = {https://doi.org/10.1145/3317550.3321427},
+doi = {10.1145/3317550.3321427},
+abstract = {System security has historically relied on hardware-provided isolation primitives. However, Meltdown [36] and Spectre [30] demonstrate that basic user/kernel isolation could be bypassed in every widely deployed ISA for decades; they are a caution to system designers who accept hardware isolation guarantees as an article of faith. Hardware isolation is fallible and should be considered fallible by software systems.We argue that future systems should broaden their view to adopt techniques that compensate for weaknesses in hardware isolation and should secure and optimize the communication among isolated components. Changing algorithms to be data oblivious, so that their externally observable behavior is independent of their (secret) input data is one such technique. Securing communication requires that the timing and size of messages be independent of secret data, but how best to achieve that independence so as to limit performance and energy overheads will vary from application to application.},
+booktitle = {Proceedings of the Workshop on Hot Topics in Operating Systems},
+pages = {96–104},
+numpages = {9},
+series = {HotOS '19}
+}
+
+@inproceedings {ref:perf-isolation,
+author = {David Shue and Michael J. Freedman and Anees Shaikh},
+title = {Performance Isolation and Fairness for Multi-Tenant Cloud Storage},
+booktitle = {10th {USENIX} Symposium on Operating Systems Design and Implementation ({OSDI} 12)},
+year = {2012},
+pages = {349--362},
+url = {https://www.usenix.org/conference/osdi12/technical-sessions/presentation/shue},
+month = oct,
+}
+
+@article{ref:caliper,
+author = {Kannan, Ram Srivatsa and Laurenzano, Michael and Ahn, Jeongseob and Mars, Jason and Tang, Lingjia},
+title = {Caliper: Interference Estimator for Multi-Tenant Environments Sharing Architectural Resources},
+year = {2019},
+issue_date = {August 2019},
+volume = {16},
+number = {3},
+url = {https://doi.org/10.1145/3323090},
+doi = {10.1145/3323090},
+abstract = {We introduce Caliper, a technique for accurately estimating performance interference occurring in shared servers. Caliper overcomes the limitations of prior approaches by leveraging a micro-experiment-based technique. In contrast to state-of-the-art approaches that focus on periodically pausing co-running applications to estimate slowdown, Caliper utilizes a strategic phase-triggered technique to capture interference due to co-location. This enables Caliper to orchestrate an accurate and low-overhead interference estimation technique that can be readily deployed in existing production systems. We evaluate Caliper for a broad spectrum of workload scenarios, demonstrating its ability to seamlessly support up to 16 applications running simultaneously and outperform the state-of-the-art approaches.},
+journal = {ACM Trans. Archit. Code Optim.},
+month = jun,
+articleno = {22},
+numpages = {25},
+keywords = {mutii-core, system software metrics, fairness, interference, cache contention, DRAM bandwidth contention, Datacenter design, performance}
+}
+
+@misc{ref:data-isolation,
+      title={Pyronia: Intra-Process Access Control for IoT Applications},
+      author={Marcela S. Melara and David H. Liu and Michael J. Freedman},
+      year={2019},
+      howpublished = "\url{https://arxiv.org/pdf/1903.01950.pdf}",
+      eprint={1903.01950},
+      archivePrefix={arXiv},
+      primaryClass={cs.OS}
+}
+
+@misc{ref:prob-book,
+      title={A First Course in Probability (Chapter 4)},
+      author={Sheldon Ross},
+      year={2014},
+      howpublished ={Pearson}
+    
+}
+@misc{ref:cxl,
+      title={Compute Express Link™: The Breakthrough CPU-to-Device Interconnect CXL™},
+      year={2023},
+     howpublished = "\url{https://www.computeexpresslink.org/}",
+}
+
+@INPROCEEDINGS{ref:difc,
+  author={M. {Krohn} and E. {Tromer}},
+  booktitle={2009 30th IEEE Symposium on Security and Privacy},
+  title={Noninterference for a Practical DIFC-Based Operating System},
+  year={2009},
+  volume={},
+  number={},
+  pages={61-76},
+  doi={10.1109/SP.2009.23}}
+
+
+@INPROCEEDINGS{ref:vm-inference,
+  author={S. {Amri} and H. {Hamdi} and Z. {Brahmi}},
+  booktitle={2017 IEEE/ACS 14th International Conference on Computer Systems and Applications (AICCSA)},
+  title={Inter-VM Interference in Cloud Environments: A Survey},
+  year={2017},
+  volume={},
+  number={},
+  pages={154-159},
+  doi={10.1109/AICCSA.2017.122}
+}
+
+@inproceedings{ref:bolt,
+author = {Delimitrou, Christina and Kozyrakis, Christos},
+title = {Bolt: I Know What You Did Last Summer... In The Cloud},
+year = {2017},
+url = {https://doi.org/10.1145/3037697.3037703},
+doi = {10.1145/3037697.3037703},
+abstract = {Cloud providers routinely schedule multiple applications per physical host to increase efficiency. The resulting interference on shared resources often leads to performance degradation and, more importantly, security vulnerabilities. Interference can leak important information ranging from a service's placement to confidential data, like private keys. We present Bolt, a practical system that accurately detects the type and characteristics of applications sharing a cloud platform based on the interference an adversary sees on shared resources. Bolt leverages online data mining techniques that only require 2-5 seconds for detection. In a multi-user study on EC2, Bolt correctly identifies the characteristics of 385 out of 436 diverse workloads. Extracting this information enables a wide spectrum of previously-impractical cloud attacks, including denial of service attacks (DoS) that increase tail latency by 140x, as well as resource freeing (RFA) and co-residency attacks. Finally, we show that while advanced isolation mechanisms, such as cache partitioning lower detection accuracy, they are insufficient to eliminate these vulnerabilities altogether. To do so, one must either disallow core sharing, or only allow it between threads of the same application, leading to significant inefficiencies and performance penalties.},
+booktitle = {Proceedings of the Twenty-Second International Conference on Architectural Support for Programming Languages and Operating Systems},
+pages = {599–613},
+numpages = {15},
+keywords = {isolation, security, data mining, interference, latency, denial of service attack, cloud computing, datacenter},
+series = {ASPLOS '17}
+}
+
+
+@inproceedings{ref:control,
+author = {Arthur, William and Mehne, Ben and Das, Reetuparna and Austin, Todd},
+title = {Getting in Control of Your Control Flow with Control-Data Isolation},
+year = {2015},
+abstract = {Computer security has become a central focus in the information age. Though enormous effort has been expended on ensuring secure computation, software exploitation remains a serious threat. The software attack surface provides many avenues for hijacking; however, most exploits ultimately rely on the successful execution of a control-flow attack. This pervasive diversion of control flow is made possible by the pollution of control flow structure with attacker-injected runtime data.Many control-flow attacks persist because the root of the problem remains: runtime data is allowed to enter the program counter. In this paper, we propose a novel approach: Control-Data Isolation. Our approach provides protection by going to the root of the problem and removing all of the operations that inject runtime data into program control. While previous work relies on CFG edge checking and labeling, these techniques remain vulnerable to attacks such as heap spray, read, or GOT attacks and in some cases suffer high overheads. Rather than addressing control-flow attacks by layering additional complexity, our work takes a subtractive approach; subtracting the primary cause of contemporary control-flow attacks. We demonstrate that control-data isolation can assure the integrity of the programmer's CFG at runtime, while incurring average performance overheads of less than 7% for a wide range of benchmarks.},
+booktitle = {Proceedings of the 13th Annual IEEE/ACM International Symposium on Code Generation and Optimization},
+pages = {79–90},
+numpages = {12},
+series = {CGO '15}
+}
+
+@inproceedings{ref:kit,
+author = {Liu, Congyu and Gong, Sishuai and Fonseca, Pedro},
+title = {KIT: Testing OS-Level Virtualization for Functional Interference Bugs},
+year = {2023},
+abstract = {Container isolation is implemented through OS-level virtualization, such as Linux namespaces. Unfortunately, these mechanisms are extremely challenging to implement correctly and, in practice, suffer from functional interference bugs, which compromise container security. In particular, functional interference bugs allow an attacker to extract information from another container running on the same machine or impact its integrity by modifying kernel resources that are incorrectly isolated. Despite their impact, functional interference bugs in OS-level virtualization have received limited attention in part due to the challenges in detecting them. Instead of causing memory errors or crashes, many functional interference bugs involve hard-to-catch logic errors that silently produce semantically incorrect results. This paper proposes KIT, a dynamic testing framework that discovers functional interference bugs in OS-level virtualization mechanisms, such as Linux namespaces. The key idea of KIT is to detect inter-container functional interference by comparing the system call traces of a container across two executions, where it runs with and without the preceding execution of another container. To achieve high efficiency and accuracy, KIT includes two critical components: an efficient algorithm to generate test cases that exercise inter-container data flows and a system call trace analysis framework that detects functional interference bugs and clusters bug reports. KIT discovered 9 functional interference bugs in Linux kernel 5.13, of which 6 have been confirmed. All bugs are caused by logic errors, showing that this approach is able to detect hard-to-catch semantic bugs.},
+booktitle = {Proceedings of the 28th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2},
+pages = {427–441},
+numpages = {15},
+keywords = {software testing, OS-level virtualization},
+series = {ASPLOS 2023}
+}
+
+@inproceedings{ref:vtmm,
+author = {Sha, Sai and Li, Chuandong and Luo, Yingwei and Wang, Xiaolin and Wang, Zhenlin},
+title = {VTMM: Tiered Memory Management for Virtual Machines},
+url = {https://doi.org/10.1145/3552326.3587449},
+doi = {10.1145/3552326.3587449},
+abstract = {The memory demand of virtual machines (VMs) is increasing, while the traditional DRAM-only memory system has limited capacity and high power consumption. The tiered memory system can effectively expand the memory capacity and increase the cost efficiency. Virtualization introduces new challenges for memory tiering, specifically enforcing performance isolation, minimizing context switching, and providing resource overcommit. However, none of the state-of-the-art designs consider virtualization and thus address these challenges; we observe that a VM with tiered memory incurs up to a 2\texttimes{} slowdown compared to a DRAM-only VM.This paper proposes vTMM, a tiered memory management system specifically designed for virtualization. vTMM automatically determines page hotness and migrates pages between fast and slow memory to achieve better performance. A key insight in vTMM is to leverage the unique system characteristics in virtualization to meet the above challenges. Specifically, vTMM tracks memory accesses with page-modification logging (PML) and a multi-level queue design. Next, vTMM quantifies the page "temperature" and makes a fine-grained page classification with bucket-sorting. vTMM performs page migration with PML while providing resource overcommit by transparently resizing VM memory through the two-dimensional page tables. In combination, the above techniques minimize overhead, ensure performance isolation and provide dynamic memory partitioning to improve the overall system performance.We evaluate vTMM on a real DRAM+NVM system and a simulated CXL-Memory system. The results show that vTMM outperforms NUMA balancing, Intel Optane memory mode and Nimble (an OS-level tiered memory management system) for VM tiered memory management. Multi-VM co-running results show that vTMM improves the performance of a DRAM+NVM system by 50\%--140\% and a CXL-Memory system by 16\% -- 40\%, respectively.},
+booktitle = {Proceedings of the Eighteenth European Conference on Computer Systems},
+pages = {283–297},
+numpages = {15},
+keywords = {virtual machine, tiered memory, PML, hot set},
+series = {EuroSys '23}
+}
+
+@article{ref:eraser,
+author = {Savage, Stefan and Burrows, Michael and Nelson, Greg and Sobalvarro, Patrick and Anderson, Thomas},
+title = {Eraser: A Dynamic Data Race Detector for Multithreaded Programs},
+year = {1997},
+issue_date = {Nov. 1997},
+volume = {15},
+number = {4},
+issn = {0734-2071},
+url = {https://doi.org/10.1145/265924.265927},
+doi = {10.1145/265924.265927},
+abstract = {Multithreaded programming is difficult and error prone. It is easy to make a mistake in synchronization that produces a data race, yet it can be extremely hard to locate this mistake during debugging. This article describes a new tool, called Eraser, for dynamically detecting data races in lock-based multithreaded programs. Eraser uses binary rewriting techniques to monitor every shared-monory reference and verify that consistent locking behavior is observed. We present several case studies, including undergraduate coursework and a multithreaded Web search engine, that demonstrate the effectiveness of this approach.},
+journal = {ACM Trans. Comput. Syst.},
+month = {nov},
+pages = {391–411},
+numpages = {21},
+keywords = {multithreaded programming, race detection, binary code modification}
+}
+
+
+@inproceedings{ref:avf-1,
+author = {Li, Xiaodong and Adve, Sarita V. and Bose, Pradip and Rivers, Jude A.},
+title = {Online Estimation of Architectural Vulnerability Factor for Soft Errors},
+year = {2008},
+url = {https://doi.org/10.1109/ISCA.2008.9},
+doi = {10.1109/ISCA.2008.9},
+abstract = {As CMOS technology scales and more transistors are packed on to the same chip, soft error reliability has become an increasingly important design issue for processors. Prior research has shown that there is significant architecture-level masking, and many soft error solutions take advantage of this effect. Prior work has also shown thatthe degree of such masking can vary significantly across workloads and between individual workload phases, motivating dynamic adaptation of reliability solutions for optimal cost and benefit. For such adaptation, it is important to be able to accurately estimate the amount ofmasking or the architecture vulnerability factor (AVF) online, while the program is running. Unfortunately, existing solutions for estimating AVF are often based on offline simulators and hard to implement in real processors. This paper proposes a novel way of estimating AVF online, using simple modifications to the processor. The estimation method applies to both logic and storage structures on the processor. Compared to previous methodsfor estimating AVF, our method does not require any offline simulation or calibration for different workloads. We tested our method with a widely used simulator from industry, for four processor structures and for 100 to 200 intervals of each of eleven SPEC benchmarks. The results show that our method provides acceptably accurate AVF estimates at runtime. The absoluteerror rarely exceeds 0.08 across all application intervals for all structures, and the mean absolute error for a given application and structure combination is always within 0.05.},
+booktitle = {Proceedings of the 35th Annual International Symposium on Computer Architecture},
+pages = {341–352},
+numpages = {12},
+keywords = {soft error, AVF estimation, processor reliability},
+series = {ISCA '08}
+}
+
+@inproceedings{ref:avf-2,
+author = {Mukherjee, Shubhendu S. and Weaver, Christopher and Emer, Joel and Reinhardt, Steven K. and Austin, Todd},
+title = {A Systematic Methodology to Compute the Architectural Vulnerability Factors for a High-Performance Microprocessor},
+year = {2003},
+abstract = {Single-event upsets from particle strikes have become akey challenge in microprocessor design. Techniques todeal with these transient faults exist, but come at a cost.Designers clearly require accurate estimates of processorerror rates to make appropriate cost/reliability trade-offs.This paper describes a method for generating theseestimates.A key aspect of this analysis is that some single-bit faults(such as those occurring in the branch predictor) will notproduce an error in a program's output. We define astructure's architectural vulnerability factor (AVF) as theprobability that a fault in that particular structure willresult in an error. A structure's error rate is the product ofits raw error rate, as determined by process and circuittechnology, and the AVF.Unfortunately, computing AVFs of complex structures,such as the instruction queue, can be quite involved. Weidentify numerous cases, such as prefetches, dynamicallydead code, and wrong-path instructions, in which a faultwill not affect correct execution. We instrument a detailedIA64 processor simulator to map bit-level microarchitecturalstate to these cases, generating per-structure AVFestimates. This analysis shows AVFs of 28\% and 9\% forthe instruction queue and execution units, respectively,averaged across dynamic sections of the entire CPU2000benchmark suite.},
+booktitle = {Proceedings of the 36th Annual IEEE/ACM International Symposium on Microarchitecture},
+pages = {29},
+series = {MICRO 36}
+}
+
+@inproceedings{ref:kloc,
+author = {Kannan, Sudarsun and Ren, Yujie and Bhattacharjee, Abhishek},
+title = {KLOCs: Kernel-Level Object Contexts for Heterogeneous Memory Systems},
+year = {2021},
+url = {https://doi.org/10.1145/3445814.3446745},
+doi = {10.1145/3445814.3446745},
+abstract = {Heterogeneous memory systems promise better performance, energy-efficiency, and cost trade-offs in emerging systems. But delivering on this promise requires efficient OS mechanisms and policies for data tiering and migration. Unfortunately, modern OSes are lacking inefficient support for data tiering. While this problem is known for application data, the question of how best to manage kernel objects for filesystems and networking---i.e., inodes, dentry caches, journal blocks, socket buffers, etc.---has largely been ignored and presents a performance challenge for I/O-intensive workloads. We quantify the scale of this challenge and introduce a new OS abstraction, kernel-level object contexts (KLOCs), to enable efficient tiering of kernel objects. We use KLOCs to identify and group kernel objects with similar hotness, reuse, and liveness, and demonstrate their use in data placement and migration across several heterogeneous memory system configurations, including Intel’s Optane systems. Performance evaluations using RocksDB, Redis, Cassandra, and Spark show that KLOCs enable up to 2.7\texttimes{} higher system throughput versus prior art.},
+booktitle = {Proceedings of the 26th ACM International Conference on Architectural Support for Programming Languages and Operating Systems},
+pages = {65–78},
+numpages = {14},
+keywords = {Heterogeneous Memory, OS, Nonvolatile Memory, Virtual Memory},
+series = {ASPLOS '21}
+}
+
+
+@inproceedings{ref:time,
+author = {Ge, Qian and Yarom, Yuval and Chothia, Tom and Heiser, Gernot},
+title = {Time Protection: The Missing OS Abstraction},
+year = {2019},
+url = {https://doi.org/10.1145/3302424.3303976},
+doi = {10.1145/3302424.3303976},
+abstract = {Timing channels enable data leakage that threatens the security of computer systems, from cloud platforms to smartphones and browsers executing untrusted third-party code. Preventing unauthorised information flow is a core duty of the operating system, however, present OSes are unable to prevent timing channels. We argue that OSes must provide time protection, the temporal equivalent of the established memory protection, for isolating security domains. We examine the requirements of time protection, present a design and its implementation in the seL4 microkernel, and evaluate efficacy and cost on x86 and Arm processors.},
+booktitle = {Proceedings of the Fourteenth EuroSys Conference 2019},
+articleno = {1},
+numpages = {17},
+keywords = {timing channels, covert channels, time protection, confidentiality, temporal isolation, security, seL4, microkernels},
+location = {Dresden, Germany},
+series = {EuroSys '19}
+}
+
+@ARTICLE{ref:ck_metrics,
+
+  author={Chidamber, S.R. and Kemerer, C.F.},
+
+  journal={IEEE Transactions on Software Engineering}, 
+
+  title={A metrics suite for object oriented design}, 
+
+  year={1994},
+
+  volume={20},
+
+  number={6},
+
+  pages={476-493},
+
+  doi={10.1109/32.295895}
+}
+
+@ARTICLE{ref:cyclomatic,
+  author={McCabe, T.J.},
+  journal={IEEE Transactions on Software Engineering}, 
+  title={A Complexity Measure}, 
+  year={1976},
+  volume={SE-2},
+  number={4},
+  pages={308-320},
+  doi={10.1109/TSE.1976.233837}
+}
+
+@inproceedings {ref:tratr,
+author = {Yuvraj Patel and Chenhao Ye and Akshat Sinha and Abigail Matthews and Andrea C. Arpaci-Dusseau and Remzi H. Arpaci-Dusseau and Michael M. Swift},
+title = {Using {Tr{\={a}}tṛ} to tame Adversarial Synchronization},
+booktitle = {31st USENIX Security Symposium (USENIX Security 22)},
+year = {2022},
+pages = {3897--3916},
+url = {https://www.usenix.org/conference/usenixsecurity22/presentation/patel},
+month = aug
+}
+
+
+@ARTICLE{ref:attack_surface_metric,
+
+  author={Manadhata, Pratyusa K. and Wing, Jeannette M.},
+
+  journal={IEEE Transactions on Software Engineering}, 
+
+  title={An Attack Surface Metric}, 
+
+  year={2011},
+
+  volume={37},
+
+  number={3},
+
+  pages={371-386},
+
+  doi={10.1109/TSE.2010.60}}
+
+@inproceedings{10.1145/945445.945462,
+author = {Barham, Paul and Dragovic, Boris and Fraser, Keir and Hand, Steven and Harris, Tim and Ho, Alex and Neugebauer, Rolf and Pratt, Ian and Warfield, Andrew},
+title = {Xen and the Art of Virtualization},
+year = {2003},
+url = {https://doi.org/10.1145/945445.945462},
+doi = {10.1145/945445.945462},
+abstract = {Numerous systems have been designed which use virtualization to subdivide the ample resources of a modern computer. Some require specialized hardware, or cannot support commodity operating systems. Some target 100\% binary compatibility at the expense of performance. Others sacrifice security or functionality for speed. Few offer resource isolation or performance guarantees; most provide only best-effort provisioning, risking denial of service.This paper presents Xen, an x86 virtual machine monitor which allows multiple commodity operating systems to share conventional hardware in a safe and resource managed fashion, but without sacrificing either performance or functionality. This is achieved by providing an idealized virtual machine abstraction to which operating systems such as Linux, BSD and Windows XP, can be ported with minimal effort.Our design is targeted at hosting up to 100 virtual machine instances simultaneously on a modern server. The virtualization approach taken by Xen is extremely efficient: we allow operating systems such as Linux and Windows XP to be hosted simultaneously for a negligible performance overhead --- at most a few percent compared with the unvirtualized case. We considerably outperform competing commercial and freely available solutions in a range of microbenchmarks and system-wide tests.},
+booktitle = {Proceedings of the Nineteenth ACM Symposium on Operating Systems Principles},
+pages = {164–177},
+numpages = {14},
+keywords = {paravirtualization, virtual machine monitors, hypervisors},
+series = {SOSP '03}
+}
+
+@article{ref:xen,
+author = {Barham, Paul and Dragovic, Boris and Fraser, Keir and Hand, Steven and Harris, Tim and Ho, Alex and Neugebauer, Rolf and Pratt, Ian and Warfield, Andrew},
+title = {Xen and the Art of Virtualization},
+year = {2003},
+issue_date = {December 2003},
+volume = {37},
+number = {5},
+issn = {0163-5980},
+url = {https://doi.org/10.1145/1165389.945462},
+doi = {10.1145/1165389.945462},
+abstract = {Numerous systems have been designed which use virtualization to subdivide the ample resources of a modern computer. Some require specialized hardware, or cannot support commodity operating systems. Some target 100\% binary compatibility at the expense of performance. Others sacrifice security or functionality for speed. Few offer resource isolation or performance guarantees; most provide only best-effort provisioning, risking denial of service.This paper presents Xen, an x86 virtual machine monitor which allows multiple commodity operating systems to share conventional hardware in a safe and resource managed fashion, but without sacrificing either performance or functionality. This is achieved by providing an idealized virtual machine abstraction to which operating systems such as Linux, BSD and Windows XP, can be ported with minimal effort.Our design is targeted at hosting up to 100 virtual machine instances simultaneously on a modern server. The virtualization approach taken by Xen is extremely efficient: we allow operating systems such as Linux and Windows XP to be hosted simultaneously for a negligible performance overhead --- at most a few percent compared with the unvirtualized case. We considerably outperform competing commercial and freely available solutions in a range of microbenchmarks and system-wide tests.},
+journal = {SIGOPS Oper. Syst. Rev.},
+month = {oct},
+pages = {164–177},
+numpages = {14},
+keywords = {hypervisors, paravirtualization, virtual machine monitors}
+}
+
+@inproceedings{ref:lighvm,
+author = {Manco, Filipe and Lupu, Costin and Schmidt, Florian and Mendes, Jose and Kuenzer, Simon and Sati, Sumit and Yasukata, Kenichi and Raiciu, Costin and Huici, Felipe},
+title = {My VM is Lighter (and Safer) than Your Container},
+year = {2017},
+url = {https://doi.org/10.1145/3132747.3132763},
+doi = {10.1145/3132747.3132763},
+abstract = {Containers are in great demand because they are lightweight when compared to virtual machines. On the downside, containers offer weaker isolation than VMs, to the point where people run containers in virtual machines to achieve proper isolation. In this paper, we examine whether there is indeed a strict tradeoff between isolation (VMs) and efficiency (containers). We find that VMs can be as nimble as containers, as long as they are small and the toolstack is fast enough.We achieve lightweight VMs by using unikernels for specialized applications and with Tinyx, a tool that enables creating tailor-made, trimmed-down Linux virtual machines. By themselves, lightweight virtual machines are not enough to ensure good performance since the virtualization control plane (the toolstack) becomes the performance bottleneck. We present LightVM, a new virtualization solution based on Xen that is optimized to offer fast boot-times regardless of the number of active VMs. LightVM features a complete redesign of Xen's control plane, transforming its centralized operation to a distributed one where interactions with the hypervisor are reduced to a minimum. LightVM can boot a VM in 2.3ms, comparable to fork/exec on Linux (1ms), and two orders of magnitude faster than Docker. LightVM can pack thousands of LightVM guests on modest hardware with memory and CPU usage comparable to that of processes.},
+booktitle = {Proceedings of the 26th Symposium on Operating Systems Principles},
+pages = {218–233},
+numpages = {16},
+keywords = {virtual machine, containers, operating systems, hypervisor, unikernels, Xen, Virtualization, specialization},
+series = {SOSP '17}
+}
+
+@inproceedings {ref:denali,
+author = {Andrew Whitaker and Marianne Shaw and Steven D. Gribble},
+title = {Scale and Performance in the Denali Isolation Kernel},
+booktitle = {5th Symposium on Operating Systems Design and Implementation (OSDI 02)},
+year = {2002},
+url = {https://www.usenix.org/conference/osdi-02/scale-and-performance-denali-isolation-kernel},
+month = dec
+}
+
+@article{ref:disco,
+author = {Bugnion, Edouard and Devine, Scott and Govil, Kinshuk and Rosenblum, Mendel},
+title = {Disco: Running Commodity Operating Systems on Scalable Multiprocessors},
+year = {1997},
+volume = {15},
+number = {4},
+issn = {0734-2071},
+url = {https://doi.org/10.1145/265924.265930},
+doi = {10.1145/265924.265930},
+abstract = {In this article we examine the problem of extending modern operating systems to run efficiently on large-scale shared-memory multiprocessors without a large implementation effort. Our approach brings back an idea popular in the 1970s: virtual machine monitors. We use virtual machines to run multiple commodity operating systems on a scalable multiprocessor. This solution addresses many of the challenges facing the system software for these machines. We demonstrate our approach with a prototype called Disco that runs multiple copies of Silicon Graphics' IRIX operating system on a multiprocessor. Our experience shows that the overheads of the monitor are small and that the approach provides scalability as well as the ability to deal with the nonuniform memory access time of these  systems. To reduce the memory overheads associated with running multiple operating systems, virtual machines transparently share major data structures such as the program code and the file system buffer cache. We use the distributed-system support of modern operating systems to export a partial single system image to the users. The overall solution achieves most of the benefits of operating systems customized for scalable multiprocessors, yet it can be achieved with a significantly smaller implementation effort.},
+journal = {ACM Trans. Comput. Syst.},
+month = {nov},
+pages = {412–447},
+numpages = {36},
+keywords = {virtual machines, scalable multiprocessors}
+}
+
+@article{ref:virtualization_survey,
+author = {Randal, Allison},
+title = {The Ideal Versus the Real: Revisiting the History of Virtual Machines and Containers},
+year = {2020},
+issue_date = {January 2021},
+volume = {53},
+number = {1},
+issn = {0360-0300},
+url = {https://doi.org/10.1145/3365199},
+doi = {10.1145/3365199},
+abstract = {The common perception in both academic literature and industry today is that virtual machines offer better security, whereas containers offer better performance. However, a detailed review of the history of these technologies and the current threats they face reveals a different story. This survey covers key developments in the evolution of virtual machines and containers from the 1950s to today, with an emphasis on countering modern misperceptions with accurate historical details and providing a solid foundation for ongoing research into the future of secure isolation for multitenant infrastructures, such as cloud and container deployments.},
+journal = {ACM Comput. Surv.},
+month = {feb},
+articleno = {5},
+numpages = {31},
+keywords = {virtual machines, virtualization, Containers}
+}
+
+
+@inproceedings{ref:mem_interference,
+author = {Muralidhara, Sai Prashanth and Subramanian, Lavanya and Mutlu, Onur and Kandemir, Mahmut and Moscibroda, Thomas},
+title = {Reducing memory interference in multicore systems via application-aware memory channel partitioning},
+year = {2011},
+url = {https://doi.org/10.1145/2155620.2155664},
+doi = {10.1145/2155620.2155664},
+abstract = {Main memory is a major shared resource among cores in a multicore system. If the interference between different applications' memory requests is not controlled effectively, system performance can degrade significantly. Previous work aimed to mitigate the problem of interference between applications by changing the scheduling policy in the memory controller, i.e., by prioritizing memory requests from applications in a way that benefits system performance.In this paper, we first present an alternative approach to reducing inter-application interference in the memory system: application-aware memory channel partitioning (MCP). The idea is to map the data of applications that are likely to severely interfere with each other to different memory channels. The key principles are to partition onto separate channels 1) the data of light (memory non-intensive) and heavy (memory-intensive) applications, 2) the data of applications with low and high row-buffer locality.Second, we observe that interference can be further reduced with a combination of memory channel partitioning and scheduling, which we call integrated memory partitioning and scheduling (IMPS). The key idea is to 1) always prioritize very light applications in the memory scheduler since such applications cause negligible interference to others, 2) use MCP to reduce interference among the remaining applications.We evaluate MCP and IMPS on a variety of multi-programmed workloads and system configurations and compare them to four previously proposed state-of-the-art memory scheduling policies. Averaged over 240 workloads on a 24-core system with 4 memory channels, MCP improves system throughput by 7.1\% over an application-unaware memory scheduler and 1\% over the previous best scheduler, while avoiding modifications to existing memory schedulers. IMPS improves system throughput by 11.1\% over an application-unaware scheduler and 5\% over the previous best scheduler, while incurring much lower hardware complexity than the latter.},
+booktitle = {Proceedings of the 44th Annual IEEE/ACM International Symposium on Microarchitecture},
+pages = {374–385},
+numpages = {12},
+keywords = {multicore, memory scheduling, memory controllers, main memory, interference, data allocation},
+series = {MICRO-44}
+}
+
+@article{10.1145/291006.291044,
+author = {Verghese, Ben and Gupta, Anoop and Rosenblum, Mendel},
+title = {Performance isolation: sharing and isolation in shared-memory multiprocessors},
+year = {1998},
+issue_date = {Nov. 1998},
+volume = {33},
+number = {11},
+issn = {0362-1340},
+url = {https://doi.org/10.1145/291006.291044},
+doi = {10.1145/291006.291044},
+abstract = {Shared-memory multiprocessors (SMPs) are being extensively used as general-purpose servers. The tight coupling of multiple processors, memory, and I/O provides enormous computing power in a single system, and enables the efficient sharing of these resources.The operating systems for these machines (UNIX or Windows NT) provide very few controls for sharing the resources of the system among the active tasks or users. This unconstrained sharing model is a serious limitation for a server because the load placed by one user can adversely affect other users' performance in an unpredictable manner. We show that this lack of isolation is caused by the resource allocation scheme (or lack thereof) carried over from singleuser workstations. Multi-user multiprocessor systems require more sophisticated resource management, and we show how the proposed "performance isolation" scheme can address the current weaknesses of these systems. We have implemented performance isolation in the Silicon Graphics IRIX operating system for three important system resources: CPU time, memory, and disk bandwidth. Running a number of workloads we show that our proposed scheme is successful at providing workstation-like isolation under heavy load, SMP-like latency under light load, and SMP-like throughput in all cases.},
+journal = {SIGPLAN Not.},
+month = {oct},
+pages = {181–192},
+numpages = {12}
+}
+
+@inproceedings{ref:perf_isolation,
+author = {Verghese, Ben and Gupta, Anoop and Rosenblum, Mendel},
+title = {Performance isolation: sharing and isolation in shared-memory multiprocessors},
+year = {1998},
+url = {https://doi.org/10.1145/291069.291044},
+doi = {10.1145/291069.291044},
+abstract = {Shared-memory multiprocessors (SMPs) are being extensively used as general-purpose servers. The tight coupling of multiple processors, memory, and I/O provides enormous computing power in a single system, and enables the efficient sharing of these resources.The operating systems for these machines (UNIX or Windows NT) provide very few controls for sharing the resources of the system among the active tasks or users. This unconstrained sharing model is a serious limitation for a server because the load placed by one user can adversely affect other users' performance in an unpredictable manner. We show that this lack of isolation is caused by the resource allocation scheme (or lack thereof) carried over from singleuser workstations. Multi-user multiprocessor systems require more sophisticated resource management, and we show how the proposed "performance isolation" scheme can address the current weaknesses of these systems. We have implemented performance isolation in the Silicon Graphics IRIX operating system for three important system resources: CPU time, memory, and disk bandwidth. Running a number of workloads we show that our proposed scheme is successful at providing workstation-like isolation under heavy load, SMP-like latency under light load, and SMP-like throughput in all cases.},
+booktitle = {Proceedings of the Eighth International Conference on Architectural Support for Programming Languages and Operating Systems},
+pages = {181–192},
+numpages = {12},
+series = {ASPLOS VIII}
+}
+
+@inproceedings{ref:varadarajan_isolation,
+  title={Isolation in Public Clouds: Threats, Challenges and Defenses},
+  author={Venkatanathan Varadarajan},
+  year={2015},
+  url={https://digital.library.wisc.edu/1711.dl/SUU4G7GKL2QPY8E}
+}
+
+@inproceedings{ref:sice,
+author = {Azab, Ahmed M. and Ning, Peng and Zhang, Xiaolan},
+title = {SICE: a hardware-level strongly isolated computing environment for x86 multi-core platforms},
+year = {2011},
+url = {https://doi.org/10.1145/2046707.2046752},
+doi = {10.1145/2046707.2046752},
+abstract = {SICE is a novel framework to provide hardware-level isolation and protection for sensitive workloads running on x86 platforms in compute clouds. Unlike existing isolation techniques, SICE does not rely on any software component in the host environment (i.e., an OS or a hypervisor). Instead, the security of the isolated environments is guaranteed by a trusted computing base that only includes the hardware, the BIOS, and the System Management Mode (SMM). SICE provides fast context switching to and from an isolated environment, allowing isolated workloads to time-share the physical platform with untrusted workloads. Moreover, SICE supports a large range (up to 4GB) of isolated memory. Finally, the most unique feature of SICE is the use of multicore processors to allow the isolated environments to run concurrently and yet securely beside the untrusted host. We have implemented a SICE prototype using an AMD x86 hardware platform. Our experiments show that SICE performs fast context switching (67 microseconds) to and from the isolated environment and that it imposes a reasonable overhead (3\% on all but one benchmark) on the operation of an isolated Linux virtual machine. Our prototype demonstrates that, subject to a careful security review of the BIOS software and the SMM hardware implementation, current hardware architecture already provides abstractions that can support building strong isolation mechanisms using a very small SMM software foundation of about 300 lines of code.},
+booktitle = {Proceedings of the 18th ACM Conference on Computer and Communications Security},
+pages = {375–388},
+numpages = {14},
+keywords = {virtualization security, trusted computing, isolation},
+series = {CCS '11}
+}
+
+@inproceedings {ref:realms,
+author = {Xupeng Li and Xuheng Li and Christoffer Dall and Ronghui Gu and Jason Nieh and Yousuf Sait and Gareth Stockwell},
+title = {Design and Verification of the Arm Confidential Compute Architecture},
+booktitle = {16th USENIX Symposium on Operating Systems Design and Implementation (OSDI 22)},
+year = {2022},
+isbn = {978-1-939133-28-1},
+pages = {465--484},
+url = {https://www.usenix.org/conference/osdi22/presentation/li},
+month = jul
+}
+
+@ARTICLE{ref:complexity_vulnerability_1,
+  author={Shin, Yonghee and Meneely, Andrew and Williams, Laurie and Osborne, Jason A.},
+  journal={IEEE Transactions on Software Engineering}, 
+  title={Evaluating Complexity, Code Churn, and Developer Activity Metrics as Indicators of Software Vulnerabilities}, 
+  year={2011},
+  volume={37},
+  number={6},
+  pages={772-787},
+  keywords={Fault diagnosis;Software security;Complexity theory;Predictive models;Charge coupled devices;Fault prediction;software metrics;software security;vulnerability prediction.},
+  doi={10.1109/TSE.2010.81}
+}
+
+@inproceedings{ref:complexity_vulnerability_2,
+author = {Chowdhury, Istehad and Zulkernine, Mohammad},
+title = {Can complexity, coupling, and cohesion metrics be used as early indicators of vulnerabilities?},
+year = {2010},
+url = {https://doi.org/10.1145/1774088.1774504},
+doi = {10.1145/1774088.1774504},
+abstract = {It is difficult to detect vulnerabilities until they manifest themselves as security failures in the operational stage of software, because the security concerns are not addressed or known sufficiently early during software development. Complexity, coupling, and cohesion (CCC) related software metrics can be measured during the earlier phases of software development. If empirical relationships can be discovered between CCC metrics and vulnerabilities, these metrics could aid software developers to take proactive actions against potential vulnerabilities in software. In this paper, we conduct an extensive case study on Mozilla Firefox to provide empirical evidence on how vulnerabilities are related to complexity, coupling, and cohesion. We find that CCC metrics are correlated to vulnerabilities at a statistically significant level. We further examine the correlations to determine which level (design or code) of CCC metrics are better indicators of vulnerabilities. We also observe that the correlation patterns are stable across multiple releases of the software. These observations show that CCC metrics can be dependably used as early indicators of vulnerabilities in software.},
+booktitle = {Proceedings of the 2010 ACM Symposium on Applied Computing},
+pages = {1963–1969},
+numpages = {7},
+keywords = {vulnerability, software security, software metrics, security, empirical study, coupling, complexity, cohesion},
+series = {SAC '10}
+}
+
+
+@inproceedings{ref:hcloud,
+author = {Delimitrou, Christina and Kozyrakis, Christos},
+title = {HCloud: Resource-Efficient Provisioning in Shared Cloud Systems},
+year = {2016},
+url = {https://doi.org/10.1145/2872362.2872365},
+abstract = {Cloud computing promises flexibility and high performance for users and cost efficiency for operators. To achieve this, cloud providers offer instances of different sizes, both as long-term reservations and short-term, on-demand allocations. Unfortunately, determining the best provisioning strategy is a complex, multi-dimensional problem that depends on the load fluctuation and duration of incoming jobs, and the performance unpredictability and cost of resources. We first compare the two main provisioning strategies (reserved and on-demand resources) on Google Compute Engine (GCE) using three representative workload scenarios with batch and latency-critical applications. We show that either approach is suboptimal for performance or cost. We then present HCloud, a hybrid provisioning system that uses both reserved and on-demand resources. HCloud determines which jobs should be mapped to reserved versus on-demand resources based on overall load, and resource unpredictability. It also determines the optimal instance size an application needs to satisfy its Quality of Service (QoS) constraints. We demonstrate that hybrid configurations improve performance by 2.1x compared to fully on-demand provisioning, and reduce cost by 46\% compared to fully reserved systems. We also show that hybrid strategies are robust to variation in system and job parameters, such as cost and system load.},
+booktitle = {Proceedings of the Twenty-First International Conference on Architectural Support for Programming Languages and Operating Systems},
+pages = {473–488},
+numpages = {16},
+}
+
+@inproceedings{ref:parties,
+author = {Chen, Shuang and Delimitrou, Christina and Mart\'{\i}nez, Jos\'{e} F.},
+title = {PARTIES: QoS-Aware Resource Partitioning for Multiple Interactive Services},
+year = {2019},
+url = {https://doi.org/10.1145/3297858.3304005},
+doi = {10.1145/3297858.3304005},
+abstract = {Multi-tenancy in modern datacenters is currently limited to a single latency-critical, interactive service, running alongside one or more low-priority, best-effort jobs. This limits the efficiency gains from multi-tenancy, especially as an increasing number of cloud applications are shifting from batch jobs to services with strict latency requirements. We present PARTIES, a QoS-aware resource manager that enables an arbitrary number of interactive, latency-critical services to share a physical node without QoS violations. PARTIES leverages a set of hardware and software resource partitioning mechanisms to adjust allocations dynamically at runtime, in a way that meets the QoS requirements of each co-scheduled workload, and maximizes throughput for the machine. We evaluate PARTIES on state-of-the-art server platforms across a set of diverse interactive services. Our results show that PARTIES improves throughput under QoS by 61\% on average, compared to existing resource managers, and that the rate of improvement increases with the number of co-scheduled applications per physical host.},
+booktitle = {Proceedings of the Twenty-Fourth International Conference on Architectural Support for Programming Languages and Operating Systems},
+pages = {107–120},
+numpages = {14},
+keywords = {resource partitioning, resource management, quality of service, isolation, interference, datacenters, cloud computing},
+series = {ASPLOS '19}
+}
+
+
+
+@inproceedings{ref:ubik,
+author = {Kasture, Harshad and Sanchez, Daniel},
+title = {Ubik: efficient cache sharing with strict qos for latency-critical workloads},
+year = {2014},
+url = {https://doi.org/10.1145/2541940.2541944},
+doi = {10.1145/2541940.2541944},
+abstract = {Chip-multiprocessors (CMPs) must often execute workload mixes with different performance requirements. On one hand, user-facing, latency-critical applications (e.g., web search) need low tail (i.e., worst-case) latencies, often in the millisecond range, and have inherently low utilization. On the other hand, compute-intensive batch applications (e.g., MapReduce) only need high long-term average performance. In current CMPs, latency-critical and batch applications cannot run concurrently due to interference on shared resources. Unfortunately, prior work on quality of service (QoS) in CMPs has focused on guaranteeing average performance, not tail latency.In this work, we analyze several latency-critical workloads, and show that guaranteeing average performance is insufficient to maintain low tail latency, because microarchitectural resources with state, such as caches or cores, exert inertia on instantaneous workload performance. Last-level caches impart the highest inertia, as workloads take tens of milliseconds to warm them up. When left unmanaged, or when managed with conventional QoS frameworks, shared last-level caches degrade tail latency significantly. Instead, we propose Ubik, a dynamic partitioning technique that predicts and exploits the transient behavior of latency-critical workloads to maintain their tail latency while maximizing the cache space available to batch applications. Using extensive simulations, we show that, while conventional QoS frameworks degrade tail latency by up to 2.3x, Ubik simultaneously maintains the tail latency of latency-critical workloads and significantly improves the performance of batch applications.},
+booktitle = {Proceedings of the 19th International Conference on Architectural Support for Programming Languages and Operating Systems},
+pages = {729–742},
+numpages = {14},
+keywords = {cache partitioning, interference, isolation, multicore, quality of service, resource management, tail latency},
+series = {ASPLOS '14}
+}
+
+@inproceedings{ref:vantage,
+author = {Sanchez, Daniel and Kozyrakis, Christos},
+title = {Vantage: scalable and efficient fine-grain cache partitioning},
+year = {2011},
+isbn = {9781450304726},
+url = {https://doi.org/10.1145/2000064.2000073},
+doi = {10.1145/2000064.2000073},
+abstract = {Cache partitioning has a wide range of uses in CMPs, from guaranteeing quality of service and controlled sharing to security-related techniques. However, existing cache partitioning schemes (such as way-partitioning) are limited to coarse-grain allocations, can only support few partitions, and reduce cache associativity, hurting performance. Hence, these techniques can only be applied to CMPs with 2-4 cores, but fail to scale to tens of cores.We present Vantage, a novel cache partitioning technique that overcomes the limitations of existing schemes: caches can have tens of partitions with sizes specified at cache line granularity, while maintaining high associativity and strong isolation among partitions. Vantage leverages cache arrays with good hashing and associativity, which enable soft-pinning a large portion of cache lines. It enforces capacity allocations by controlling the replacement process. Unlike prior schemes, Vantage provides strict isolation guarantees by partitioning most (e.g. 90\%) of the cache instead of all of it. Vantage is derived from analytical models, which allow us to provide strong guarantees and bounds on associativity and sizing independent of the number of partitions and their behaviors. It is simple to implement, requiring around 1.5\% state overhead and simple changes to the cache controller.We evaluate Vantage using extensive simulations. On a 32-core system, using 350 multiprogrammed workloads and one partition per core, partitioning the last-level cache with conventional techniques degrades throughput for 71\% of the workloads versus an unpartitioned cache (by 7\% average, 25\% maximum degradation), even when using 64-way caches. In contrast, Vantage improves throughput for 98\% of the workloads, by 8\% on average (up to 20\%), using a 4-way cache.},
+booktitle = {Proceedings of the 38th Annual International Symposium on Computer Architecture},
+pages = {57–68},
+numpages = {12},
+keywords = {cache partitioning, multi-core, qos, shared cache},
+series = {ISCA '11}
+}
+
+
+@inproceedings{ref:untangle,
+author = {Zhao, Zirui Neil and Morrison, Adam and Fletcher, Christopher W. and Torrellas, Josep},
+title = {Untangle: A Principled Framework to Design Low-Leakage, High-Performance Dynamic Partitioning Schemes},
+year = {2023},
+url = {https://doi.org/10.1145/3582016.3582033},
+doi = {10.1145/3582016.3582033},
+abstract = {Partitioning a hardware structure dynamically among multiple security domains leaks some information but can deliver high performance. To understand the performance-security tradeoff of dynamic partitioning, it would be useful to formally quantify the leakage of these schemes. Unfortunately, this is hard, as what partition resizing decisions are made and when they are made are entangled. In this paper, we present Untangle, a novel framework for constructing low-leakage and high-performance dynamic partitioning schemes. Untangle formally splits the leakage into leakage from deciding what resizing action to perform (action leakage) and leakage from deciding when the resizing action occurs (scheduling leakage). Based on this breakdown, Untangle introduces a set of principles that decouple program timing from the action leakage. Moreover, Untangle introduces a new way to model the scheduling leakage without analyzing program timing. With these techniques, Untangle quantifies the leakage in a dynamic resizing scheme more tightly than prior work. To demonstrate Untangle, we apply it to dynamically partition the last-level cache. On average, workloads leak 78\% less under Untangle than under a conventional dynamic partitioning approach, for the same workload performance.},
+booktitle = {Proceedings of the 28th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 3},
+pages = {771–788},
+numpages = {18},
+keywords = {resource partitioning, information leakage, Microarchitectural side-channel defense},
+series = {ASPLOS 2023}
+}
+
+
+@inproceedings{ref:lockdoc,
+author = {Lochmann, Alexander and Schirmeier, Horst and Borghorst, Hendrik and Spinczyk, Olaf},
+title = {LockDoc: Trace-Based Analysis of Locking in the Linux Kernel},
+year = {2019},
+url = {https://doi.org/10.1145/3302424.3303948},
+doi = {10.1145/3302424.3303948},
+abstract = {For fine-grained synchronization of application and kernel threads, the Linux kernel provides a multitude of different locking mechanisms that are being used on various individually locked data structures. Understanding which locks are required in which order for a particular member variable of a kernel data structure has become truly difficult, even for Linux-kernel experts themselves.In this paper we introduce LockDoc -- an approach that, based on the analysis of execution traces of an instrumented Linux kernel, automatically deduces the most likely locking rule for all members of arbitrary kernel data structures. From these locking rules, LockDoc generates documentation that supports kernel developers and helps avoiding concurrency bugs. Additionally, the (very limited) existing documentation can be verified, and locking-rule violations -- potential bugs in the kernel code -- can be found.Our results include generated locking rules for previously predominantly undocumented member variables of 11 different Linux-kernel data structures. Manually inspecting the scarce source-code documentation for five of these data structures reveals that only 53 percent of the variables with a documented locking rule are actually consistently accessed with the required locks held. This indicates possible documentation or synchronization bugs in the Linux kernel, of which one has already been confirmed by kernel experts.},
+booktitle = {Proceedings of the Fourteenth EuroSys Conference 2019},
+articleno = {11},
+numpages = {15},
+series = {EuroSys '19}
+}
+
+@misc{ref:ebpf-book,
+      title={BPF Performance Tools: Linux System and Application Observability (Chapter 2)},
+      author={Brendan Gregg},
+      year={2019},
+      howpublished ={Addison-Wesley Professional}
+    
+}
+
+@misc{ref:cxl,
+      title={Compute Express Link™: The Breakthrough CPU-to-Device Interconnect CXL™},
+      year={2023},
+     howpublished = "\url{https://www.computeexpresslink.org/}",
+}
+
+@misc{ref:ebpf_frame_pointer,
+      title={The Return of the Frame Pointers},
+      year={2024},
+      author={Brendan Gregg},
+      howpublished = "\url{https://www.brendangregg.com/blog/2024-03-17/the-return-of-the-frame-pointers.html}",
+}
+
+@misc{ref:asi_1,
+      title={A call to reconsider address-space isolation},
+      year={2022},
+      author={Jonathan Corbet},
+      howpublished = "\url{https://lwn.net/Articles/909469/}",
+}
+
+@misc{ref:asi_2,
+      title={Generalized address-space isolation},
+      year={2022},
+      author={Jonathan Corbet},
+      howpublished = "\url{https://lwn.net/Articles/886494/}",
+}
+
+@misc{ref:pts,
+      title={Phoronix Test Suite- Linux Testing and Benchmarking Platform, Automated Testing, OpenSource Benchmarking},
+      year={2024},
+      author={Phoronix Media},
+      howpublished = "\url{https://www.phoronix-test-suite.com/}",
+}
+
+@misc{ref:container_isolation_blog,
+      title={Container isolation gone wrong},
+      year={2017},
+      author={Gianluca Borello},
+      howpublished = "\url{https://sysdig.com/blog/container-isolation-gone-wrong/}",
+}
+
+@misc{ref:gvisor_fs_blog,
+      title={Rootfs Overlay},
+      year={2023},
+      author={Ayush Ranjan},
+      howpublished= "\url{https://gvisor.dev/blog/2023/05/08/rootfs-overlay/}",
+}
+
+@misc{ref:gvisor_directfs,
+      title={Faster filesystem access with Directfs"},
+      year={2023},
+      author={Ayush Ranjan},
+      howpublished= "\url{https://gvisor.dev/blog/2023/06/27/directfs/}",
+}
+
+@inproceedings{ref:osmosis,
+author = {Agrawal, Sidhartha and Patel, Shaurya and Stevinson, Arya and Pham, Linh and Karimalis, Ilias and Lefeuvre, Hugo and Mehta, Aastha and Achermann, Reto and Seltzer, Margo I.},
+title = {Comparing Isolation Mechanisms with OSmosis},
+year = {2025},
+isbn = {9798400722257},
+url = {https://doi.org/10.1145/3764860.3768325},
+doi = {10.1145/3764860.3768325},
+abstract = {There exist many mechanisms, ranging from processes to virtual machines, for isolating untrusted computations from each other. Each mechanism explicitly isolates certain resources while, either implicitly or explicitly, sharing the rest. Unfortunately, we lack a comprehensive way to formally and systematically reason about which resources are shared, to what extent they are shared, and how this sharing determines the degree of isolation between any two computations.We present OSmosis, a model that enables reasoning about the precise set of resources shared between two protection domains. The OSmosis model represents resources, protection domains, and their relationships as a graph. This graph exposes interactions that affect the confidentiality, integrity, and availability of a protection domain.We present a tool that extracts the OSmosis graph on Linux, using information available through procfs. We demonstrate the utility of the model by using it to identify how four popular container implementations differ from one another in terms of the resources shared and trusted processes.},
+booktitle = {Proceedings of the 13th Workshop on Programming Languages and Operating Systems},
+pages = {1–9},
+numpages = {9},
+keywords = {Containers, Formal model, Isolation mechanisms, Trusted Computing Base, Virtual Machines},
+series = {PLOS '25}
+}
+@INPROCEEDINGS{ref:interferece_model,
+  author={Votke, Scott and Javadi, Seyyed Ahmad and Gandhi, Anshul},
+  booktitle={2017 IEEE 25th International Symposium on Modeling, Analysis, and Simulation of Computer and Telecommunication Systems (MASCOTS)}, 
+  title={Modeling and Analysis of Performance Under Interference in the Cloud}, 
+  year={2017},
+  volume={},
+  number={},
+  pages={232-243},
+  keywords={Interference;Time factors;Cloud computing;Analytical models;Markov processes;Web servers;performance interference;cloud computing;modeling;Markov chain},
+  doi={10.1109/MASCOTS.2017.11}}
+
+
+@article{ref:racex,
+author = {Engler, Dawson and Ashcraft, Ken},
+title = {RacerX: effective, static detection of race conditions and deadlocks},
+year = {2003},
+issue_date = {December 2003},
+volume = {37},
+number = {5},
+issn = {0163-5980},
+url = {https://doi.org/10.1145/1165389.945468},
+doi = {10.1145/1165389.945468},
+abstract = {This paper describes RacerX, a static tool that uses flow-sensitive, interprocedural analysis to detect both race conditions and deadlocks. It is explicitly designed to find errors in large, complex multithreaded systems. It aggressively infers checking information such as which locks protect which operations, which code contexts are multithreaded, and which shared accesses are dangerous. It tracks a set of code features which it uses to sort errors both from most to least severe. It uses novel techniques to counter the impact of analysis mistakes. The tool is fast, requiring between 2-14 minutes to analyze a 1.8 million line system. We have applied it to Linux, FreeBSD, and a large commercial code base, finding serious errors in all of them. RacerX is a static tool that uses flow-sensitive, interprocedural analysis to detect both race conditions and deadlocks. It uses novel strategies to infer checking information such as which locks protect which operations, which code contexts are multithreaded, and which shared accesses are dangerous. We applied it to FreeBSD, Linux and a large commercial code base and found serious errors in all of them.},
+journal = {SIGOPS Oper. Syst. Rev.},
+month = {oct},
+pages = {237–252},
+numpages = {16},
+keywords = {deadlock detection, program checking, race detection}
+}
+
+@inproceedings{ref:datacollider,
+author = {Erickson, John and Musuvathi, Madan and Burckhardt, Sebastian and Olynyk, Kirk},
+title = {Effective Data-Race Detection for the Kernel},
+booktitle = {Operating System Design and Implementation (OSDI'10)},
+year = {2010},
+month = {October},
+abstract = {Data races are an important class of concurrency errors where two threads erroneously access a shared memory location without appropriate synchronization. This paper presents DataCollider, a lightweight and effective technique for dynamically detecting data races in kernel modules. Unlike existing data-race detection techniques, DataCollider is oblivious to the synchronization protocols (such as locking disciplines) the program uses to protect shared memory accesses. This is particularly important for low-level kernel code that uses a myriad of complex architecture/device specific synchronization mechanisms. To reduce the runtime overhead, DataCollider randomly samples a small percentage of memory accesses as candidates for data-race detection. The key novelty of DataCollider is that it uses breakpoint facilities already supported by many hardware architectures to achieve negligible runtime overheads. We have implemented DataCollider for the Windows 7 kernel and have found 25 confirmed erroneous data races of which 12 have already been fixed.},
+url = {https://www.microsoft.com/en-us/research/publication/effective-data-race-detection-for-the-kernel/},
+edition = {Operating System Design and Implementation (OSDI'10)},
+}
+
+@inproceedings{ref:commutativity_rule_mit,
+author = {Clements, Austin T. and Kaashoek, M. Frans and Zeldovich, Nickolai and Morris, Robert T. and Kohler, Eddie},
+title = {The scalable commutativity rule: designing scalable software for multicore processors},
+year = {2013},
+url = {https://doi.org/10.1145/2517349.2522712},
+doi = {10.1145/2517349.2522712},
+abstract = {What fundamental opportunities for scalability are latent in interfaces, such as system call APIs? Can scalability opportunities be identified even before any implementation exists, simply by considering interface specifications? To answer these questions this paper introduces the following rule: Whenever interface operations commute, they can be implemented in a way that scales. This rule aids developers in building more scalable software starting from interface design and carrying on through implementation, testing, and evaluation.To help developers apply the rule, a new tool named Commuter accepts high-level interface models and generates tests of operations that commute and hence could scale. Using these tests, Commuter can evaluate the scalability of an implementation. We apply Commuter to 18 POSIX calls and use the results to guide the implementation of a new research operating system kernel called sv6. Linux scales for 68\% of the 13,664 tests generated by Commuter for these calls, and Commuter finds many problems that have been observed to limit application scalability. sv6 scales for 99\% of the tests.},
+booktitle = {Proceedings of the Twenty-Fourth ACM Symposium on Operating Systems Principles},
+pages = {1–17},
+numpages = {17},
+series = {SOSP '13}
+}
+
+@article{ref:heracles,
+author = {Lo, David and Cheng, Liqun and Govindaraju, Rama and Ranganathan, Parthasarathy and Kozyrakis, Christos},
+title = {Heracles: improving resource efficiency at scale},
+year = {2015},
+volume = {43},
+number = {3S},
+issn = {0163-5964},
+url = {https://doi.org/10.1145/2872887.2749475},
+doi = {10.1145/2872887.2749475},
+abstract = {User-facing, latency-sensitive services, such as websearch, underutilize their computing resources during daily periods of low traffic. Reusing those resources for other tasks is rarely done in production services since the contention for shared resources can cause latency spikes that violate the service-level objectives of latency-sensitive tasks. The resulting under-utilization hurts both the affordability and energy-efficiency of large-scale datacenters. With technology scaling slowing down, it becomes important to address this opportunity.We present Heracles, a feedback-based controller that enables the safe colocation of best-effort tasks alongside a latency-critical service. Heracles dynamically manages multiple hardware and software isolation mechanisms, such as CPU, memory, and network isolation, to ensure that the latency-sensitive job meets latency targets while maximizing the resources given to best-effort tasks. We evaluate Heracles using production latency-critical and batch workloads from Google and demonstrate average server utilizations of 90\% without latency violations across all the load and colocation scenarios that we evaluated.},
+journal = {SIGARCH Comput. Archit. News},
+month = {jun},
+pages = {450–462},
+numpages = {13}
+}
+
+@inproceedings{ref:blending,
+author = {Anjali and Caraza-Harter, Tyler and Swift, Michael M.},
+title = {Blending containers and virtual machines: a study of firecracker and gVisor},
+year = {2020},
+isbn = {9781450375542},
+url = {https://doi.org/10.1145/3381052.3381315},
+doi = {10.1145/3381052.3381315},
+abstract = {With serverless computing, providers deploy application code and manage resource allocation dynamically, eliminating infrastructure management from application development.Serverless providers have a variety of virtualization platforms to choose from for isolating functions, ranging from native Linux processes to Linux containers to lightweight isolation platforms, such as Google gVisor [7] and AWS Firecracker [5]. These platforms form a spectrum as they move functionality out of the host kernel and into an isolated guest environment. For example, gVisor handles many system calls in a user-mode Sentry process while Firecracker runs a full guest operating system in each microVM. A common theme across these platforms are the twin goals of strong isolation and high performance.In this paper, we perform a comparative study of Linux containers (LXC), gVisor secure containers, and Firecracker microVMs to understand how they use Linux kernel services differently: how much does their use of host kernel functionality vary? We also evaluate the performance costs of the designs with a series of microbenchmarks targeting different kernel subsystems.Our results show that despite moving much functionality out of the kernel, both Firecracker and gVisor execute substantially more kernel code than native Linux. gVisor and Linux containers execute substantially the same code, although with different frequency.},
+booktitle = {Proceedings of the 16th ACM SIGPLAN/SIGOPS International Conference on Virtual Execution Environments},
+pages = {101–113},
+numpages = {13},
+keywords = {virtualization, serverless computing, operating systems, gVisor, firecracker, code coverage, benchmarking},
+location = {Lausanne, Switzerland},
+series = {VEE '20}
+}
+
+@INPROCEEDINGS{ref:ibench,
+  author={Delimitrou, Christina and Kozyrakis, Christos},
+  booktitle={2013 IEEE International Symposium on Workload Characterization (IISWC)}, 
+  title={iBench: Quantifying interference for datacenter applications}, 
+  year={2013},
+  volume={},
+  number={},
+  pages={23-33},
+  keywords={Interference;Benchmark testing;Bandwidth;Kernel;Servers;Sensitivity;Prefetching},
+  doi={10.1109/IISWC.2013.6704667}
+}
+
+
+@inproceedings{ref:multikernel,
+author = {Baumann, Andrew and Barham, Paul and Dagand, Pierre-Evariste and Harris, Tim and Isaacs, Rebecca and Peter, Simon and Roscoe, Timothy and Sch\"{u}pbach, Adrian and Singhania, Akhilesh},
+title = {The multikernel: a new OS architecture for scalable multicore systems},
+year = {2009},
+url = {https://doi.org/10.1145/1629575.1629579},
+doi = {10.1145/1629575.1629579},
+abstract = {Commodity computer systems contain more and more processor cores and exhibit increasingly diverse architectural tradeoffs, including memory hierarchies, interconnects, instruction sets and variants, and IO configurations. Previous high-performance computing systems have scaled in specific cases, but the dynamic nature of modern client and server workloads, coupled with the impossibility of statically optimizing an OS for all workloads and hardware variants pose serious challenges for operating system structures.We argue that the challenge of future multicore hardware is best met by embracing the networked nature of the machine, rethinking OS architecture using ideas from distributed systems. We investigate a new OS structure, the multikernel, that treats the machine as a network of independent cores, assumes no inter-core sharing at the lowest level, and moves traditional OS functionality to a distributed system of processes that communicate via message-passing.We have implemented a multikernel OS to show that the approach is promising, and we describe how traditional scalability problems for operating systems (such as memory management) can be effectively recast using messages and can exploit insights from distributed systems and networking. An evaluation of our prototype on multicore systems shows that, even on present-day machines, the performance of a multikernel is comparable with a conventional OS, and can scale better to support future hardware.},
+booktitle = {Proceedings of the ACM SIGOPS 22nd Symposium on Operating Systems Principles},
+pages = {29–44},
+numpages = {16},
+keywords = {message passing, multicore processors, scalability},
+series = {SOSP '09}
+}
+
+@misc{ref:clangd,
+  title = "clangd language server",
+  key = "clangd",
+  author = "",
+  note = "{\url{https://github.com/clangd/clangd}}",
+  year = "2024",
+}
+
+
+@misc{ref:stress-ng,
+  title = "stress-ng - a tool to load and stress a computer system",
+  key = "stress-ng",
+  author = "Colin Ian King ",
+  note = "{\url{https://manpages.ubuntu.com/manpages/jammy/man1/stress-ng.1.html}}",
+  year = "2025",
+}
+
+
+@inproceedings{ref:scalability_fs,
+author = {Min, Changwoo and Kashyap, Sanidhya and Maass, Steffen and Kang, Woonhak and Kim, Taesoo},
+title = {Understanding manycore scalability of file systems},
+year = {2016},
+abstract = {We analyze the manycore scalability of five widely-deployed file systems, namely, ext4, XFS, btrfs, F2FS, and tmpfs, by using our open source benchmark suite, FXMARK. FXMARK implements 19 microbenchmarks to stress specific components of each file system and includes three application benchmarks to measure the macroscopic scalability behavior. We observe that file systems are hidden scalability bottlenecks in many I/O-intensive applications even when there is no apparent contention at the application level. We found 25 scalability bottlenecks in file systems, many of which are unexpected or counterintuitive. We draw a set of observations on file system scalability behavior and unveil several core aspects of file system design that systems researchers must address.},
+booktitle = {Proceedings of the 2016 USENIX Conference on Usenix Annual Technical Conference},
+pages = {71–85},
+numpages = {15},
+series = {USENIX ATC '16}
+}
+
+@INPROCEEDINGS{ref:utility_cache,
+  author={Qureshi, Moinuddin K. and Patt, Yale N.},
+  booktitle={2006 39th Annual IEEE/ACM International Symposium on Microarchitecture (MICRO'06)}, 
+  title={Utility-Based Cache Partitioning: A Low-Overhead, High-Performance, Runtime Mechanism to Partition Shared Caches}, 
+  year={2006},
+  volume={},
+  number={},
+  pages={423-432},
+  keywords={Runtime;Application software;Circuits;Yarn;Hardware;Monitoring;Partitioning algorithms;Resource management;Multicore processing},
+  doi={10.1109/MICRO.2006.49}}

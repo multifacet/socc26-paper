@@ -1,0 +1,32 @@
+\section{Related Work}
+\label{sec:related}
+We now discuss prior work in the context of our contributions.
+
+\myparab{Kernel Locks.} Multiple tools have been proposed to detect race conditions and deadlocks. Eraser~\cite{ref:eraser} proposes a novel lockset algorithm for dynamically detecting data races in multithreaded programs. 
+% ``Locksets'' consist of all held locks accessing shared variables. If the lockset for the shared variable is empty then the variable is flagged as not being consistently protected.
+LockDoc~\cite{ref:lockdoc} performs dynamic trace-based kernel analysis to infer locking rules for data structures and identify locking violations. Unlike these tools, which focus on correctness and bug detection, we use locking behavior as a proxy to quantify cross-workload object interference and architectural isolation.
+
+\myparab{Scalability and Commutativity.} Min \etal~\cite{ref:scalability_fs}   
+ % analyzed filesystem scalability and 
+ identified kernel objects that limit filesystem performance and scalability. Clements \etal \cite{ref:commutativity_rule_mit} proposed the scalable commutativity rule; interface operations that are order-independent can be implemented to allow scalability.
+% , suggesting that when interface operations are performed in any order without affecting the outcome, they can be implemented in a manner that allows for scalability. 
+Multikernel ~\cite{ref:multikernel} proposes a new architecture for scaling multicore systems by avoiding any inter-core sharing. While these works focus on scalability,
+% and interface design, 
+we examine how modern isolation mechanisms expose shared kernel objects across diverse workloads.
+
+\myparab{Interference and Isolation Measurement.} KIT~\cite{ref:kit} detects inter-container functional interference by comparing the system call traces of a container across two different executions (running with and without another container). Some works have studied and measured performance interference for workloads by either characterizing workloads~\cite{ref:bolt, ref:parties} under different stress levels or by proposing an analytical model~\cite{ref:interferece_model}. OSmosis~\cite{ref:osmosis} provides a formal framework for reasoning about 
+which resources isolation mechanisms share or isolate across a taxonomy of isolation 
+abstractions. In contrast, our work analyzes kernel object sharing directly, exposing structural interference rooted in shared kernel state.
+% rather than only functional differences, performance
+% metrics, or abstract resource-sharing relationships.
+
+% ~\cite{ref:avf-1, ref:avf-2}
+
+\myparab{Address Space Isolation.} Address-space isolation (ASI)~\cite{ref:asi_1, ref:asi_2} restricts access to sensitive kernel memory by unmapping it from the current execution context. Implementing ASI requires marking memory as sensitive and non-sensitive.
+A possible approach to identifying sensitive memory is to detect critical data structures and unmap their memory when not needed. Our analysis can serve as an initial step toward detecting these sensitive data structures.
+% is the technique of unmapping unnecessary kernel memory, making it inaccessible to the current running context. The implementation of ASI depends on marking memory as sensitive and non-sensitive; sensitive memory is unmapped, restricting the address space for system calls. 
+
+% \anote{I am not sure if we are being anonymous enough here, can we not cite this?}
+\myparab{Lightweight Virtualization.} While prior work~\cite{ref:blending} analyzes host-kernel code coverage and performance across containers, gVisor, and Firecracker, we quantify the object-level sharing and interference that arise across these isolation boundaries.
+% A recent work~\cite{ref:blending} analyzed the code coverage and performance of containers, gVisor, and Firecracker, revealing that these platforms still execute significant host kernel code. While they focus on code footprint and microbenchmarks, our work extends this by quantifying the object-level sharing and resulting interference profiles across these isolation boundaries.
+

@@ -1,0 +1,206 @@
+\section{\toolname Design}
+\label{sec:implementation}
+
+\begin{figure}
+%Source:https://docs.google.com/drawings/d/1waCUiA0eHVHf29donoJorZAe7sF9W1OxytEKwJ5BeSY/edit
+  \includegraphics[width=0.95\columnwidth]{graphs/diagrams/tracing_workflow.pdf}
+  {\vspace{-0.18in}}
+  \caption{Overview of {\em \toolname} workflow. In the dynamic tracing phase, {\em \toolname} collects lock accesses across workloads, and the static analysis phase completes the lock-to-object mapping.}
+  {\vspace{-0.23in}}
+  \label{fig:tracing-overview}
+\end{figure}
+
+
+\if 0 
+\begin{figure}
+  \includegraphics[width=0.35\textwidth]{graphs/trace_usage/perf_overhead_tracing.pdf}
+   {\vspace{-0.2in}}
+
+  \caption{Performance overhead due to kernel lock tracing.}
+  \label{fig:trace_overhead}
+ {\vspace{-0.2in}}
+\end{figure}
+\fi
+
+%\input{tables/lock_primitives}
+
+We implemented a data-collection tool named {\em \toolname} that identifies the kernel objects accessed by workloads running on different isolation platforms on Linux, enabling object-level analysis of shared kernel state.  
+To achieve this, {\em \toolname} is designed with goals:
+\begin{packeditemize}
+    \item \textit{Workload-aware measurement}. Capture runtime lock activity as object sharing depends on real execution, rather than potential code paths.
+    \item \textit{Object-level attribution}. {\em \toolname} should reveal the underlying objects that those locks protect. This is important so that data sharing can be linked to specific kernel structures. 
+    \item \textit{Cross-platform comparability}. Provide a uniform mechanism that works across diverse isolation platforms 
+    % (Linux containers, gVisor, Firecracker) 
+    to allow systematic comparison of their isolation boundaries.
+    \item \textit{No modifications to the kernel}. Ability to run on the host without any modifications to the kernel code.
+\end{packeditemize}
+
+{\em \toolname} combines two complementary components: it traces lock acquisitions dynamically using eBPF and uses static analysis to resolve where in the code each acquisition occurs and, more importantly, what objects the lock protects. 
+We show an overview of {\em \toolname} in Figure~\ref{fig:tracing-overview}. %{\em \toolname}  consists of two components: (a) dynamic tracer and (b) static analyzer. 
+These components enable attribution of runtime shared kernel state access to specific kernel objects.
+% across platforms.
+% {\em \toolname} captures and analyzes fine and coarse-grained runtime locking activity, enabling the  
+% identification of object-level sharing across platforms.
+
+% \anote{can remove this as we have something similar in related work}
+% \myparab{Gap in existing profiling tools.}  Existing Linux tracing tools are optimized for performance debugging or correctness verification, not data isolation. Tools like \codesm{perf lock}~\cite{ref:perf_lock} identify hot locks, without resolving the kernel data structures they protect. LockDoc~\cite{ref:lockdoc} analyzes predefined objects via emulation but cannot uncover the full object footprint of arbitrary workload–platform combinations.
+
+% Existing Linux profiling tracing tools are primarily optimized for performance debugging or correctness verification, leaving a gap for analyzing data isolation. Performance profilers such as \codesm{perf lock}~\cite{ref:perf_lock} identify hot locks, without resolving the kernel data structures they protect. LockDoc enables precise analysis of selected kernel objects via whole-system emulation~\cite{ref:lockdoc}, but its reliance on a pre-defined object set prevents it from discovering the unknown data footprint of arbitrary workload-platform combinations.
+
+\if 0
+\myparab{Challenges.} Building {\em \toolname} exposed several challenges that illustrate why object-level sharing analysis is non-trivial. 
+\begin{packeditemize}
+    \item \textit{Dynamic trace completeness.} Dynamic tracing captures runtime activity, but eBPF stack traces often end 2–3 frames before the actual lock acquisition due to inlining and tail-call optimizations~\cite{ref:ebpf-book, ref:ebpf_frame_pointer}. 
+    %Cut for space:
+    %As a result, the trace may not directly reveal which object a lock protects. While static analysis can map locks to objects, it cannot identify which specific object instance was accessed at runtime. 
+    % \mnote{I don't know what "confirm" means here}
+%    By combining dynamic tracing with static analysis, {\em \toolname} 
+%    enables object context for the majority of lock acquisitions observed at runtime, enabling object-level sharing analysis.  
+    % \mnote{Is this a bad goal? We aren't complete? Perhaps "Capture majority of lockking" or capture significant locking?}
+    
+    % \item \textit{Noise Filtering.} We collect system-wide traces and then must filter to attribute locks to the target workload. 
+    % We use a filtering approach based on different platforms (\eg {\em lxc} uses namespace filtering~\cite{ref:ebpf_ns}).
+    % Locks acquired in interrupt context, such as timer interrupts or softirqs, may not be unrelated to the currently executing workload and are therefore excluded. After noise filtering, we use the remaining workload-specific event traces for analysis.
+    % Table~\ref{tab:trace_usage} shows the average traces collected over the three runs, \mnote{What is an "average trace"}
+    %  we use the workload event traces for our analysis. \mnote{This is too much detail here - this is the overview; just raise the challenge and we should address it later.} \mnote{Mention interrupts as a challenge}
+
+    \item \textit{Noise Filtering.} System-wide tracing captures lock activity from multiple sources beyond the target workload, including other processes and kernel subsystems. In particular, locks acquired in interrupt context (\eg timer interrupts or softirqs) may not reflect workload-induced sharing.
+    % Distinguishing workload-relevant lock activity from such background noise is therefore a key challenge.
+    
+    \item \textit{Tracing overhead and coverage.} Probing and collecting system-wide lock traces introduces runtime overhead, which can perturb execution and cause some lock acquisitions be missed, particularly for short-lived or high-frequency acquisitions. 
+    %When the kernel generates lock events faster than user space can consume them, eBPF ring buffers may overflow, resulting in dropped events and incomplete traces. \mnote{We never say how we solve this - should we add something or cut?}\anote{we increase the size of the buffer ring and run 3 iteration, we do mention iterations later, I didnt think mentioning about the size of buffer ring matters as it is acommon fix to avoid overflow} \mnote{We should cut this challenge if we don't do anything with it later}
+    % \mnote{Explain why - not obvious} \mnote{Anything about how you normalize across runs for short-lived locks?}
+    % To improve coverage, we repeat tracing in three iterations, each targeting a disjoint set of lock primitives (\eg spinlocks, mutexes \etc). \mnote{This is under methodology - doesn't belong here as part of the tool}
+\end{packeditemize}
+\fi
+
+\myparab{Challenges.} Building {\em \toolname} revealed several challenges that make object-level sharing analysis non-trivial. First, dynamic tracing via eBPF may produce incomplete stack traces, as inlining and tail-call optimizations~\cite{ref:ebpf-book, ref:ebpf_frame_pointer} can truncate frames before the actual lock acquisition. Second, system-wide tracing introduces noise, since locks may be acquired by unrelated processes or in interrupt contexts (\eg timers or softirqs), requiring careful filtering to isolate workload-induced sharing. Finally, tracing itself incurs overhead, which can perturb execution and potentially miss short-lived 
+or low-frequency lock events.
+
+\myparab{Limitations.} Despite our mitigations, {\em \toolname} has limitations. It does not trace lockless primitives such as RCU or atomics. Additionally, it cannot attribute lock activity in an interrupt context to a specific workload. {\em \toolname} can identify some forms of sub-structural locking, such as locks embedded in nested structures, but it cannot directly distinguish which fields are protected when multiple locks protect different fields within the same structure; in such cases, we rely on kernel documentation and source code when needed.
+% Hardware-level sharing is out of scope: while we reduce its effects through techniques such as CPU pinning and Cache Allocation Technology (CAT), residual contention in caches, memory, or I/O remains outside the scope of this work.
+Finally, {\em \toolname} currently does not resolve all cases where locks are acquired through macros or where object variables are reassigned to local variables within function bodies.
+%\anote{add sub-structural locking}
+
+\myparab{Generality.} While kernel changes (\eg optimizations for multi-core scalability or restructuring of shared objects) may affect the degree and distribution of sharing, {\em \toolname} is designed to be reusable across kernel versions. 
+% This enables systematic re-evaluation as the kernel evolves.
+
+
+\subsection{\toolname Dynamic Tracer}
+We extended and modified the eBPF-based tool {\em klockstat}~\cite{ref:klockstat} to implement the dynamic tracing component of {\em \toolname} for the dynamic lock usage.
+% {\em \toolname} captures the dynamic lock usage using a modified and extended version of {\em klockstat}, an eBPF lock monitoring tool~\cite{ref:klockstat}. 
+{\em \toolname}  traces lock acquire and release functions
+% in the kernel and can be attached to 
+of mutexes, semaphores, spinlocks, and reader-writer spinlocks. 
+By instrumenting these primitives, {\em \toolname} provides comprehensive coverage of the kernel's lock-based synchronization mechanisms.
+% \mnote{Tie back to completeness}
+
+% Table~\ref{tab:lock_primitives} lists all the lock primitives we probe with klockstat.
+
+{\em \toolname} dynamic tracer produces a trace of every lock acquired with  
+% operation, records: the process and thread IDs, lock address, \mnote{Define lock name} 
+lock name (the kernel symbol associated with the lock variable), kernel stack trace, acquire time, hold time, and count of occurrences of that
+stack trace with that lock. In addition, we instrument lock
+initialization routines to learn when a lock address is
+reallocated for a new lock. We process this trace to calculate metrics such as the 
+number of {\em shared locks} --- locks acquired in common
+across workloads --- accessed for different workloads and {\em private locks} --- unique and non-shared locks acquired
+by each workload.
+% \mnote{Should we define a lock instance - use of lock address and a lock initialization (to represent when lock may be deleted and recreated)? }
+% We only include locks acquired in the task context and exclude locks acquired in any interrupt context because they are difficult to attribute to a foreground workload.
+
+Dynamic analysis produces a trace of all the locks acquired by a running workload. Below is an example of the trace output. 
+The stack details are stored in a different file and matched with the \codesm{stack\_id} to get the stack traces with an acquisition. \\
+%We find the shared locks using the lock addresses common to workloads.
+\begin{small}
+\begin{tabular}{|l|l|l|l|l|l|}
+\hline
+{\bf PID}   & {\bf addr}            & {\bf name}                 &  {\bf count} & {\bf process} & {\bf stack\_id} \\ \hline
+38296 & 0xffff888 & \&pipe-\textgreater{}mutex &  1           & mmap04  & 324596    \\ \hline
+\end{tabular} 
+% \anote{update to end-to-end mapping with all fields necessary}
+\end{small}
+
+
+\subsection{\toolname Static Analyzer}
+\input{tables/static_analyzer_funtionalities}
+{\em \toolname} static analyzer processes the dynamic lock traces and completes the mapping of lock names to kernel objects. 
+We implemented the {\em \toolname} static analyzer using the clangd~\cite{ref:clangd} language server~\cite{ref:lsp}. clangd is widely used in many IDEs for different functionalities (\eg symbol indexing and outgoing call analysis), and it provides convenient APIs for querying code properties. 
+
+% {\em \toolname} static analyzer runs a clangd-client that is exposed as a command-line utility tool and supports the core functionalities listed in Table~\ref{tab:functionalities}. 
+As summarized in  Table~\ref{tab:functionalities}, {\em \toolname} static analyzer combines symbol generation to index lock definitions, call graph analysis (incoming/outgoing calls) to resolve incomplete dynamic stack traces and wrapper functions, and AST traversal to disambiguate generic lock members. These core functionalities enable the precise resolution of lock-to-object mappings \ie identifying the parent kernel structure (\eg \codesm{struct inode}) that contains a given lock member (\eg \codesm{i\_lock}).
+This transforms lock names into semantically meaningful object references, as described in the steps below.
+% We describe the steps involved in resolving lock-to-object mapping: \mnote{I don't think it's relevant that it is a cmd-line tool. I would say a bit more about the functionalities - if you haven't read the table, the text afterwards doesn't make sense. Perhaps says something like "Which we explain below"}
+
+\myparab{Input.} {\em \toolname}  static analyzer takes three primary inputs: the Linux kernel source code, the dynamic lock access traces collected at runtime and the kernel binary (for address resolution). 
+% \mnote{This is two inputs - does it take the kernel binary as well?} 
+It queries the indexed source code via the clangd server to access the core analysis functionalities.
+
+\myparab{Object Mapping.}
+% \mnote{Say how we use stacks - to locate code acquiring a lock so we can determine the details of the lock and the object it protects?}
+The core functionality of {\em \toolname}  is to map an instance of  lock acquisition to the object it protects. To do this, we rely on the call stack captured during tracing to identify the code location responsible for acquiring the lock. The stack allows us to determine which function invoked the locking primitive and, consequently, which object instance is being accessed. This involves:
+% the following steps:
+
+\textit{Incomplete stack trace resolution}: As noted in challenges, dynamic tracing often truncates stack traces, hiding the actual lock acquisition function. To recover this missing context, we leverage a database of  {\em Outgoing Calls} (outgoing\_calls\_db)  which we have built across the kernel source.
+Given an incomplete dynamic trace, we take as input the lock name, file, and function where tracing stopped, and then initiate a breadth-first search from that last function over outgoing\_calls\_db. The search terminates when we reach either a standard lock primitive 
+%(Table~\ref{tab:lock_primitives}) 
+or a known lock wrapper, a helper function (\eg mmap\_read\_lock) that encapsulates the locking logic, identified via our {\em Incoming Calls}–based wrapper database. 
+% \mnote{Repeat the problem here to make it clear why you need to search} \mnote{Explain wrappers a bit}
+
+{\em Object resolution}: We generated a database for global locks (global\_locks\_db with 2488 entries) using {\em Symbol Generation} that contains information about the lock, as in this example:\\
+\begin{small}
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+{\bf lock\_name}     & {\bf lock\_type} & {\bf file}                       \\ \hline
+tasklist\_lock & rwlock\_t  & include/linux/sched/task.h \\ \hline
+\end{tabular}
+\end{center}
+\end{small}
+    
+We also use {\em Symbol Generation} to create a mapping of locks to the \codesm{struct} within which they are defined (lock\_struct\_map\_db), with details:\\
+\begin{small}
+%\begin{center}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|l|l|l|l|l|}
+\hline
+\textbf{file} & \textbf{struct\_name} & \textbf{lock\_type} & \textbf{lock\_name} & \textbf{line\_range} \\ \hline
+mm/slab.h     & kmem\_cache\_node     & spinlock\_t         & list\_lock          & \multicolumn{1}{r|}{751-779} \\ \hline
+\end{tabular}%
+}
+%\end{center}
+\end{small}
+
+We start the search for lock-to-object mapping by querying these two files first. 
+\if 0 % cut for space
+If for a lock, we find multiple matches \eg many structures with a locks named \codesm{lock}, 
+we use the {\em AST} and {\em Get Definition} functionalities to resolve the ambiguity. 
+% \mnote{use a real example - this is too simple to be helpful in understanding}
+For example, the following structure in the kernel:
+\begin{lstlisting}[language=C, frame=none, numbers=none]
+struct fs_struct {
+    int users;
+    spinlock_t lock; // Generic name
+    seqcount_spinlock_t seq;
+    ...
+} __randomize_layout;
+\end{lstlisting}
+\fi % cut for space
+A trace may identify an acquisition of a variable named \codesm{lock}. However, because hundreds of different structures in the Linux kernel use the name \codesm{lock}, simple text matching is insufficient. For example, it does not distinguish whether a specific lock named \codesm{lock} belongs to \codesm{fs\_struct}, \codesm{ zone}, or any other object.
+
+To resolve this, we use the AST file of the function where \textit{generic} locks are acquired to get the line number associated with the lock variable, which we use to query \textit{Get Definition} for the lock symbol to find the location of its definition. We use this to locate the corresponding object name by matching the line number to line\_range (the lock line number should fall within this range for a match) and file in lock\_struct\_map\_db, hence completing the mapping. 
+
+\myparab{Output.} At the end of the processing, {\em \toolname}  generates a file containing end-to-end lock to object mapping containing:\\
+\begin{small}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|l|l|l|l|}
+\hline
+{\bf file }    & {\bf object\_name } & {\bf lock\_type}                 & {\bf lock\_name}
+\\ \hline
+fs/ext4/ext4.h & ext4\_inode\_info & rw\_semaphore& i\_data\_sem       \\ \hline
+\end{tabular}%
+}
+\end{small}
+% \mnote{Explain how this output is used with the trace - there isn't any overlap really}\anote{what do you mean by overlap?}\mnote{How do you use the trace to index into lock-to-object mapping? There is no address in the mapping table. How do you take information from the trace and look it up in this?}
+
+For all unique locks—identified by their primitive, lock name, function, (which we use to match dynamic trace entries with the static lock-to-object mapping) and source file—acquired across all workloads analyzed in this paper (984 in total), we can map approximately 85\% of them to their associated objects. Even when a lock cannot be fully resolved, our approach provides valuable contextual information about the subsystem and object involved by pointing to the line of lock acquisition in the kernel codebase. 

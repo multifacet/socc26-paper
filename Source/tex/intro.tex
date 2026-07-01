@@ -1,0 +1,63 @@
+\section{Introduction}
+\label{sec:intro}
+% \anote{should lead the intro with structural differences in platform design, and the symptoms of such differences can lead to performance issues and security concerns.}
+
+% \anote{maybe talk a little bit about attack surface, what it informs a, do not use the word "measure" more than required}
+Isolation is a fundamental requirement in cloud environments, where mutually distrusting tenants share physical hardware. Cloud providers employ diverse isolation platforms to isolate co-located workloads~\cite{ref:fc, ref:gvisor, ref:nabla, ref:kata, ref:x_containers, ref:hyperv_containers}. These platforms, such as Google's gVisor and AWS Firecracker, follow a \textit{lightweight virtualization} design by either stripping down functionality of full system virtualization, such as in a microVM, or by adding more functionality in userspace to limit interactions with the shared host platform, such as in a Secure Container. 
+%A common principle underlying these designs is to limit the attack surface~\cite{ref:attack_surface_metric} exposed to untrusted workloads, often by reducing the set of system calls to the host kernel. However, minimizing the attack surface does not eliminate a platform’s reliance on the host kernel to implement core functionality. 
+However, even highly isolated platforms ultimately depend on shared kernel resources, such as memory management, file systems, and schedulers, that are managed through \textit{shared kernel objects}. These kernel objects are kernel-resident data structures that hold system state and coordinate access to shared resources (\eg inodes, page allocators, scheduling queues). 
+%Unlike system calls, which represent the \textit{entry points} to the kernel, 
+%These objects represent the \textit{internal dependencies} required to fulfill system-level requests. While isolation platforms reduce the attack surface exposed to workloads, they often continue to share these underlying objects, introducing structural dependencies that are invisible at the workload level.
+
+To manage contention on shared resources, platforms additionally employ OS-level (\eg cgroups, qdisc) and hardware-level (\eg cache partitioning) mechanisms to partition CPU, memory, and network bandwidth~\cite{ref:parties, ref:hcloud, ref:bolt, ref:untangle, ref:ubik, ref:vantage}. These mechanisms provide isolation by controlling the \emph{amount} of resources available to a workload and are effective in limiting interference arising from resource allocation. However, resource partitioning does not eliminate interference caused by shared access to kernel objects.
+% , or by how such objects are structured and shared across tenants.
+This \textit{shared kernel state} introduces invisible structural dependencies between workloads that can undermine isolation guarantees, manifesting as unpredictable performance behavior (\eg noisy neighbors)~\cite{ref:container_isolation_blog}, or security vulnerabilities (\eg framing attacks~\cite{ref:tratr} or denial of service~\cite{ref:vkernel}) that are difficult to reason about without a \textit{data isolation} view, \ie visibility into how kernel-managed data structures are shared across platforms.
+% but do not capture how access to those resources is mediated through shared kernel objects or how such objects are structured and shared across tenants.
+
+% \anote{add a para on why this type of study is important, use vkernel, address space isolation, and library os design (making data more private to share less)}
+Moreover, understanding and measuring this shared state are critical requirements for evolving the design of isolation mechanisms. Many emerging designs can be viewed as pursuing \textit{state minimalism,} aiming to reduce, restrict, or privatize kernel state that is exposed across workloads. Specifically, Address Space Isolation (ASI)~\cite{ref:asi_1,ref:asi_2} restricts the sensitive kernel state accessible to the currently executing process to prevent leakage, while other approaches aim to create private copies of highly shared data for each container instance to eliminate inter-tenant interference~\cite{ref:vkernel}. Similarly, Library OS designs~\cite{ref:drawbridge, ref:x_containers, ref:lighvm, ref:graphene} migrate OS services out of the shared host kernel, thereby reducing shared kernel state. However, enforcing these boundaries within a monolithic kernel requires identifying existing structural dependencies. The kernel state cannot be effectively partitioned or privatized without understanding which objects are implicitly shared. A systematic study of kernel object sharing is therefore essential not only for assessing current isolation guarantees, but also for providing the empirical foundation needed to design stronger isolation mechanisms.
+
+% \mnote{We need to motivaet looking at synchronization. something like: "Thekey challenge is to efficiently identify shared structures with massive code. Prior work (MIT linux scalability) looked at methmory-level sharing through an emulator and incredible slowdowns."}
+The key challenge in understanding object-level sharing lies in efficiently identifying shared structures within a large and complex kernel codebase. Prior work~\cite{ref:commutativity_rule_mit} has addressed this challenge by analyzing memory-level sharing
+using full-system emulation, revealing severe contention but at the high cost of lengthy experiments.
+% substantial slowdowns. 
+We instead leverage synchronization of shared state: By design, the operating system synchronizes access to shared kernel objects.
+%Whether through spinlocks, semaphores, or atomic operations, the OS must serialize access to shared data to maintain consistency. 
+Hence, we use synchronization events as a proxy for potential object interference between workloads.  
+
+A key insight of this approach is that object-level isolation is not a static property of the platform, but a dynamic function of the workload. Workloads that rarely synchronize (\eg CPU-bound tasks in user-space)  interact with little shared kernel state and effectively operate on disjoint objects, achieving high isolation regardless of the underlying platform. A platform may provide strong isolation for compute-heavy workloads, yet expose substantial shared state under workloads with high dependence on system services. By measuring synchronization, we capture the \textit{effective} isolation experienced by workloads across different platforms.
+
+%Workloads that rarely synchronize (\eg CPU-bound tasks in user-space)  interact with little shared kernel state and effectively operate on disjoint objects, achieving high isolation regardless of the underlying platform. In contrast,  workloads that synchronize frequently (\eg locking access to global file system metadata) have more opportunity to interfere by changing shared data or stalling waiting for locks; hence they are less isolated. Furthermore, acquiring resources or scheduling, even when resources are partitioned, must synchronize through shared kernel state to allocate physical pages, manage page reclaim, or schedule execution on cores (\eg via allocator data structures, runqueues, and global scheduling state). As a result, resource management itself can become a source of object-level interference.
+
+
+% \mnote{Need to touch on allocation/scheduling - must synchronize through allocator or scheduler?}
+
+A fundamental challenge in analyzing isolation at the system software layer is identifying which kernel objects are shared among concurrent workloads.
+%While tracing and profiling techniques can reconstruct dynamic system behavior by recording low-level events (\eg system calls or lock acquisitions), existing tools primarily support performance debugging and lack the semantic context needed to reason about object-level isolation. 
+%In particular, tracing access to shared kernel objects such as directory caches or futex tables remains challenging due to the fine granularity and high frequency of access, the complexity of dynamic kernel code paths, and the absence of mechanisms to relate synchronization events to the data structures they protect. As a result, 
+Current profiling tools (\eg perf, ftrace ~\cite{ ref:perf,ref:locksmith}) can expose where time is spent, but not which kernel objects are shared or how platform design shapes that sharing. Although prior work has used tracing to study performance interference and isolation~\cite{ref:serverless_in_the_wild, ref:paragon, ref:ibench, ref:deepdive}, these approaches do not provide an object-level view of kernel state sharing across platforms.
+
+%Furthermore, the exposed footprint itself does not distinguish between benign resource sharing and malicious activity. While a broader sharing footprint indicates a larger surface area for potential side-channels or interference, observing these access patterns does not allow us to identify any wrong intent of a workload or the presence of a specific malicious structure. Our work is focused on identifying the structural limits of isolation: mapping the shared kernel state to understand platform exposure, rather than detecting active exploits or side-channels.
+
+% \mnote{Need to talk about malicious workloads/security issues - just to scope our work}
+
+Motivated by this need, we develop a tool, {\em \toolname} (Lock Interference Mapping Analyzer), to capture fine-grained system-level interference using shared kernel locks. % as a proxy for shared objects. 
+{\em \toolname} combines dynamic tracing of kernel locking events
+%in a context-aware manner 
+with static analysis to map kernel locks to the underlying data structures they protect.
+We use {\em \toolname} to conduct a comparative study to understand the sharing and interference observed at the system software level via shared objects when concurrent workloads execute on different isolation platforms. 
+% Furthermore, we use the data on sharing and interference to understand isolation among concurrent workloads via shared kernel data structures. 
+Our focus is on the {\em isolation of system structure}, meaning how well isolated the data structures of system software
+%executing on behalf of a workload 
+are. As many hardware isolation issues are orthogonal to the software structure (\eg micro-architectural side-channels), we do not measure them in this work~\cite{ref:sice, ref:realms, ref:avf-1, ref:avf-2}. 
+% We note that past research~\cite {ref:fxmark, ref:commutativity_rule_mit} has analyzed kernel lock accesses for scalability; our focus in this work is on studying interference and isolation.
+
+We make the following contributions in this work:
+\begin{packeditemize}
+\item{We implement {\em \toolname}, a tool to detect fine-grained kernel object-level sharing via dynamic tracing and static analysis.}
+\item{We use {\em \toolname} to collect and analyze kernel-level lock traces to measure system-level sharing via objects across a diverse set of applications and isolation platforms.}
+\item \toolname enables direct comparison of platforms by grounding isolation behavior in measurable kernel object sharing rather than platform abstractions.
+\item We show that isolation is shaped by platform design. Linux containers share a wide variety of objects with high intensity; Firecracker narrows this variety but accesses specific hot objects intensely, especially during initialization; and gVisor shares across a moderate number of objects while maintaining lower acquisition rates.
+\item{We identify memory allocation and file system journaling as the dominant sources of cross-application interference.}
+% \item \mnote{Add some more - what did we learn?}
+\end{packeditemize}

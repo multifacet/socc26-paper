@@ -1,0 +1,50 @@
+% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+% \usepackage{graphicx}
+\begin{table}[]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|llrrr|}
+\hline
+\multicolumn{1}{|l|}{\textbf{mode}} &
+  \multicolumn{1}{l|}{\textbf{workload}} &
+  \multicolumn{1}{l|}{\textbf{workload events}} &
+  \multicolumn{1}{l|}{\textbf{other events}} &
+  \multicolumn{1}{l|}{\textbf{interrupts}} \\ \hline
+\multicolumn{1}{|l|}{\multirow{3}{*}{\textbf{cold start}}} &
+  \multicolumn{1}{l|}{microbench} &
+  \multicolumn{1}{r|}{131.16 (2.11\%)} &
+  \multicolumn{1}{r|}{5003.33 (87.59\%)} &
+  713.67 (10.3\%) \\ \cline{2-5} 
+\multicolumn{1}{|l|}{} &
+  \multicolumn{1}{l|}{funcbench} &
+  \multicolumn{1}{r|}{152.24 (2.26\%)} &
+  \multicolumn{1}{r|}{5352.7 (83.77\%)} &
+  1221.83 (13.97\%) \\ \cline{2-5} 
+\multicolumn{1}{|l|}{} &
+  \multicolumn{1}{l|}{cloud} &
+  \multicolumn{1}{r|}{241.15 (3\%)} &
+  \multicolumn{1}{l|}{6207.62 (80.13\%)} &
+  \multicolumn{1}{l|}{1433.93 (16.87\%)} \\ \hline
+\multicolumn{5}{|l|}{\textbf{}} \\ \hline
+\multicolumn{1}{|l|}{\textbf{steady start}} &
+  \multicolumn{1}{l|}{microbench} &
+  \multicolumn{1}{r|}{106.76 (2.65\%)} &
+  \multicolumn{1}{r|}{3501.59 (77.95\%)} &
+  913.62 (19.4\%) \\ \hline
+\multicolumn{1}{|l|}{\textbf{}} &
+  \multicolumn{1}{l|}{funcbench} &
+  \multicolumn{1}{r|}{96.8 (2.19\%)} &
+  \multicolumn{1}{r|}{3271.33 (74.19\%)} &
+  1442.93 (23.62\%) \\ \hline
+\multicolumn{1}{|l|}{\textbf{}} &
+  \multicolumn{1}{l|}{cloud} &
+  \multicolumn{1}{r|}{147.49 (2.44\%)} &
+  \multicolumn{1}{l|}{4732.06 (73.91)} &
+  \multicolumn{1}{l|}{1529.7 (23.65\%)} \\ \hline
+\end{tabular}%
+}
+\caption{Average trace collected across workload events, interrupts, and other events across all workloads and platform combinations.}
+{\vspace{-0.35in}}
+\label{tab:trace_usage}
+\end{table}

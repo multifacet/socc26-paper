@@ -1,0 +1,147 @@
+% Please add the following required packages to your document preamble:
+% \usepackage{graphicx}
+% \usepackage[table,xcdraw]{xcolor}
+% Beamer presentation requires \usepackage{colortbl} instead of \usepackage[table,xcdraw]{xcolor}
+\begin{table*}[]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllllr}
+\hline
+\textbf{lock name} &
+  \textbf{description} &
+  \textbf{\begin{tabular}[c]{@{}l@{}}Acquires/sec \\ (trace points)\end{tabular}} &
+  \textbf{struct name} &
+  \textbf{struct path} &
+  \textbf{static global} \\ \hline
+\&journal-\textgreater{}j\_state\_lock &
+  \begin{tabular}[c]{@{}l@{}}Ext4 journaling: serializes updates to the journal \\ state and transaction lifecycle.\end{tabular} &
+  57982 (279) &
+  journal\_s &
+  include/linux/jbd2.h &
+   \\ \hline
+\&root-\textgreater{}kernfs\_rwsem &
+  \begin{tabular}[c]{@{}l@{}}kernfs/sysfs/cgroupfs root rwsem: protects the \\ global directory tree for kernfs operations.\end{tabular} &
+  18684 (8) &
+  kernfs\_root &
+  fs/kernfs/kernfs-internal.h &
+   \\ \hline
+proc\_subdir\_lock &
+  \cellcolor[HTML]{FFFFFF}\begin{tabular}[c]{@{}l@{}}synchronize access to the directory structure of \\ the /proc virtual filesystem\end{tabular} &
+  12067 (18) &
+   &
+   &
+  Y \\ \hline
+\&journal-\textgreater{}j\_list\_lock &
+  \begin{tabular}[c]{@{}l@{}}Ext4 journaling: protects the lists of running/committing \\ transactions.\end{tabular} &
+  10302 (156) &
+  journal\_s &
+  include/linux/jbd2.h &
+   \\ \hline
+\&journal-\textgreater{}j\_wait\_updates &
+  \begin{tabular}[c]{@{}l@{}}Ext4 journaling: synchronizes waiters for journal updates \\ and transaction progress.\end{tabular} &
+  10208 (50) &
+  journal\_s &
+  include/linux/jbd2.h &
+   \\ \hline
+aa\_buffers\_lock &
+  \cellcolor[HTML]{FFFFFF}\begin{tabular}[c]{@{}l@{}}AppArmor security module to protect a global pool of \\ memory buffers\end{tabular} &
+  5953 (35) &
+   &
+   &
+  Y \\ \hline
+\&rq-\textgreater{}\_\_lock &
+  \begin{tabular}[c]{@{}l@{}}Scheduler runqueue spinlock: serializes enqueue/dequeue \\ and scheduling decisions per CPU.\end{tabular} &
+  2814 (33) &
+  rq &
+  kernel/sched/sched.h &
+   \\ \hline
+\&ei-\textgreater{}i\_raw\_lock &
+  \begin{tabular}[c]{@{}l@{}}ext4\_inode\_info: synchronizes inode-specific ext4 metadata\\  updates.\end{tabular} &
+  2043 (7) &
+  ext4\_inode\_info &
+  fs/ext4/ext4.h &
+   \\ \hline
+tasklist\_lock &
+  \begin{tabular}[c]{@{}l@{}}Process management: global rwlock protecting task list \\ enumeration and updates.\end{tabular} &
+  839 (91) &
+   &
+   &
+  Y \\ \hline
+\&mapping-\textgreater{}private\_lock &
+  \begin{tabular}[c]{@{}l@{}}VFS/address\_space: protects private/mapping-specific \\ data structures.\end{tabular} &
+  742 (165) &
+  address\_space &
+  include/linux/fs.h &
+   \\ \hline
+\&zone-\textgreater{}lock &
+  \begin{tabular}[c]{@{}l@{}}Memory allocator: per-zone lock protecting free area lists \\ and page allocator metadata.\end{tabular} &
+  381 (301) &
+  zone &
+  /include/linux/mmzone.h &
+   \\ \hline
+\&sbi-\textgreater{}s\_orphan\_lock &
+  \begin{tabular}[c]{@{}l@{}}Ext4 superblock: protects the list of orphaned inodes \\ (unlink/truncate crash safety).\end{tabular} &
+  333 (39) &
+  ext4\_sb\_info &
+  fs/ext4/ext4.h &
+   \\ \hline
+\&lruvec-\textgreater{}lru\_lock &
+  \begin{tabular}[c]{@{}l@{}}Memory reclaim: protects per-memcg/node LRU lists\\  during page reclaim/rotation.\end{tabular} &
+  273 (148) &
+  lruvec &
+  include/linux/mmzone.h &
+   \\ \hline
+\&sbi-\textgreater{}s\_es\_lock &
+  \begin{tabular}[c]{@{}l@{}}Ext4 extent status tree: protects in-memory extent status \\ caches for files.\end{tabular} &
+  250 (38) &
+  ext4\_sb\_info &
+  fs/ext4/ext4.h &
+   \\ \hline
+% \begin{tabular}[c]{@{}l@{}}per\_cpu\_ptr\\ (\&cgroup\_rstat\_cpu\_lock, cpu)\end{tabular} &
+%   \begin{tabular}[c]{@{}l@{}}cgroup stats (per-CPU): per-CPU lock for resource \\ accounting updates.\end{tabular} &
+%   235 (43) &
+%    &
+%    &
+%    \\ \hline
+% \&sbi-\textgreater{}s\_md\_lock &
+%   \begin{tabular}[c]{@{}l@{}}Ext4 superblock: serializes modifications to\\  superblock-wide metadata fields.\end{tabular} &
+%   230 (33) &
+%   ext4\_sb\_info &
+%   fs/ext4/ext4.h &
+%    \\ \hline
+% inode\_hash\_lock &
+%   \begin{tabular}[c]{@{}l@{}}VFS inode hash: global lock protecting the \\ inode hash table (lookup/insert/remove).\end{tabular} &
+%   174 (61) &
+%    &
+%    &
+%   Y \\ \hline
+% \&s-\textgreater{}s\_inode\_list\_lock &
+%   \begin{tabular}[c]{@{}l@{}}Superblock inode list: protects inode lists associated \\ with a superblock.\end{tabular} &
+%   166 (46) &
+%   super\_block &
+%   include/linux/fs.h &
+%    \\ \hline
+% \&bgl-\textgreater{}locks{[}i{]}.lock &
+%   \begin{tabular}[c]{@{}l@{}}Ext4 block group lock: serializes access to per-group \\ allocation and metadata.\end{tabular} &
+%   131 (54) &
+%   ext4\_sb\_info &
+%   fs/ext4/ext4.h &
+%    \\ \hline
+% shmem\_swaplist\_mutex &
+%   \begin{tabular}[c]{@{}l@{}}protects global list of shmem inodes that have \\ swap space allocated\end{tabular} &
+%   129 (54) &
+%    &
+%    &
+%   Y \\ \hline
+% tasklist\_lock &
+%   \begin{tabular}[c]{@{}l@{}}Process management: global rwlock protecting task \\ list enumeration and updates.\end{tabular} &
+%   59 (66) &
+%    &
+%    &
+%   Y \\ \hline
+\end{tabular}%
+}
+\caption{Top shared locks across our collected traces.}
+{\vspace{-0.32in}}
+\label{tab:top_shared_locks_summary_overall}
+\end{table*}

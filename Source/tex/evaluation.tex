@@ -1,0 +1,168 @@
+\section{Object Analysis Methodology}
+\label{sec:method}
+% Cut trace usage table as we don't explain it enough.
+% \input{tables/trace_usage}
+
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Microbench} & \textbf{Description} \\ \hline
+fork (stress-ng) & repeatedly creates and reaps processes. \\ \hline
+futex (stress-ng) & stresses futex wait/wake with threads. \\ \hline
+sysbench & finds prime numbers for a fixed duration. \\ \hline
+mem (1MB) & allocates 16GB using 1MB allocation size. \\ \hline
+mem (8KB) & allocates 16GB using 8KB allocation size. \\ \hline
+createfiles (filebench) & measures file creation performance. \\ \hline
+deletefiles (filebench) & measures file deletion performance. \\ \hline
+listdirs (filebench) & lists the contents of a large directory. \\ \hline
+\end{tabular}%
+}
+\caption{Microbenchmarks with their descriptions.}
+{\vspace{-0.35in}}
+\label{tab:microbench}
+\end{table}
+
+\if 0
+\begin{table*}[]
+\small
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|r|r|r|}
+\hline
+\textbf{Cloud Workloads} &
+  \textbf{FunctionBench} &
+  \textbf{stress-ng} \\ \hline
+\begin{tabular}[c]{@{}l@{}}data analytics, data caching, \\ data serving, graph analytics,\\  in-memory analytics, media streaming\end{tabular} &
+  \begin{tabular}[c]{@{}l@{}}image processing, video processing, \\ model training, cnn, rnn, face detection\end{tabular} &
+  fork, vm (mem), io, fstat, getdent \\ \hline
+\end{tabular}%
+}
+\caption{Cloud, serverless workloads and stress-ng trashers analyzed by {\em \toolname}.}
+{\vspace{-0.38in}}
+\label{tab:cloud_serverless_workload}
+\end{table*}
+\fi
+
+\begin{table}[]
+\small
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|p{\columnwidth}|}
+\hline
+\textbf{Cloud Workloads}   \\ \hline
+data analytics, data caching, data serving, graph analytics, in-memory analytics, media streaming  \\ \hline 
+\textbf{FunctionBench} \\ \hline 
+image processing, video processing, model training, cnn, rnn, face detection \\ \hline
+\textbf{stress-ng} \\ \hline 
+ fork, vm (mem), io, fstat, getdent \\ \hline
+\end{tabular}%
+}
+\caption{Cloud, serverless workloads and stress-ng stressors analyzed by {\em \toolname}.}
+{\vspace{-0.35in}}
+\label{tab:cloud_serverless_workload}
+\end{table}
+
+
+Our primary goal is to measure data interference
+arising from shared access to kernel resources. For each workload under test, we collect host kernel lock traces to understand how different isolation platforms use various kernel data structures. These traces allow us to observe which kernel objects are accessed, how frequently they are accessed, and which objects are shared across co-running workloads. Importantly, our study focuses on logical data isolation rather than hardware performance interference; hence, we design our experiments to minimize hardware-level contention (\eg not exceeding local caches or disk bandwidth). 
+
+% \mnote{I wouldn't lead with platform, as it isn't that important. Lead with goal of methodology, then note that HW doesn't matter except for performance.}
+
+\subsection{Experimental platform}
+We run experiments on Cloudlab~\cite{ref:cloudlab} c220g5 nodes (2.20 GHz Intel Xeon Silver 4114, 192GB  Memory, Intel DC  S3500 480 GB SSD, 1 TB 7200 RPM HDD, and 10Gbps NIC) running Ubuntu 22.04 with Linux kernel v6.1. We enable lock-related debugging configurations (\eg CONFIG\_DEBUG\_SPINLOCK) for collecting traces.
+We try to minimize interference through shared hardware: we disable SMT and isolate the LLC by enabling Intel's Cache Allocation Technology (CAT). We have 11-way LLC partitioning, and each Class of Service (COS) is assigned to one cache line. All cores on socket 0 have a one-to-one mapping with a COS.
+ 
+
+% use the default kernel configuration for stress tests but
+
+%CONFIG\_DEBUG\_MUTEXES) for collecting traces.
+
+% \mnote{This should be more prominent - perhaps a subsection or paragraph heading, as it is the most important part of our methodology. I would note here that note all platforms can run all workloads. Maybe make a table with characteristics?}
+\subsection{Isolation Platforms}
+We run workloads on three platforms: (a) Native linux container 
+({\em{lxc}}), 
+(b) gVisor release-20250421.0 (\textit{gv}) (we use the KVM platform; recommended for bare-metal~\cite{ref:gvisor_platform}), and (c) Firecracker v1.10.1 (\textit{fc}). 
+% For \textit{gv}, we use the KVM platform, which is recommended for bare-metal~\cite{ref:gvisor_platform}.
+
+These platforms represent three distinct points in the isolation design space: {\em{lxc}} provides OS-level isolation using Linux namespaces and cgroups while directly sharing the host kernel. {\em{gv}} implements a user-space kernel (sandbox) that mediates most system calls and kernel interactions, reducing direct exposure to host kernel structures. {\em{fc}} executes each workload inside a lightweight virtual machine with its own guest kernel, thereby reducing host-kernel sharing at the cost of additional virtualization layers.
+All platforms use standard Linux mechanisms for CPU and memory resource control where applicable (\eg cgroups), while fc relies on the VM boundary to isolate kernel state in addition to host-level resource controls. By selecting these three platforms, we capture a spectrum from direct host-kernel sharing ({\em{lxc}}), to mediated kernel interaction ({\em{gv}}), to guest-kernel virtualization ({\em{fc}}), enabling comparison of how platform design shapes kernel object sharing.
+
+% \mnote{Maybe say a little more about the platforms - do we use cgroups to isolate resources in the kernel for FC or GV, for example?}
+
+\subsection{Workloads}
+Our goal is to understand how the \textit{data footprint} of workloads varies across a diverse spectrum of system behavior (\eg stressing particular subsystems, light/medium/heavy kernel subsystem usage).
+To capture these diverse cases, 
+we chose workloads to measure different dimensions of kernel sharing. 
+%First, we use microbenchmarks to study different kernel subsystem-level sharing under controlled contention. Second, we pair serverless and cloud workloads with specific stressors to identify which kernel subsystems drive sharing in these applications. Finally, we aggregate results over multiple iterations to maximize trace coverage and minimize transient noise.
+
+\myparab{Microbenchmarks.} We choose a set of microbenchmarks from stress-ng~\cite{ref:stress-ng} and Filebench~\cite{ref:filebench}. We wrote our own memory microbenchmark that allocates/deallocates and touches 16GB of memory using mmap/munmap in a loop using different allocation sizes. These microbenchmarks stress different kernel subsystems to understand data footprints
+% object usage 
+under targeted stress environments. 
+
+
+\myparab{Serverless Workloads.} To  gain insights into short-lived object usage patterns in a FaaS environment, we analyze lightweight serverless functions from FunctionBench~\cite{ref:funcbench}, selecting applications (image/video processing), ML training (logistic regression), and ML serving (face detection, CNN, RNN). 
+
+\myparab{Cloud Workloads.} To capture the data footprints of long-term and heavy workloads, we run CloudSuite cloud workloads~\cite{ref:cloudsuite} as shown in Table~\ref{tab:cloud_serverless_workload}. We run all workloads in standalone mode~\cite{ref:tailbench} \ie all the services and components (like client and server) of the workload run in a single instance of the platform. 
+
+
+% \subsection{Experimental Setup}
+% \mnote{The first paragraph repeats the previous section - merge it back there?}
+% \mnote{Motivate why we use this execution plan}
+
+
+For microbenchmarks, we run two  instances of the same workload simultaneously on the same isolation platform. For each of six FunctionBench and six Cloudsuite workloads, we pair the workload with one of five different stress-ng \textit{stressors} listed in Table~\ref {tab:cloud_serverless_workload}. This pressures different kernel subsystems for a total of 60 combinations.
+% \footnote{We will release all the generated data.}. 
+Filebench requires disabling ASLR, which is not supported on {\em gv}, so we could not evaluate it on {\em gv}. 
+
+For microbenchmark and serverless workload tracing, each workload is executed for a fixed duration. For cloud workloads, we terminate workloads after 30 minutes.  
+% We re-execute the workloads once \mnote{What is "reexecute once" - does it mean "execute twice"? } for each lock type to get cleaner traces 
+% (\eg minimizing nesting) 
+% \mnote{I don't understand what nesting means here - explain or cut} 
+% and better lock coverage.
+We execute the workload separately for each lock type, tracing one lock type at a time to obtain cleaner traces and improved lock coverage. We collect traces over three iterations per lock type to maximize coverage of unique locks. We do not trace platform startup phases. 
+% Cut table because we didnt' explain it.<
+%Table~\ref{tab:trace_usage} shows the average traces collected, we use the workload event traces for our analysis. 
+
+To distinguish interference sensitivity during the startup phase, which matters for bursty or short-lived workloads, from steady-state sharing that dominates long-running/persistent services, 
+we trace in two modes: (1) \textit{cold start} and (2) \textit{steady state}. In \textit{cold start} mode, tracing begins at workload launch to capture initialization effects (cache/page faults, inode/dcache population).
+In \textit{steady state} mode, tracing begins after the workload has run for some time, capturing the steady-state interference pattern. For cloud workloads in \textit{steady state} mode, we completely execute the workload once and trace in the second iteration. 
+
+\subsection{Analysis Outputs}
+We use lock traces to determine the following:
+\begin{packeditemize}
+    \item \textit{Shared locks}: We identify  shared locks by their lock addresses and report the median count across runs. We calculate the median per lock type (spin, mutex, semaphores, \textit{etc.}) and sum across lock types. 
+    \item \textit{Average lock acquire rate}: We report average lock acquire rates, $\text{Rate}_{\ell} = \frac{\sum_{r=1}^{N} \text{lock count}_{\ell}^{r}}{\sum_{r=1}^{N} \text{workload execution time}^{r}}$, where lock count is the number of times a lock $\ell$ (uniquely identified by lock name and lock type) was acquired, $r$ is the iteration number and $N$ is the total iterations. Tracing slows execution, so the rate is lower than for an uninstrumented kernel. 
+    % \mnote{We don't explain r and l here - can we simplify equation?}
+    % \mnote{Tracing slows execution, so the rate is lower than for uninstrumented applications.}
+\end{packeditemize}
+
+% \mnote{Talk about tracefiles somewhere - what does each file represent, how many do we have?}\anote{we already do in 4.1} \mnote{How about the total number we produced? Total number of entries (since I removed the table)?}
+
+Together, these metrics capture the breadth and intensity of the shared data footprint for a workload. A workload may exhibit \textit{wide and shallow} sharing -- touching many kernel objects at low rates -- or \textit{narrow and deep sharing} -- concentrating activity on a small number of hot objects. 
+These patterns reveal which specific kernel objects become the structural points through which isolation breaks on each platform. 
+\if 0
+Table~\ref{tab:trace_usage} shows the average traces collected. We use the workload event traces for our analysis. 
+\fi
+
+In our analysis, we use lock acquisitions as a proxy for accesses to shared kernel objects. Since kernel locks are tightly associated with specific data structures, we use the terms lock and object interchangeably when discussing sharing, with the understanding that a lock represents the kernel object whose access it serializes.
+
+\if 0
+\subsection{Performance Interference}
+\label{eval:perf-interference-trasher}
+\mnote{Do we want to cut this?}
+We measure the performance of workloads with a {\em trasher} designed to stress kernel resources usage through frequent system calls. For each performance test (unless specified otherwise), we first start a workload (worker), and launch an additional trasher every ten minutes, causing increasing interference. For resources that allow interference, this leads to decreasing performance as trashers are added.
+% Once all trashers exist, we run the worker for another 10 minutes.
+We pin the workers and trashers to different CPU cores sharing the same socket. \anote{update this for stressng stressors}
+\fi
+
+
+
+
+
+
+
+

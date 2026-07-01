@@ -1,0 +1,36 @@
+% \begin{table*}[t]
+% \centering
+% %\small
+% \resizebox{\textwidth}{!}{%
+% \begin{tabular}{|l|l|}
+% \hline
+% \textbf{Functionality} & \textbf{Description} \\ \hline
+% \textit{Symbol Generation} & Produces details about symbols (name, type, signature, line ranges) to map locks to the \texttt{struct} in which they are defined and to enumerate global locks ($\approx$2488). \\ \hline
+% \textit{Outgoing Calls} & Uses function symbols to identify outgoing calls, helping resolve the point of lock acquisition in incomplete dynamic stacks. \\ \hline
+% \textit{Incoming Calls} & Identifies potential lock wrapper functions (335 so far) by analyzing incoming calls, used as stop conditions when resolving incomplete stacks. \\ \hline
+% \textit{AST} & Generates an abstract syntax tree to disambiguate “generic” locks (e.g., variables named \texttt{lock}) and link them to the correct object. \\ \hline
+% \textit{Get Definition} & Returns the file path and line number of a lock’s definition, which is then matched against struct ranges from Symbol Generation to locate the protected object. \\ \hline
+% \end{tabular}%
+% }
+% \caption{Core functionalities of {\em \toolname}'s static analysis and their roles in lock-to-object mapping.}
+% \label{tab:functionalities}
+% \end{table*}
+
+\begin{table*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Functionality} & \textbf{Description} \\ \hline
+\textit{Symbol Generation} & Extracts symbol details (name, type, signature, line range) to map locks to structs and list global locks ($\approx$2488). \\ \hline
+\textit{Outgoing Calls} & Uses function info to identify outgoing calls and locate lock acquisition in incomplete stacks. \\ \hline
+\textit{Incoming Calls} & Identifies lock wrapper functions (335 found) from incoming call info, used as stop points in stack resolution. \\ \hline
+\textit{AST} & Builds abstract syntax trees to disambiguate “generic” locks (named "lock") and link them to the right object. \\ \hline
+\textit{Get Definition} & Returns file path and line number of a lock, matched with struct ranges from Symbol Generation. \\ \hline
+\end{tabular}%
+}
+\caption{Core functionalities of {\em \toolname}'s static analysis.}
+{\vspace{-0.32in}}
+\label{tab:functionalities}
+\end{table*}
+

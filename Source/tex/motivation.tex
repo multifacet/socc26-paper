@@ -1,0 +1,166 @@
+\section{Background and Motivation}
+\label{sec:motivation}
+
+\begin{table}[]
+\small
+\resizebox{0.85\columnwidth}{!}{%
+
+\begin{tabular}{|l|l|l|l|l|}
+\hline
+\begin{tabular}[c]{@{}l@{}} \textbf{Platform /}\\ \textbf{Resource}\end{tabular} & \textbf{KVM}                                                     & \textbf{LXC}                                                       & \textbf{gVisor}                                                     & \textbf{Firecracker}                                             \\ \hline
+\textit{Kernel}                                                         & Isolated                                                & Shared                                                     & Shared                                                     & Isolated                                                \\ \hline
+\textit{Network}                                                        & \begin{tabular}[c]{@{}l@{}}Same as \\ host\end{tabular} & \begin{tabular}[c]{@{}l@{}}Same as \\ host\end{tabular}    & \begin{tabular}[c]{@{}l@{}}Shared/\\ Isolated\end{tabular} & \begin{tabular}[c]{@{}l@{}}Same as \\ host\end{tabular} \\ \hline
+\begin{tabular}[c]{@{}l@{}}\textit{Memory} \\ \textit{Allocation}\end{tabular}   & Isolated                                                & Shared                                                     & \begin{tabular}[c]{@{}l@{}}Shared/\\ Isolated\end{tabular} & Isolated                                                \\ \hline
+\textit{Filesystem}                                                     & Isolated                                                & \begin{tabular}[c]{@{}l@{}}Shared/\\ Isolated\end{tabular} & \begin{tabular}[c]{@{}l@{}}Shared/\\ Isolated\end{tabular} & Isolated                                                \\ \hline
+\textit{Hardware}                                                       & Shared                                                  & Shared                                                     & Shared                                                     & Shared                                                  \\ \hline
+\end{tabular}%
+}
+\caption{Sharing across different platforms.} 
+{\vspace{-0.4in}}
+\label{tab:sharing_level}
+\end{table}
+
+\if 0
+\lstdefinestyle{kernellst}{
+  language=C,
+  basicstyle=\sffamily\footnotesize, % sans serif
+  numbers=left,
+  numberstyle=\scriptsize,
+  stepnumber=1,
+  frame=single,
+  breaklines=true,
+  columns=fullflexible,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  xleftmargin=1.2em,
+  framexleftmargin=0.8em
+}
+
+\begin{figure*}[t]
+\centering
+\begin{subfigure}{0.3\textwidth}
+\begin{lstlisting}[style=kernellst]
+void set_fs_pwd(struct fs_struct *fs, struct path *path){
+  struct path old_pwd;
+  path_get(path);
+  spin_lock(&fs->lock);
+  // sets fs->pwd to *path
+  spin_unlock(&fs->lock);
+}
+\end{lstlisting}
+{\vspace{-0.3in}}
+\caption{Private}
+\end{subfigure}\hfill
+\begin{subfigure}{0.3\textwidth}
+\begin{lstlisting}[style=kernellst]
+void release_task(struct task_struct *p){
+  write_lock(&tasklist_lock);
+  // removes task from list
+  write_unlock(&tasklist_lock);
+}
+\end{lstlisting}
+{\vspace{-0.3in}}
+\caption{Shared}
+\end{subfigure}\hfill
+\begin{subfigure}{0.3\textwidth}
+\begin{lstlisting}[style=kernellst]
+void insert_inode_hash(struct inode *i, u64 hval){
+  struct hlist_head *b =
+    inode_hashtbl + hash(i->i_sb, hval);
+  spin_lock(&inode_hash_lock);
+  hlist_add_head_rcu(&i->i_hash, b);
+  spin_unlock(&inode_hash_lock);
+}
+\end{lstlisting}
+{\vspace{-0.3in}}
+\caption{Incidentally shared}
+\end{subfigure}
+{\vspace{-0.2in}}
+\caption{Examples of lock usage patterns in the Linux kernel.}
+{\vspace{-0.15in}}
+\label{fig:lock_accesses}
+\end{figure*}
+
+\fi
+
+% \subsection{Isolation and Interference via Sharing}
+\subsection{Isolation and Interference}
+
+% \myparab{Isolation and interference}
+Isolation in computer systems keeps workloads apart from each other, so that the behavior (functional or temporal) of one workload does not affect other workloads. 
+The goal for perfect isolation is {\em
+non-interference}~\cite{ref:noninterference, ref:difc}, where a workload executes identically to how it would when run alone.
+% one workload has no impact on what another workload experiences. 
+While often used for security by looking at what is possible for an attacker, for isolation, we consider it in terms of \textit{structural independence}: a workload should function as if it has exclusive access to the system resources and kernel state required for its execution. Thus, an imperfect isolation mechanism can provide perfect isolation if the two workloads do not exercise or contend on shared system facilities that allow interference.
+
+The basic approach that isolation systems take is to separate workloads in space and time. 
+Spatial isolation ensures workloads access different data or hardware (\eg separate memory pages, dedicated CPU cores), while temporal isolation prevents them from accessing the same data or hardware simultaneously (\eg CPU time-slicing). These approaches are highly effective for resource management, as they control the amount of resources a workload receives. Mechanisms like Linux cgroups~\cite{ref:man7-cgroups}, qdisc~\cite{ref:man7-tc}, and cache partitioning~\cite{ref:parties} enforce strict spatial and temporal boundaries on resource allocation when sufficient resources are available.
+
+However, resource partitioning does not fully isolate because it ignores \textit{state}. Workloads depend on the host kernel for functionality, creating a dependency on shared kernel objects. 
+For instance, two containers that are assigned separate CPU cores and memory limits via cgroups may still interfere if they repeatedly access the global inode cache or filesystem journal, despite no violation on assigned resource limits. 
+To capture this, we define \textit{Data Isolation} as the property ensuring that the kernel objects accessible by one workload are structurally disjoint from those of another. We quantify this via the workload's \textit{Data Footprint}: the set of all kernel objects it accesses during execution.
+
+\subsection{Performance \vs Efficiency} 
+%Much as an operating system process provides separate address spaces and collections of resources, 
+Stronger forms of isolation often provide increasingly more private resources and fewer shared resources. At the extreme, running a workload on separate physical machines provides extreme isolation, while workloads running in standard OS processes share most kernel resources. Virtual machines lie in the middle and give workloads a private guest kernel managing partitioned memory and often dedicated CPUs. 
+We observe that isolation is often opposed to efficiency: as a platform increases isolation, it decreases
+the amount of sharing across workloads, which reduces the opportunity for interference but comes at the cost of efficiency. 
+%Thus, increasing isolation decreases resource efficiency, 
+This provides 
+a strong motivation to find the {\em right level of isolation} for a workload --- using a too-strong platform wastes resources, while a too-efficient platform with sharing increases the risk of interference. 
+Table~\ref{tab:sharing_level} shows the resources that are shared/isolated across different isolation platforms.
+
+Moreover, the \textit{right} level of isolation depends on the workload. Workloads that rely minimally on kernel services may safely leverage the high efficiency and ease of sharing (\eg shared libraries) of a less isolated platform. Workloads that frequently interact with kernel subsystems are more sensitive to shared kernel state. However, we lack visibility into a workload's \textit{data footprint} on a platform to determine which platform is appropriate %. Hence, without understanding the \textit{Data Footprint} overlap, 
+so it is difficult to assess if a platform's efficiency gains come at the cost of detrimental sharing.
+
+% \mnote{We should say more about the performance/efficiency tradeoff - maybe make it a subsection? It motivates why use a less-isolated environment. This motivates why it is important to study this. Also, we can touch on ease of sharing as a motivation for less isolation - e.g. shared binaries for cgroups}
+
+% \vspace{-0.1in}
+\subsection{Synchronization as an Identifier of Sharing}
+\label{sec:locks}
+% \vspace{-0.1in}
+\myparab{Interference and synchronization.} 
+%Within a software platform, 
+Interference implies that some shared resource between workloads 
+acts as an agent of interference. Our key insight is that operating systems 
+{\em synchronize all access to shared resources}, whether a physical
+resource (memory, devices) or a logical resource (an object). For instance, concurrent processes must synchronize via memory allocator locks when requesting physical pages, just as they use inode locks when accessing a shared file to ensure consistency. Thus, any interference from shared objects 
+workloads will be controlled by synchronization. This synchronization ranges from private locks protecting local process state, to shared locks guarding global resources, like \codesm{tasklist\_lock}, which serializes access to the global task list.
+%Processes sharing memory synchronize access to physical pages and allocator state; processes sharing a device (\eg a network or sound card) synchronize through device queues; and processes accessing files synchronize through file-system objects.
+
+%\mnote{Cut for space}
+%Moreover, not all kernel state is equally shared. Many subsystems rely on per-CPU data structures, which localize state to individual cores and avoid synchronization across CPUs. While these structures may be accessed by different threads over time as workloads are scheduled on the same CPU, this temporal sharing does not require locks, and are designed to avoid cross-processor synchronization. By design, these structures avoid the type of cross-workload interference we measure. Interference only occurs when these local resources are exhausted, and the kernel must coordinate through globally shared pools (\eg such as refilling a per-CPU slub cache), at which point synchronization on shared kernel objects occurs and is captured by our analysis.
+
+% \mnote{Make sure we touch on per-cpu structures here - I think they are ok}
+
+We note that OS design can lead to {\em incidentally} shared data: processes logically access different data,
+but the OS design requires access to shared data, similar to false sharing with locks.
+% , which means processes logically accessing different data, but the OS design requires access to shared data, 
+% similar to false sharing with locks. 
+For example, workloads accessing different files on a shared file system,
+% accessing a shared file system, even if they access different files, 
+may synchronize access to shared caches such as the Linux \codesm{dcache} or \codesm{inode} cache and access shared hash structures. 
+% Figure~\ref{fig:lock_accesses} shows examples (code snippets) of private, shared, and incidentally shared locks in the Linux kernel. 
+
+%In the kernel, these synchronization points align closely with kernel objects, making synchronization events a natural indicator of shared kernel state.
+% \anote{better transition, we want to use locks to understand this sharing and there are many types of synchronization, non-blocking data structures, interference from locks is prolonged as compared to non blocking synchrinization}
+  
+\myparab{Locks and synchronization.} 
+% \mnote{Cut this: 
+% Shared kernel resources require synchronization to ensure a safe and correct order of execution of concurrent processes in the system. However,} 
+Shared kernel resources require synchronization to ensure a safe and correct order of execution of concurrent processes in the system. However, from an isolation perspective, not all synchronization mechanisms contribute equally to interference. Read-only sharing does not lead to interference, as each process can logically operate on a copy of data without affecting other processes.
+Our goal is to quantify interference arising from shared kernel state, and thus we focus on synchronization mechanisms that are most likely to impact isolation.
+
+% \mnote{Still neeed to be rewritten: something like Our goal is to capture isolation and intererence, so we focus on synchronization methods that are likley to impact isolation.}
+The Linux kernel employs two categories of synchronization primitives:
+(a) \textit{Lock-based synchronization}, including spinlocks (and variants such as reader–writer locks and seqlocks), mutexes, and semaphores; and
+(b) \textit{Lockless synchronization}, including atomic operations, Read-Copy Update (RCU), and memory barriers.
+A key difference between these mechanisms is that lockless synchronization is typically non-blocking~\cite{ref:lockless_1, ref:lockless_2, ref:non_blocking_1}. For example, RCU~\cite{ref:rcu_usage} is optimized for read-heavy sharing, allowing readers to access data concurrently without blocking even during updates. Therefore, interactions in lockless paths are transient and usually allow execution to proceed in parallel, making them less likely to expose blocking-induced performance interference. However, from a data-isolation perspective, lockless mechanisms can still represent shared kernel state that is not captured by our approach. We do not expect this limitation to substantially affect subsystems that primarily rely on lock-based synchronization.
+
+In contrast, locks enforce mutual exclusion to serialize access to shared kernel data; hence, we believe that they impact interference and isolation more. 
+This distinction motivates our focus on lock-based synchronization as a proxy for shared kernel data access. 
+%While lockless mechanisms also protect shared state, their non-blocking nature results in transient and non-prolonged interference effects. 
+Therefore, we use lock-based synchronization as our primary proxy for sharing. While this approach does not capture all forms of sharing, it provides a starting point for quantifying data isolation through kernel synchronization.
+
+% \myparab{Limitation.} We note that our approach does not currently capture lock-free synchronization mechanisms such as RCU and atomic operations. These are generally non-blocking and may have limited impact on performance isolation; RCU is optimized for read-heavy sharing, allowing readers to access data concurrently without blocking even during updates. However, from a data-isolation perspective, they can still introduce forms of data sharing not captured by LIMA. We do not expect this limitation to affect results for subsystems that primarily use lock-based synchronization. 

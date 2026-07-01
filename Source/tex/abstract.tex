@@ -1,0 +1,12 @@
+\begin{abstract}
+\epigraph{Good fences make good neighbors.}{\textit{Robert Frost, Mending Wall}}
+Cloud providers employ a spectrum of isolation platforms--ranging from lightweight containers to hardware-assisted microVMs, each designed on the principles of limiting interaction with the host kernel by minimizing their attack surface and strengthening isolation. An underlying theme of these platforms is to move functionality away from the host kernel; however, they still rely on \textit{kernel objects} to implement core system functionality such as memory management, file systems, I/O, and scheduling. 
+As a result, isolation is not determined solely by whether a platform virtualizes a resource, but by which kernel objects remain shared and how workloads interact with them. The platform-specific nature of these dependencies and the \textit{shared kernel state} they inevitably expose remains a poorly understood variable in the isolation equation. Shared kernel state creates implicit structural dependencies between workloads that shape isolation guarantees, introduce interference risks, and ultimately constrain how isolation platforms can be designed, evaluated, and strengthened. 
+
+We propose a novel approach to measure this isolation gap by analyzing the usage of \textit{shared kernel objects} across three different isolation platforms. We leverage the observation that access to these shared objects is synchronized. By measuring synchronization activity between 
+workloads on these platforms, we can measure their ability to interact and the degree to which platform design exposes shared kernel state and thus compromises data isolation.
+
+We build {\em \toolname} (Lock Interference Mapping Analyzer)\footnote{https://github.com/multifacet/lima}, a fine-grained tracing tool to map the footprint of shared kernel objects and apply it to a comparative analysis of LXC, gVisor, and Firecracker, running a broad set of workloads. Our analysis identifies the isolation properties of different objects under different workloads, and finds that the file system journal and kernel page allocator are the most common sources of shared data. Moreover, this work reveals distinct object sharing profiles for platforms, implying isolation is not a binary property; it is a spectrum shaped by platform design choices that redistribute and reshape object-level sharing. 
+
+
+\end{abstract}

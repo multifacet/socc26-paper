@@ -1,0 +1,582 @@
+% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+% \usepackage{graphicx}
+\begin{table*}[]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|rrrrrrrr|}
+\hline
+\multicolumn{2}{|r|}{\textbf{Workloads}} &
+  \multicolumn{1}{r|}{\textbf{runc}} &
+  \multicolumn{1}{r|}{\textbf{runsc}} &
+  \multicolumn{1}{r|}{\textbf{fc}} &
+  \multicolumn{1}{r|}{\textbf{runc}} &
+  \multicolumn{1}{r|}{\textbf{runsc}} &
+  \textbf{fc} \\ \hline
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{} &
+  \multicolumn{6}{r|}{\textbf{shared (rate)}} \\ \hline
+\multicolumn{2}{|r|}{\textbf{Instances}} &
+  \multicolumn{3}{r|}{\textbf{cold start}} &
+  \multicolumn{3}{r|}{\textbf{warm start}} \\ \hline
+\multicolumn{1}{|r|}{sysbench} &
+  \multicolumn{1}{r|}{} &
+  \multicolumn{1}{r|}{7 (0.85)} &
+  \multicolumn{1}{r|}{1 (0.05)} &
+  \multicolumn{1}{r|}{1 (85)} &
+  \multicolumn{1}{r|}{6 (0.40)} &
+  \multicolumn{1}{r|}{0 (0.00)} &
+  0 (0.00) \\ \hline
+\multicolumn{1}{|r|}{futex} &
+  \multicolumn{1}{r|}{} &
+  \multicolumn{1}{r|}{4 (1.73)} &
+  \multicolumn{1}{r|}{1 (1.48)} &
+  \multicolumn{1}{r|}{1 (89)} &
+  \multicolumn{1}{r|}{2 (0.02)} &
+  \multicolumn{1}{r|}{1 (2.83)} &
+  1 (0.03) \\ \hline
+\multicolumn{1}{|r|}{fork} &
+  \multicolumn{1}{r|}{} &
+  \multicolumn{1}{r|}{4 (3.30)} &
+  \multicolumn{1}{r|}{5 (142)} &
+  \multicolumn{1}{r|}{1 (2.15)} &
+  \multicolumn{1}{r|}{8 (22)} &
+  \multicolumn{1}{r|}{7 (136)} &
+  1 (0.19) \\ \hline
+\multicolumn{1}{|r|}{mem (1MB)} &
+  \multicolumn{1}{r|}{} &
+  \multicolumn{1}{r|}{1 (0.00)} &
+  \multicolumn{1}{r|}{1 (71)} &
+  \multicolumn{1}{r|}{0 (166)} &
+  \multicolumn{1}{r|}{1 (0.39)} &
+  \multicolumn{1}{r|}{0 (0.00)} &
+  1 (0.22) \\ \hline
+\multicolumn{1}{|r|}{mem (8KB)} &
+  \multicolumn{1}{r|}{} &
+  \multicolumn{1}{r|}{1 (0.00)} &
+  \multicolumn{1}{r|}{0 (51)} &
+  \multicolumn{1}{r|}{1 (165)} &
+  \multicolumn{1}{r|}{0 (0.00)} &
+  \multicolumn{1}{r|}{0 (40)} &
+  0 (0.00) \\ \hline
+\multicolumn{1}{|r|}{listdirs} &
+  \multicolumn{1}{r|}{} &
+  \multicolumn{1}{r|}{9 (2065)} &
+  \multicolumn{1}{r|}{} &
+  \multicolumn{1}{r|}{2 (1410)} &
+  \multicolumn{1}{r|}{11 (1567)} &
+  \multicolumn{1}{r|}{} &
+  3 (1215) \\ \hline
+\multicolumn{1}{|r|}{deletefiles} &
+  \multicolumn{1}{r|}{} &
+  \multicolumn{1}{r|}{6 (700)} &
+  \multicolumn{1}{r|}{} &
+  \multicolumn{1}{r|}{2 (29)} &
+  \multicolumn{1}{r|}{15 (3406)} &
+  \multicolumn{1}{r|}{} &
+  2 (3529) \\ \hline
+\multicolumn{1}{|r|}{createfiles} &
+  \multicolumn{1}{r|}{} &
+  \multicolumn{1}{r|}{26 (111)} &
+  \multicolumn{1}{r|}{} &
+  \multicolumn{1}{r|}{2 (8425)} &
+  \multicolumn{1}{r|}{28 (86)} &
+  \multicolumn{1}{r|}{} &
+  3 (2373) \\ \hline
+\multicolumn{8}{|r|}{} \\ \hline
+\multicolumn{1}{|r|}{\multirow{5}{*}{image processing}} &
+  \multicolumn{1}{r|}{fork} &
+  \multicolumn{1}{r|}{2 (573)} &
+  \multicolumn{1}{r|}{3 (17)} &
+  \multicolumn{1}{r|}{1 (2.25)} &
+  \multicolumn{1}{r|}{0 (0)} &
+  \multicolumn{1}{r|}{1 (35)} &
+  0 (0.09) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{fstat} &
+  \multicolumn{1}{r|}{1 (288)} &
+  \multicolumn{1}{r|}{3 (25)} &
+  \multicolumn{1}{r|}{1 (0.26)} &
+  \multicolumn{1}{r|}{0 (83)} &
+  \multicolumn{1}{r|}{1 (32)} &
+  0 (0) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{getdent} &
+  \multicolumn{1}{r|}{4 (288)} &
+  \multicolumn{1}{r|}{4 (148)} &
+  \multicolumn{1}{r|}{1 (0.47)} &
+  \multicolumn{1}{r|}{1 (0.01)} &
+  \multicolumn{1}{r|}{1 (13)} &
+  1 (0.17) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{hdd} &
+  \multicolumn{1}{r|}{3 (20539)} &
+  \multicolumn{1}{r|}{3 (11913)} &
+  \multicolumn{1}{r|}{2 (1.22)} &
+  \multicolumn{1}{r|}{11 (65274)} &
+  \multicolumn{1}{r|}{1 (24)} &
+  1 (57842) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{mem} &
+  \multicolumn{1}{r|}{3 (0.02)} &
+  \multicolumn{1}{r|}{3 (37)} &
+  \multicolumn{1}{r|}{0 (0.38)} &
+  \multicolumn{1}{r|}{2 (9.21)} &
+  \multicolumn{1}{r|}{1 (29)} &
+  0 (0) \\ \hline
+\multicolumn{8}{|r|}{} \\ \hline
+\multicolumn{1}{|r|}{\multirow{5}{*}{video\_processing}} &
+  \multicolumn{1}{r|}{fork} &
+  \multicolumn{1}{r|}{1 (562)} &
+  \multicolumn{1}{r|}{2 (39)} &
+  \multicolumn{1}{r|}{1 (1.71)} &
+  \multicolumn{1}{r|}{0 (0)} &
+  \multicolumn{1}{r|}{0 (0.29)} &
+  0 (0.08) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{fstat} &
+  \multicolumn{1}{r|}{1 (0.00)} &
+  \multicolumn{1}{r|}{1 (0.37)} &
+  \multicolumn{1}{r|}{1 (1.45)} &
+  \multicolumn{1}{r|}{1 (6250)} &
+  \multicolumn{1}{r|}{1 (0.28)} &
+  1 (0.16) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{getdent} &
+  \multicolumn{1}{r|}{1 (0.46)} &
+  \multicolumn{1}{r|}{2 (7.70)} &
+  \multicolumn{1}{r|}{1 (20)} &
+  \multicolumn{1}{r|}{0 (0.00)} &
+  \multicolumn{1}{r|}{0 (0.52)} &
+  0 (0.08) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{hdd} &
+  \multicolumn{1}{r|}{4 (20592)} &
+  \multicolumn{1}{r|}{1 (4.07)} &
+  \multicolumn{1}{r|}{2 (39487)} &
+  \multicolumn{1}{r|}{12 (59214)} &
+  \multicolumn{1}{r|}{0 (0)} &
+  1 (38636) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{mem} &
+  \multicolumn{1}{r|}{0 (0.00)} &
+  \multicolumn{1}{r|}{2 (32)} &
+  \multicolumn{1}{r|}{1 (93)} &
+  \multicolumn{1}{r|}{1 (429)} &
+  \multicolumn{1}{r|}{1 (21)} &
+  0 (0) \\ \hline
+\multicolumn{8}{|r|}{} \\ \hline
+\multicolumn{1}{|r|}{\multirow{5}{*}{model\_training}} &
+  \multicolumn{1}{r|}{fork} &
+  \multicolumn{1}{r|}{0 (0.52)} &
+  \multicolumn{1}{r|}{3 (6.25)} &
+  \multicolumn{1}{r|}{1 (1.70)} &
+  \multicolumn{1}{r|}{0 (0)} &
+  \multicolumn{1}{r|}{2 (30)} &
+  0 (0.45) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{fstat} &
+  \multicolumn{1}{r|}{1 (0.00)} &
+  \multicolumn{1}{r|}{3 (1.88)} &
+  \multicolumn{1}{r|}{1 (3.40)} &
+  \multicolumn{1}{r|}{1 (26)} &
+  \multicolumn{1}{r|}{1 (3.85)} &
+  0 (0) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{getdent} &
+  \multicolumn{1}{r|}{0 (1.25)} &
+  \multicolumn{1}{r|}{6 (13)} &
+  \multicolumn{1}{r|}{1 (106)} &
+  \multicolumn{1}{r|}{1 (0.01)} &
+  \multicolumn{1}{r|}{0 (2.45)} &
+  0 (0.11) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{hdd} &
+  \multicolumn{1}{r|}{5 (19732)} &
+  \multicolumn{1}{r|}{6 (11164)} &
+  \multicolumn{1}{r|}{2 (39718)} &
+  \multicolumn{1}{r|}{7 (41999)} &
+  \multicolumn{1}{r|}{4 (8697)} &
+  0 (19245) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{mem} &
+  \multicolumn{1}{r|}{0 (0)} &
+  \multicolumn{1}{r|}{2 (78)} &
+  \multicolumn{1}{r|}{1 (110)} &
+  \multicolumn{1}{r|}{1 (0.01)} &
+  \multicolumn{1}{r|}{0 (15)} &
+  0 (0) \\ \hline
+\multicolumn{8}{|r|}{} \\ \hline
+\multicolumn{1}{|r|}{\multirow{5}{*}{face\_detection}} &
+  \multicolumn{1}{r|}{fork} &
+  \multicolumn{1}{r|}{3 (11)} &
+  \multicolumn{1}{r|}{2 (3.48)} &
+  \multicolumn{1}{r|}{3 (5.25)} &
+  \multicolumn{1}{r|}{0 (0)} &
+  \multicolumn{1}{r|}{0 (0)} &
+  1 (30) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{fstat} &
+  \multicolumn{1}{r|}{2 (11)} &
+  \multicolumn{1}{r|}{2 (0.93)} &
+  \multicolumn{1}{r|}{2 (1.54)} &
+  \multicolumn{1}{r|}{0 (300)} &
+  \multicolumn{1}{r|}{1 (0.31)} &
+  2 (6.70) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{getdent} &
+  \multicolumn{1}{r|}{0 (5.90)} &
+  \multicolumn{1}{r|}{3 (11)} &
+  \multicolumn{1}{r|}{1 (2.48)} &
+  \multicolumn{1}{r|}{1 (0.01)} &
+  \multicolumn{1}{r|}{0 (0)} &
+  1 (0.55) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{hdd} &
+  \multicolumn{1}{r|}{3 (19472)} &
+  \multicolumn{1}{r|}{2 (4.63)} &
+  \multicolumn{1}{r|}{1 (19577)} &
+  \multicolumn{1}{r|}{6 (38519)} &
+  \multicolumn{1}{r|}{1 (1.18)} &
+  1 (38758) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{mem} &
+  \multicolumn{1}{r|}{0 (0)} &
+  \multicolumn{1}{r|}{2 (62)} &
+  \multicolumn{1}{r|}{0 (0.01)} &
+  \multicolumn{1}{r|}{2 (81)} &
+  \multicolumn{1}{r|}{1 (42)} &
+  0 (0) \\ \hline
+\multicolumn{8}{|r|}{} \\ \hline
+\multicolumn{1}{|r|}{\multirow{5}{*}{cnn}} &
+  \multicolumn{1}{r|}{fork} &
+  \multicolumn{1}{r|}{2 (0.06)} &
+  \multicolumn{1}{r|}{2 (12)} &
+  \multicolumn{1}{r|}{1 (21)} &
+  \multicolumn{1}{r|}{1 (148)} &
+  \multicolumn{1}{r|}{1 (10)} &
+  0 (0) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{fstat} &
+  \multicolumn{1}{r|}{3 (0.02)} &
+  \multicolumn{1}{r|}{2 (7.75)} &
+  \multicolumn{1}{r|}{2 (16)} &
+  \multicolumn{1}{r|}{2 (2132)} &
+  \multicolumn{1}{r|}{1 (22)} &
+  0 (0.08) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{getdent} &
+  \multicolumn{1}{r|}{1 (8616)} &
+  \multicolumn{1}{r|}{4 (23)} &
+  \multicolumn{1}{r|}{2 (25)} &
+  \multicolumn{1}{r|}{1 (0.02)} &
+  \multicolumn{1}{r|}{0 (0)} &
+  0 (0.07) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{hdd} &
+  \multicolumn{1}{r|}{4 (18807)} &
+  \multicolumn{1}{r|}{3 (11453)} &
+  \multicolumn{1}{r|}{1 (19795)} &
+  \multicolumn{1}{r|}{3 (218)} &
+  \multicolumn{1}{r|}{1 (21)} &
+  1 (38569) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{mem} &
+  \multicolumn{1}{r|}{2 (1.04)} &
+  \multicolumn{1}{r|}{3 (26)} &
+  \multicolumn{1}{r|}{1 (256)} &
+  \multicolumn{1}{r|}{1 (31)} &
+  \multicolumn{1}{r|}{1 (24)} &
+  0 (273) \\ \hline
+\multicolumn{8}{|r|}{} \\ \hline
+\multicolumn{1}{|r|}{\multirow{5}{*}{rnn}} &
+  \multicolumn{1}{r|}{fork} &
+  \multicolumn{1}{r|}{1 (0.00)} &
+  \multicolumn{1}{r|}{3 (4.47)} &
+  \multicolumn{1}{r|}{0 (3.28)} &
+  \multicolumn{1}{r|}{0 (0)} &
+  \multicolumn{1}{r|}{0 (0)} &
+  0 (0) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{fstat} &
+  \multicolumn{1}{r|}{0 (0.01)} &
+  \multicolumn{1}{r|}{3 (2.17)} &
+  \multicolumn{1}{r|}{1 (8.63)} &
+  \multicolumn{1}{r|}{1 (5534)} &
+  \multicolumn{1}{r|}{0 (0)} &
+  0 (0.08) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{getdent} &
+  \multicolumn{1}{r|}{1 (0.91)} &
+  \multicolumn{1}{r|}{4 (42)} &
+  \multicolumn{1}{r|}{2 (10)} &
+  \multicolumn{1}{r|}{1 (0.01)} &
+  \multicolumn{1}{r|}{0 (0)} &
+  0 (0.00) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{hdd} &
+  \multicolumn{1}{r|}{2 (18736)} &
+  \multicolumn{1}{r|}{3 (10640)} &
+  \multicolumn{1}{r|}{1 (19815)} &
+  \multicolumn{1}{r|}{3 (1815)} &
+  \multicolumn{1}{r|}{0 (0)} &
+  1 (57982) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{mem} &
+  \multicolumn{1}{r|}{4 (0.03)} &
+  \multicolumn{1}{r|}{3 (39)} &
+  \multicolumn{1}{r|}{1 (107)} &
+  \multicolumn{1}{r|}{0 (0.00)} &
+  \multicolumn{1}{r|}{0 (0)} &
+  0 (0.07) \\ \hline
+\multicolumn{8}{|r|}{} \\ \hline
+\multicolumn{1}{|r|}{\multirow{5}{*}{data analytics}} &
+  \multicolumn{1}{r|}{fork} &
+  \multicolumn{1}{r|}{8 (33)} &
+  \multicolumn{1}{r|}{4 (964)} &
+  \multicolumn{1}{r|}{2 (220)} &
+  \multicolumn{1}{r|}{1 (116)} &
+  \multicolumn{1}{r|}{1 (17)} &
+  0 (0) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{fstat} &
+  \multicolumn{1}{r|}{3 (0.28)} &
+  \multicolumn{1}{r|}{3 (1070)} &
+  \multicolumn{1}{r|}{2 (93)} &
+  \multicolumn{1}{r|}{1 (794)} &
+  \multicolumn{1}{r|}{0 (0)} &
+  0 (0) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{getdent} &
+  \multicolumn{1}{r|}{3 (28681)} &
+  \multicolumn{1}{r|}{4 (1039)} &
+  \multicolumn{1}{r|}{1 (60)} &
+  \multicolumn{1}{r|}{1 (12860)} &
+  \multicolumn{1}{r|}{1 (6.80)} &
+  0 (0) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{hdd} &
+  \multicolumn{1}{r|}{7 (9588)} &
+  \multicolumn{1}{r|}{8 (14385)} &
+  \multicolumn{1}{r|}{2 (48641)} &
+  \multicolumn{1}{r|}{10 (28272)} &
+  \multicolumn{1}{r|}{9 (14007)} &
+  1 (49812) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{mem} &
+  \multicolumn{1}{r|}{4 (0.26)} &
+  \multicolumn{1}{r|}{3 (1347)} &
+  \multicolumn{1}{r|}{1 (61)} &
+  \multicolumn{1}{r|}{0 (29)} &
+  \multicolumn{1}{r|}{0 (14)} &
+  0 (0) \\ \hline
+\multicolumn{8}{|r|}{} \\ \hline
+\multicolumn{1}{|r|}{\multirow{5}{*}{data caching}} &
+  \multicolumn{1}{r|}{fork} &
+  \multicolumn{1}{r|}{2 (34)} &
+  \multicolumn{1}{r|}{1 (3.18)} &
+  \multicolumn{1}{r|}{4 (53)} &
+  \multicolumn{1}{r|}{1 (102)} &
+  \multicolumn{1}{r|}{0 (0)} &
+  0 (0.36) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{fstat} &
+  \multicolumn{1}{r|}{0 (0)} &
+  \multicolumn{1}{r|}{1 (0.03)} &
+  \multicolumn{1}{r|}{2 (19)} &
+  \multicolumn{1}{r|}{1 (542)} &
+  \multicolumn{1}{r|}{0 (0)} &
+  0 (0) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{getdent} &
+  \multicolumn{1}{r|}{0 (18655)} &
+  \multicolumn{1}{r|}{3 (4.80)} &
+  \multicolumn{1}{r|}{2 (32)} &
+  \multicolumn{1}{r|}{0 (0)} &
+  \multicolumn{1}{r|}{1 (4.81)} &
+  1 (0.96) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{hdd} &
+  \multicolumn{1}{r|}{2 (9950)} &
+  \multicolumn{1}{r|}{2 (2686)} &
+  \multicolumn{1}{r|}{4 (22323)} &
+  \multicolumn{1}{r|}{7 (19829)} &
+  \multicolumn{1}{r|}{2 (5.03)} &
+  1 (32971) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{mem} &
+  \multicolumn{1}{r|}{0 (0.00)} &
+  \multicolumn{1}{r|}{1 (25)} &
+  \multicolumn{1}{r|}{4 (71)} &
+  \multicolumn{1}{r|}{0 (0)} &
+  \multicolumn{1}{r|}{0 (29)} &
+  0 (9.97) \\ \hline
+\multicolumn{8}{|r|}{} \\ \hline
+\multicolumn{1}{|r|}{\multirow{5}{*}{data serving}} &
+  \multicolumn{1}{r|}{fork} &
+  \multicolumn{1}{r|}{6 (51)} &
+  \multicolumn{1}{r|}{5 (93)} &
+  \multicolumn{1}{r|}{2 (230)} &
+  \multicolumn{1}{r|}{0 (0)} &
+  \multicolumn{1}{r|}{1 (18)} &
+  0 (0) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{fstat} &
+  \multicolumn{1}{r|}{2 (0.04)} &
+  \multicolumn{1}{r|}{5 (87)} &
+  \multicolumn{1}{r|}{3 (84)} &
+  \multicolumn{1}{r|}{1 (818)} &
+  \multicolumn{1}{r|}{1 (0.36)} &
+  0 (0) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{getdent} &
+  \multicolumn{1}{r|}{5 (10273)} &
+  \multicolumn{1}{r|}{6 (119)} &
+  \multicolumn{1}{r|}{3 (253)} &
+  \multicolumn{1}{r|}{1 (8640)} &
+  \multicolumn{1}{r|}{0 (1.78)} &
+  1 (1.98) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{hdd} &
+  \multicolumn{1}{r|}{8 (10092)} &
+  \multicolumn{1}{r|}{12 (16567)} &
+  \multicolumn{1}{r|}{5 (42303)} &
+  \multicolumn{1}{r|}{13 (20325)} &
+  \multicolumn{1}{r|}{10 (10290)} &
+  2 (35248) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{mem} &
+  \multicolumn{1}{r|}{3 (0.29)} &
+  \multicolumn{1}{r|}{4 (205)} &
+  \multicolumn{1}{r|}{3 (233)} &
+  \multicolumn{1}{r|}{0 (147)} &
+  \multicolumn{1}{r|}{0 (22)} &
+  0 (5.44) \\ \hline
+\multicolumn{8}{|r|}{} \\ \hline
+\multicolumn{1}{|r|}{\multirow{5}{*}{graph analytics}} &
+  \multicolumn{1}{r|}{fork} &
+  \multicolumn{1}{r|}{6 (50)} &
+  \multicolumn{1}{r|}{5 (254)} &
+  \multicolumn{1}{r|}{3 (14)} &
+  \multicolumn{1}{r|}{1 (151)} &
+  \multicolumn{1}{r|}{0 (0)} &
+  0 (0) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{fstat} &
+  \multicolumn{1}{r|}{6 (541)} &
+  \multicolumn{1}{r|}{5 (229)} &
+  \multicolumn{1}{r|}{2 (65)} &
+  \multicolumn{1}{r|}{1 (803)} &
+  \multicolumn{1}{r|}{0 (5.40)} &
+  0 (0) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{getdent} &
+  \multicolumn{1}{r|}{5 (29056)} &
+  \multicolumn{1}{r|}{5 (212)} &
+  \multicolumn{1}{r|}{1 (29)} &
+  \multicolumn{1}{r|}{1 (10565)} &
+  \multicolumn{1}{r|}{1 (10)} &
+  1 (0.06) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{hdd} &
+  \multicolumn{1}{r|}{6 (10516)} &
+  \multicolumn{1}{r|}{9 (14694)} &
+  \multicolumn{1}{r|}{2 (32329)} &
+  \multicolumn{1}{r|}{11 (19606)} &
+  \multicolumn{1}{r|}{7 (9790)} &
+  1 (21058) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{mem} &
+  \multicolumn{1}{r|}{3 (0.05)} &
+  \multicolumn{1}{r|}{4 (450)} &
+  \multicolumn{1}{r|}{1 (73)} &
+  \multicolumn{1}{r|}{0 (0)} &
+  \multicolumn{1}{r|}{1 (78)} &
+  0 (0) \\ \hline
+\multicolumn{8}{|r|}{} \\ \hline
+\multicolumn{1}{|r|}{\multirow{5}{*}{in memory analytics}} &
+  \multicolumn{1}{r|}{fork} &
+  \multicolumn{1}{r|}{3 (66)} &
+  \multicolumn{1}{r|}{5 (830)} &
+  \multicolumn{1}{r|}{3 (51)} &
+  \multicolumn{1}{r|}{1 (133)} &
+  \multicolumn{1}{r|}{1 (21)} &
+  0 (0) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{fstat} &
+  \multicolumn{1}{r|}{4 (0.01)} &
+  \multicolumn{1}{r|}{3 (1412)} &
+  \multicolumn{1}{r|}{3 (50)} &
+  \multicolumn{1}{r|}{1 (795)} &
+  \multicolumn{1}{r|}{1 (6.16)} &
+  0 (627) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{getdent} &
+  \multicolumn{1}{r|}{6 (28615)} &
+  \multicolumn{1}{r|}{6 (1034)} &
+  \multicolumn{1}{r|}{2 (17)} &
+  \multicolumn{1}{r|}{1 (10985)} &
+  \multicolumn{1}{r|}{1 (7.03)} &
+  1 (4.24) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{hdd} &
+  \multicolumn{1}{r|}{7 (10373)} &
+  \multicolumn{1}{r|}{10 (15917)} &
+  \multicolumn{1}{r|}{3 (5607)} &
+  \multicolumn{1}{r|}{15 (18492)} &
+  \multicolumn{1}{r|}{7 (10773)} &
+  0 (2.28) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{mem} &
+  \multicolumn{1}{r|}{3 (0.02)} &
+  \multicolumn{1}{r|}{4 (1546)} &
+  \multicolumn{1}{r|}{1 (19)} &
+  \multicolumn{1}{r|}{1 (0.01)} &
+  \multicolumn{1}{r|}{1 (83)} &
+  0 (0.02) \\ \hline
+\multicolumn{8}{|r|}{} \\ \hline
+\multicolumn{1}{|r|}{\multirow{5}{*}{media streaming}} &
+  \multicolumn{1}{r|}{fork} &
+  \multicolumn{1}{r|}{5 (34)} &
+  \multicolumn{1}{r|}{6 (29)} &
+  \multicolumn{1}{r|}{1 (16)} &
+  \multicolumn{1}{r|}{1 (139)} &
+  \multicolumn{1}{r|}{0 (10.00)} &
+  0 (0) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{fstat} &
+  \multicolumn{1}{r|}{3 (553)} &
+  \multicolumn{1}{r|}{3 (3.45)} &
+  \multicolumn{1}{r|}{2 (12)} &
+  \multicolumn{1}{r|}{1 (839)} &
+  \multicolumn{1}{r|}{0 (0)} &
+  0 (0) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{getdent} &
+  \multicolumn{1}{r|}{2 (0.22)} &
+  \multicolumn{1}{r|}{5 (8.44)} &
+  \multicolumn{1}{r|}{2 (17)} &
+  \multicolumn{1}{r|}{0 (0)} &
+  \multicolumn{1}{r|}{1 (3.89)} &
+  0 (0.60) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{hdd} &
+  \multicolumn{1}{r|}{2 (6775)} &
+  \multicolumn{1}{r|}{7 (19181)} &
+  \multicolumn{1}{r|}{2 (32)} &
+  \multicolumn{1}{r|}{12 (17347)} &
+  \multicolumn{1}{r|}{6 (12515)} &
+  1 (1393) \\ \cline{2-8} 
+\multicolumn{1}{|r|}{} &
+  \multicolumn{1}{r|}{mem} &
+  \multicolumn{1}{r|}{1 (0.00)} &
+  \multicolumn{1}{r|}{4 (180)} &
+  \multicolumn{1}{r|}{2 (120)} &
+  \multicolumn{1}{r|}{0 (0)} &
+  \multicolumn{1}{r|}{1 (32)} &
+  0 (0) \\ \hline
+\end{tabular}%
+}
+\caption{}
+\label{tab:my-table}
+\end{table*}

@@ -1,0 +1,280 @@
+\documentclass[sigconf]{acmart}
+
+% \usepackage[english]{babel}
+% \usepackage{lipsum}    
+
+% % For various types of underlining but do not change \emph.
+% \usepackage[normalem]{ulem}
+% \usepackage[capitalise]{cleveref}
+
+% % To draw some self-contained figures. Adjust box provides more
+% % proportionate scaling than native tikz scaling for matrix nodes.
+% \usepackage{tikz}
+% \usetikzlibrary{shapes,decorations.text,patterns}
+% \usepackage[table]{xcolor}
+
+% % Controls caption fonts and spacing. Use small font, zero space between figure
+% % and caption, and shrink space below the caption. The meaning of the two skips
+% % reversed in table environments.
+% \usepackage{caption}
+% \usepackage{xcolor}
+% \usepackage{colortbl}
+
+% % \captionsetup{font={small}}
+% % \captionsetup[figure]{aboveskip=0pt,belowskip=-10pt}
+% % \captionsetup[table]{aboveskip=-10pt,belowskip=0pt}
+% % \captionsetup{justification=centering}
+
+% \usepackage{courier}
+% % Adds a space at end of macro unless it is followed by punctuation. It is
+% % useful for user-defined macros.
+% \usepackage{xspace}
+% \usepackage{subcaption}
+
+
+% % Tabular environment for vertically aligning cells containing figures.
+% \usepackage{tabularx}
+% \usepackage{multirow}
+% \usepackage{longtable}
+
+% % For algorithms.
+% \usepackage{algorithm}
+% \usepackage{algpseudocode}
+
+% \usepackage{amsmath}
+% \usepackage{centernot}
+
+% % Clever reference package enhances formatting of cross-references.
+% \usepackage[capitalise]{cleveref}
+% \usepackage{epigraph}
+% \usepackage{listings}
+% \usepackage[]{hyperref}
+
+
+\usepackage[capitalise]{cleveref}
+
+\usepackage{xcolor}
+\usepackage{colortbl}
+
+\usepackage{xspace}
+\usepackage{subcaption}
+\usepackage{multirow}
+
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+\usepackage{centernot}
+\usepackage{epigraph}
+\usepackage{listings}
+
+\definecolor{mygreen}{rgb}{0,0.6,0}
+\definecolor{mygray}{rgb}{0.5,0.5,0.5}
+\definecolor{mymauve}{rgb}{0.58,0,0.82}
+
+%NOTE: Setup for including program listings
+\lstset{
+  backgroundcolor=\color{white},   % choose the background color; you must add \usepackage{color} or \usepackage{xcolor}; should come as last argument
+  basicstyle=\footnotesize,        % the size of the fonts that are used for the code
+  breakatwhitespace=false,         % sets if automatic breaks should only hap`pen at whitespace
+  breaklines=true,                 % sets automatic line breaking
+  captionpos=b,                    % sets the caption-position to bottom
+  commentstyle=\color{mygreen},    % comment style
+  deletekeywords={...},            % if you want to delete keywords from the given language
+  escapeinside={\%*}{*)},          % if you want to add LaTeX within your code
+  extendedchars=true,              % lets you use non-ASCII characters; for 8-bits encodings only, does not work with UTF-8
+  %firstnumber=1000,                % start line enumeration with line 1000
+  frame=single,	                   % adds a frame around the code
+  keepspaces=true,                 % keeps spaces in text, useful for keeping indentation of code (possibly needs columns=flexible)
+  keywordstyle=\color{blue},       % keyword style
+  language=C,                 % the language of the code
+  morekeywords={*,...},            % if you want to add more keywords to the set
+  numbers=left,                    % where to put the line-numbers; possible values are (none, left, right)
+  numbersep=5pt,                   % how far the line-numbers are from the code
+  numberstyle=\tiny\color{black}, % the style that is used for the line-numbers
+  rulecolor=\color{black},         % if not set, the frame-color may be changed on line-breaks within not-black text (e.g. comments (green here))
+  showspaces=false,                % show spaces everywhere adding particular underscores; it overrides 'showstringspaces'
+  showstringspaces=false,          % underline spaces within strings only
+  showtabs=false,                  % show tabs within strings adding particular underscores
+  %stepnumber=2,                    % the step between two line-numbers. If it's 1, each line will be numbered
+  stringstyle=\color{mymauve},     % string literal style
+  tabsize=1,	                   % sets default tabsize to 2 spaces
+  title=\lstname                   % show the filename of files included with \lstinputlisting; also try caption instead of title
+}
+\sloppy %NOTE: To ensure the Right Hand Margin is used (Especially for long URLS)
+
+\crefname{section}{\S}{\S\S}
+
+\pagestyle{plain} %removes header
+% \settopmatter{printfolios=true}
+
+% ACM macros and settings.
+%\renewcommand\footnotetextcopyrightpermission[1]{} % Removes footnote with conference information.
+%\settopmatter{printfolios=true,printacmref=false}
+%\setcopyright{none}
+%\settopmatter{printacmref=false, printccs=false, printfolios=true}
+\copyrightyear{2026}
+\acmYear{2026}
+\setcopyright{cc}
+\setcctype{by}
+\acmConference[SoCC '26]{ACM Symposium on Cloud Computing V.1}{November 18--20, 2026}{Singapore, Singapore}
+\acmBooktitle{ACM Symposium on Cloud Computing V.1 (SoCC '26), November 18--20, 2026, Singapore, Singapore}
+\acmDOI{10.1145/3815789.3827955}
+\acmISBN{979-8-4007-2735-1/2026/11}
+
+% Macros to not print URL like fields in the bibliography. The ACM reference
+% style file function output.issue.doi.coden.isxn.lccn.url.eprint uses the
+% following user-defined macros to control printing. Turn them all off.
+\newcommand{\showCODEN}[1]{\unskip}
+\newcommand{\showDOI}[1]{\unskip}
+\newcommand{\showLCCN}[1]{\unskip}
+\newcommand{\showURL}[1]{\unskip}
+\newcommand{\namedref}[2]{#1~\ref{#2}}
+\newcommand{\tableref}[1]{\namedref{Table}{#1}}
+\newcommand{\sectionref}[1]{$\S$\ref{#1}}
+\newcommand{\appendixref}[1]{\namedref{Appendix}{#1}}
+\newcommand{\theoremref}[1]{\namedref{Theorem}{#1}}
+\newcommand{\remarkref}[1]{\namedref{Remark}{#1}}
+\newcommand{\definitiontionref}[1]{\namedref{definitiontion}{#1}}
+\newcommand{\figureref}[1]{\namedref{Figure}{#1}}
+\newcommand{\lemmaref}[1]{\namedref{Lemma}{#1}}
+\newcommand{\claimref}[1]{\namedref{Claim}{#1}}
+\newcommand{\propositionref}[1]{\namedref{Proposition}{#1}}
+\newcommand{\constructionref}[1]{\namedref{Construction}{#1}}
+\newcommand{\corollaryref}[1]{\namedref{Corollary}{#1}}
+\newcommand{\equationref}[1]{\namedref{Equation}{#1}}
+\newcommand{\xref}[1]{\S\ref{#1}}
+\newcommand{\fixme}[1]{\textbf{FIX: #1}}
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+\newtheorem{problem}{Problem}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}{Theorem}
+\providecommand{\resp}{\emph{resp.,} }
+\providecommand{\etal}{\emph{et al. }} 
+\def\spacehack{0}
+\ifnum\spacehack=1
+\newcommand{\fillgap}[1]{{\vspace{#1}}}
+\else
+\newcommand{\fillgap}[1]{}
+\fi
+
+\def\shownotes{1}
+
+%%%%%%%  Author Notes %%%%%%%
+\ifnum\shownotes=0
+\newcommand{\authnote}[2]{{ $\ll$\textsf{\footnotesize #1: #2}$\gg$}}
+\else
+\newcommand{\authnote}[2]{}
+\fi
+
+\newcommand{\codesm}[1]{\texttt{\small #1}}
+
+\newcommand{\mnote}[1]{{\color{red}{\bf{\authnote{Mike}{#1}}}}}
+\newcommand{\tocut}[1]{{\color{purple}{\bf{\authnote{CUT THIS}{#1}}}}}
+\newcommand{\anote}[1]{{\color{blue}{\bf{\authnote{Anjali}{#1}}}}}
+%\newcommand{\toolname}{DreadLock\xspace}
+\newcommand{\toolname}{LIMA\xspace}
+
+
+% \newcommand{\mnote}[1]{}
+% \newcommand{\anote}[1]{}
+
+\providecommand{\host}{\textit{host}}
+\providecommand{\runc}{\textit{runc}}
+\providecommand{\runsc}{\textit{runsc}}
+\providecommand{\fc}{\textit{fc}}
+\providecommand{\coldstart}{\textit{cold start }}
+\providecommand{\warmstart}{\textit{warm start }}
+
+
+
+
+\providecommand{\vs}{vs. }
+\providecommand{\ie}{\emph{i.e.,} }
+\providecommand{\eg}{\emph{e.g.,} }
+\providecommand{\etc}{\emph{etc. }}
+
+% \providecommand{\sysname}{\textsc{}\xspace}
+
+\newtheorem{terminology}{Definition}
+\newtheorem{claim}[theorem]{Claim}
+
+\providecommand{\myparab}[1]{\vspace{0.1cm}\noindent\textbf{#1}}
+
+%\providecommand{\myparab}[1]{\smallskip\noindent\textbf{#1}}
+\newenvironment{packeditemize}{\begin{list}{$\bullet$}{\setlength{\itemsep}{0.2pt}\addtolength{\labelwidth}{0pt}\setlength{\leftmargin}{\labelwidth}\setlength{\listparindent}{\parindent}\setlength{\parsep}{1pt}\setlength{\topsep}{0pt}}}{\end{list}}
+
+\begin{document}
+\widowpenalty=5
+\clubpenalty=5
+%\raggedbottom
+
+
+\title{The Kernel Always Knows:\\ Understanding Isolation via Kernel Objects}
+
+% \author{Anonymous}
+\author{Anjali}\affiliation{%
+  \institution{University of Wisconsin-Madison}
+  \city{Madison}
+  \state{Wisconsin}
+  \country{USA}
+}\email{anjali@wisc.edu}
+\author{Michael M. Swift}\affiliation{%
+  \institution{University of Wisconsin-Madison}
+  \city{Madison}
+  \state{Wisconsin}
+  \country{USA}
+}\email{swift@cs.wisc.edu}
+
+\keywords{operating systems, virtualization, isolation, cloud computing, containers, firecracker, gvisor}
+\begin{CCSXML}
+<ccs2012>
+   <concept>
+       <concept_id>10010520.10010521.10010537.10003100</concept_id>
+       <concept_desc>Computer systems organization~Cloud computing</concept_desc>
+       <concept_significance>500</concept_significance>
+       </concept>
+   <concept>
+       <concept_id>10011007.10010940.10010941.10010949</concept_id>
+       <concept_desc>Software and its engineering~Operating systems</concept_desc>
+       <concept_significance>500</concept_significance>
+       </concept>
+   <concept>
+       <concept_id>10002978.10003006.10003007.10003010</concept_id>
+       <concept_desc>Security and privacy~Virtualization and security</concept_desc>
+       <concept_significance>500</concept_significance>
+       </concept>
+ </ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Computer systems organization~Cloud computing}
+\ccsdesc[500]{Software and its engineering~Operating systems}
+\ccsdesc[500]{Security and privacy~Virtualization and security}
+
+\input{tex/abstract}
+
+\maketitle
+
+\input{tex/intro}
+\input{tex/motivation}
+\input{tex/case_study}
+\input{tex/implementation}
+\input{tex/evaluation}
+\input{tex/analysis}
+\input{tex/related}
+\input{tex/conclusions}
+\input{tex/acknowledgments}
+
+
+% \label{pg:endofbody}
+
+% \clearpage
+{
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{paper}
+}
+
+% \label{pg:endofpaper}
+% \clearpage
+% \input{tex/appendix}
+
+\end{document}
